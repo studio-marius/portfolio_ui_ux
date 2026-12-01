@@ -1,0 +1,288 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts (latin subset covers German umlauts). */
+@import '@fontsource/geist/latin-400.css';
+@import '@fontsource/geist/latin-500.css';
+@import '@fontsource/geist/latin-600.css';
+@import '@fontsource/geist-mono/latin-400.css';
+@import '@fontsource/geist-mono/latin-500.css';
+
+/*
+ * Design tokens extracted from the sketch in reference/.
+ * Tailwind's default palette, type scale, radii, shadows, easings and
+ * breakpoints are reset so only these role-based tokens exist.
+ */
+@theme {
+  /* Colours: dark shell */
+  --color-*: initial;
+  --color-shell: #12100e;
+  --color-shell-hover: #221e1b;
+  --color-shell-raised: #2b2622;
+  --color-shell-line: #403932;
+  --color-shell-edge: #070605;
+  --color-on-shell: #f8f3e7;
+  --color-on-shell-muted: #bdb4a6;
+  --color-on-shell-subtle: #9e9589;
+
+  /* Colours: light paper */
+  --color-paper: #fdfaf2;
+  --color-card: #fffefa;
+  --color-surface: #f8f3e7;
+  --color-surface-alt: #f9f5ec;
+  --color-border: #ded4bf;
+  --color-border-hover: #d3c8b2;
+  --color-border-mid: #e9e1ce;
+  --color-border-soft: #f0e9d9;
+  --color-ink: #1a1715;
+  --color-muted: #57504a;
+  --color-subtle: #655d55;
+  --color-accent: #e2581b;
+  --color-accent-deep: #a8400f;
+
+  /* Colours: section markers (sidebar, section tabs, card stripes, confetti) */
+  --color-marker-projects: #e2581b;
+  --color-marker-skills: #f2a46f;
+  --color-marker-contact: #7fb58a;
+  --color-marker-neutral: #ede2cb;
+
+  /* Colours: media placeholders */
+  --color-placeholder-app: #dce5d2;
+  --color-placeholder-web: #f4dbc6;
+  --color-placeholder-mobile: #ede2cb;
+  --color-placeholder-positive: #3f7d4e;
+
+  /* Typography */
+  --font-*: initial;
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-*: initial;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-headline: 1.625rem;
+  --text-headline--line-height: 1.875rem;
+  --text-headline--letter-spacing: -0.03em;
+  --text-headline--font-weight: 600;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 500;
+  --text-subtitle: 1.125rem;
+  --text-subtitle--line-height: 1.5rem;
+  --text-subtitle--letter-spacing: -0.02em;
+  --text-subtitle--font-weight: 600;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.5rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.375rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 0.75rem;
+  --text-nano: 0.5625rem;
+  --text-nano--line-height: 0.75rem;
+
+  --tracking-*: initial;
+  --tracking-display: -0.03em;
+  --tracking-snug: -0.01em;
+  --tracking-wide: 0.04em;
+  --tracking-label: 0.06em;
+
+  /* Layout */
+  --breakpoint-*: initial;
+  --breakpoint-desktop: 53.8125rem; /* 861px: the sketch switches to mobile at max-width 860px */
+
+  --spacing-section: 8rem;
+  --spacing-sidebar: 16.5rem;
+  --spacing-rail: 4rem;
+  --container-content: 68rem;
+
+  --aspect-media: 16 / 10;
+  --aspect-wide: 16 / 9;
+  --aspect-portrait: 4 / 5;
+  --aspect-business-card: 85 / 55;
+
+  /* Radii: card, media and 2xl nest concentrically (16 - 4 - 1 = 11, 11 - 4 = 7) */
+  --radius-*: initial;
+  --radius-confetti: 1.5px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-media: 7px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-card: 11px;
+  --radius-xl: 12px;
+  --radius-sheet: 14px;
+  --radius-2xl: 16px;
+  --radius-device: 24px;
+
+  /* Rotations the default scale cannot express */
+  --rotate-tilt: 1.5deg;
+
+  /* Shadows. "lip" shadows take their colour from a shadow-* colour utility. */
+  --shadow-*: initial;
+  --shadow-bar: 0 1px 3px -1px rgb(26 23 21 / 0.12);
+  --shadow-lift: 0 6px 16px rgb(26 23 21 / 0.06);
+  --shadow-float: 0 16px 32px -8px rgb(26 23 21 / 0.22);
+  --shadow-sheet: 0 24px 48px -12px rgb(7 6 5 / 0.55), inset 0 0 0 1px #2b2622;
+  --shadow-window: 0 1px 2px rgb(26 23 21 / 0.05), 0 12px 32px rgb(26 23 21 / 0.06);
+  --shadow-wire: 0 16px 36px rgb(26 23 21 / 0.15);
+  --shadow-wire-deep: 0 20px 44px rgb(26 23 21 / 0.3);
+  --shadow-wire-sm: 0 12px 28px rgb(26 23 21 / 0.12);
+  --shadow-lip: 0 3px 0 #000;
+  --shadow-lip-sm: 0 2px 0 #000;
+  --shadow-lip-pressed: 0 0 0 #000;
+
+  --inset-shadow-*: initial;
+  --inset-shadow-rule: inset 0 -1px 0 #f0e9d9;
+
+  --drop-shadow-*: initial;
+  --drop-shadow-cursor: 0 2px 2px rgb(26 23 21 / 0.25);
+
+  /* Motion */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0, 0, 0.58, 1); /* the CSS "ease-out" keyword used by the sketch */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-*: initial;
+  --animate-sheet-rise: sheet-rise 450ms cubic-bezier(0.2, 0, 0, 1);
+  --animate-card-flip: card-flip 320ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* The sheet itself is rotated -2deg, so -8deg here starts the rise at -10deg like the sketch. */
+  @keyframes sheet-rise {
+    from {
+      transform: translateY(130%) rotate(-8deg);
+    }
+  }
+
+  @keyframes card-flip {
+    from {
+      transform: rotateY(90deg);
+    }
+  }
+}
+
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+
+/* Textures and values that need calc() or container units. */
+@utility bg-shell-texture {
+  background-color: var(--color-shell);
+  background-image:
+    radial-gradient(rgb(248 243 231 / 0.05) 0.6px, transparent 0.7px),
+    linear-gradient(180deg, rgb(248 243 231 / 0.035), rgb(0 0 0 / 0.3));
+  background-size:
+    3px 3px,
+    100% 100%;
+}
+
+@utility bg-paper-texture {
+  background-image:
+    radial-gradient(rgb(26 23 21 / 0.028) 1px, transparent 1px),
+    radial-gradient(rgb(26 23 21 / 0.018) 1px, transparent 1px);
+  background-size:
+    3px 3px,
+    5px 5px;
+  background-position:
+    0 0,
+    1px 2px;
+}
+
+@utility bg-business-card-texture {
+  background-image:
+    radial-gradient(rgb(248 243 231 / 0.1) 0.6px, transparent 0.7px),
+    radial-gradient(rgb(248 243 231 / 0.07) 0.6px, transparent 0.7px),
+    radial-gradient(rgb(0 0 0 / 0.35) 0.6px, transparent 0.7px);
+  background-size:
+    2px 2px,
+    3px 3px,
+    5px 5px;
+  background-position:
+    0 0,
+    1px 1px,
+    2px 3px;
+}
+
+/* Viewport height minus the shell's 8px inset above and below. */
+@utility h-shell {
+  height: calc(100vh - 16px);
+}
+
+/* Puts a section tab on the paper's left edge, measured against the scroller container. */
+@utility left-gutter {
+  left: calc(50% - 50cqw - 40px);
+}
+
+@utility w-sheet {
+  width: min(440px, calc(100vw - 56px));
+}
+
+/* Projects section on desktop: heading row, card grid and footer beside the sticky filter bar. */
+@utility grid-projects {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 48px auto auto;
+}
+
+@utility grid-cols-definition {
+  grid-template-columns: max-content 1fr;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+/* Card colours change faster than the lift, as in the sketch. */
+@utility transition-card {
+  transition:
+    border-color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    transform 200ms var(--ease-standard),
+    translate 200ms var(--ease-standard),
+    box-shadow 200ms var(--ease-out);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-shell);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-ink);
+  }
+
+  a {
+    color: var(--color-ink);
+  }
+
+  a:hover {
+    color: var(--color-shell-edge);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

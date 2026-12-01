@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Portfolio | one page</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0;background:#12100E}
+a{color:#1A1715}a:hover{color:#070605}
+.nav:hover{background:#221E1B !important}
+.card{transition:border-color .15s ease-out,background .15s ease-out,transform .2s cubic-bezier(.2,0,0,1),box-shadow .2s ease-out}
+a.card:hover{border-color:#D3C8B2 !important;background:#FFFEFA !important;transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,23,21,.06)}
+a.card:active{transform:translateY(1px);box-shadow:none}
+a.card:hover .mock-win{transform:translateY(-10px)}
+.media img{transition:transform .7s cubic-bezier(.2,0,0,1)}a.card:hover .media img{transform:scale(1.04)}
+a.card:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid #1A1715;outline-offset:2px}
+.badge .on{display:none}a.card:hover .badge .on{display:inline}a.card:hover .badge .off{display:none}
+a.card:hover .dot{background:#E2581B !important}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(3px)}
+.btn-dark:active{box-shadow:0 0 0 #070605 !important}
+.btn-light:active{box-shadow:0 0 0 #BDB4A6 !important}
+.btn-line:active{box-shadow:0 0 0 #DED4BF !important}
+.chip[aria-pressed="false"]:hover{background:#F0E9D9 !important}
+.chip:active{transform:translateY(1px)}
+.thead+.row{border-top-color:transparent !important}
+.row{position:relative}.row>*{position:relative}
+.row::before{content:"";position:absolute;inset:0 -12px;border-radius:8px;background:transparent;transition:background .12s ease-out}
+.row:hover::before{background:#F7F1E5}
+.scroller{container-type:inline-size}
+.tab{position:absolute;left:-40px;left:calc(50% - 50cqw - 40px);width:16px;height:54px;border-radius:0 6px 6px 0;pointer-events:none}
+@media (max-width:860px){.tab{display:none}}
+@media (hover:hover) and (pointer:fine){a.card,a.card *{cursor:none !important}}
+.cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .12s ease-out;will-change:transform}
+.cur-in{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(.5) rotate(-12deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cur[data-on="1"]{opacity:1}.cur[data-on="1"] .cur-in{transform:scale(1) rotate(0deg)}
+.cur[data-down="1"] .cur-in{transform:scale(.88) rotate(-6deg)}
+.cur-tag{position:absolute;left:16px;top:20px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 5px;border-radius:4px 10px 10px 10px;background:#E2581B;color:#FFFEFA;font:500 11px/16px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 0 #A8400F;rotate:-3deg}
+.fx{position:fixed;left:0;top:0;width:0;height:0;z-index:9998;pointer-events:none}
+.fx i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+@media (hover:none){.cur{display:none}}
+.paper{background-image:radial-gradient(rgba(26,23,21,.028) 1px,transparent 1px),radial-gradient(rgba(26,23,21,.018) 1px,transparent 1px);background-size:3px 3px,5px 5px;background-position:0 0,1px 2px}
+.shead>:not(button){display:contents}
+.shead .chip{flex:none;height:36px;box-sizing:border-box;white-space:nowrap}
+@media (max-width:860px){#projects{display:flex !important;flex-direction:column}.shead{align-self:flex-start;height:auto !important;flex-wrap:wrap;padding:5px !important}}
+.shead{backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+.side>*{flex:1;min-height:0}
+.fact:hover{transform:rotate(-1.5deg) translateY(-3px) !important}
+@keyframes rise{from{transform:translateY(130%) rotate(-10deg)}}@keyframes stepin{from{opacity:0;transform:translateX(12px)}}@keyframes flip{from{transform:rotateY(90deg)}}
+.sheet ::placeholder{color:#756D63}.sheet{animation:rise .45s cubic-bezier(.2,0,0,1);perspective:1200px}.sheet:hover{transform:rotate(0deg) !important}.face{animation:flip .32s cubic-bezier(.2,0,0,1)}.stepin{animation:stepin .22s ease-out}
+.bcard{background-image:radial-gradient(rgba(248,243,231,.10) .6px,transparent .7px),radial-gradient(rgba(248,243,231,.07) .6px,transparent .7px),radial-gradient(rgba(0,0,0,.35) .6px,transparent .7px);background-size:2px 2px,3px 3px,5px 5px;background-position:0 0,1px 1px,2px 3px}
+.wa,.wb,.ws,.wn,.wf,.wl{transition:transform .6s cubic-bezier(.2,0,0,1)}
+:is(a.card,.hov):hover .wa{transform:rotate(-10deg) translate(-12px,-8px) !important}:is(a.card,.hov):hover .wb{transform:rotate(8deg) translate(10px,-14px) !important}
+:is(a.card,.hov):hover .ws{transform:rotate(0deg) translateY(-12px) !important}:is(a.card,.hov):hover .wl{transform:rotate(-1.5deg) translateY(-10px) !important}
+:is(a.card,.hov):hover .wn{transform:rotate(0deg) !important}:is(a.card,.hov):hover .wf{transform:translateY(0) rotate(0deg) !important}
+.hov:hover{border-color:#D3C8B2 !important;transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,23,21,.06)}
+.crumb{transition:color .12s ease-out}.crumb svg{transition:transform .2s cubic-bezier(.2,0,0,1)}.crumb:first-of-type:hover svg{transform:translateX(-3px)}.crumb:last-of-type:hover svg{transform:translateX(3px)}
+@media (max-width:860px){.side{position:static !important;height:auto !important}.shell{height:auto !important;overflow:visible !important}.scroller{height:auto !important;overflow:visible !important}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div class="shell" sc-camel-on-mouse-move="{{ curMove }}" sc-camel-on-mouse-leave="{{ curOut }}" sc-camel-on-mouse-down="{{ curDown }}" sc-camel-on-mouse-up="{{ curUp }}" style="height: 100vh; overflow: hidden; box-sizing: border-box; background-color: #12100E; background-image: radial-gradient(rgba(248,243,231,0.05) 0.6px, transparent 0.7px), linear-gradient(180deg, rgba(248,243,231,0.035), rgba(0,0,0,0.3)); background-size: 3px 3px, 100% 100%; padding: 8px 8px 8px 0; display: flex; flex-wrap: wrap; font-family: 'Geist', system-ui, sans-serif; font-size: 14px; line-height: 22px; color: #1A1715">
+<div class="side" sc-camel-on-click="{{ sideNav }}" style="flex: 0 0 auto; display: flex; flex-direction: column; position: sticky; top: 8px; align-self: flex-start; height: calc(100vh - 16px)">
+<dc-import name="Sidebar" active="{{ active }}" page="home" on-contact="{{ openForm }}" hint-size="264px,900px"></dc-import>
+</div>
+<main class="paper scroller" sc-camel-on-scroll="{{ spy }}" style="height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #FDFAF2; border-radius: 16px; padding: 32px 40px 64px">
+<div style="width: 100%; max-width: 1088px; margin: 0 auto; display: flex; flex-direction: column; gap: 128px">
+<section id="projects" style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 48px auto auto; gap: 32px 48px">
+<span class="tab" aria-hidden="true" style="top: -3px; background: #E2581B; color: #E2581B"></span>
+<div style="grid-column: 1; grid-row: 1; display: flex; align-items: center; min-width: 0">
+<h2 style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em">Projects</h2>
+</div>
+<div class="shead" style="position: sticky; top: -16px; z-index: 10; grid-column: 2; grid-row: 1 / -1; align-self: start; justify-self: end; box-sizing: border-box; height: 48px; display: flex; align-items: center; gap: 2px; padding: 0 5px; background: rgba(248,243,231,0.7); border: 1px solid rgba(222,212,191,0.85); border-radius: 14px; box-shadow: 0 1px 3px -1px rgba(26,23,21,0.12)">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+<button class="chip" type="button" aria-pressed="{{ c.pressed }}" sc-camel-on-click="{{ c.pick }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 2px; border-radius: 8px; font: 400 13px/20px 'Geist', system-ui, sans-serif; cursor: pointer; transition: border-color 0.12s ease-out, background 0.12s ease-out, transform 0.12s ease-out, box-shadow 0.12s ease-out; background: {{ c.bg }}; color: {{ c.fg }}; border: 1px solid {{ c.bd }}; border-bottom-width: {{ c.lip }}">{{ c.label }}<span style="font: 400 12px/16px 'Geist Mono', monospace; color: {{ c.cc }}">{{ c.count }}</span></button>
+</sc-for>
+</div>
+<div style="grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; flex-direction: column; display: {{ show.product }}">
+<a class="card" href="Project.dc.html" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div class="media" style="position: relative; overflow: hidden; border-radius: 7px">
+<dc-import name="Wire" kind="hero" hint-size="100%,320px"></dc-import>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">01</span>
+<span style="flex: 1; font-weight: 500">VELLAP</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Product | 2026</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">One shop for private and professional customers of a diagnostics manufacturer. Access model, UI and build.</p>
+</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; flex-direction: column; display: {{ show.web }}">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="web" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">02</span>
+<span style="flex: 1; font-weight: 500">Northwind Studio</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Web | 2026</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Website for an architecture office. Structure, design and Webflow build.</p>
+</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; flex-direction: column; display: {{ show.product }}">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="mobile" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">03</span>
+<span style="flex: 1; font-weight: 500">Tandem</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Product | 2025</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Shared calendar for small teams. Redesign of scheduling on mobile.</p>
+</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; flex-direction: column; display: {{ show.product }}">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="app" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">04</span>
+<span style="flex: 1; font-weight: 500">Halo</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Product | 2025</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Design system for a health startup. Tokens, components, documentation.</p>
+</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; flex-direction: column; display: {{ show.web }}">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="web" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">05</span>
+<span style="flex: 1; font-weight: 500">Kiln</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Web | 2024</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Online shop for a ceramics studio. Product pages and checkout.</p>
+</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; flex-direction: column; display: {{ show.experiment }}">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="mobile" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">06</span>
+<span style="flex: 1; font-weight: 500">Fieldnotes</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Experiment | 2024</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Reading app concept. Motion studies for page turns and highlights.</p>
+</a>
+</div>
+</div>
+<div style="grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 4px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Showing 6 of 12</span>
+<button class="btn btn-line" type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out; background: #FFFEFA; color: #1A1715; border: 1px solid #DED4BF; box-shadow: 0 3px 0 #DED4BF">Load 6 more</button>
+</div>
+</section>
+<section id="skills" sc-camel-on-mouse-move="{{ move }}" sc-camel-on-mouse-leave="{{ leave }}" style="position: relative; display: flex; flex-direction: column; gap: 48px">
+<span class="tab" aria-hidden="true" style="top: -7px; background: #F2A46F; color: #F2A46F"></span>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
+<h2 style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em">Skills</h2>
+<p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 24px; color: #57504A">Toolkit, education and courses. Hover a row for an example.</p>
+</div>
+<section id="toolkit" style="display: flex; flex-direction: column">
+<div class="thead" style="display: flex; align-items: baseline; gap: 12px; margin: 0 -12px 4px; padding: 10px 12px; border-radius: 8px; background: #F9F5EC; box-shadow: inset 0 -1px 0 #EFE8DA"><h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em">Toolkit</h2><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">5 areas</span></div>
+<div class="row" data-skill="Verification flow | VELLAP" data-kind="app" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font-weight: 500">Research</span><span style="flex: 1 1 320px; color: #57504A">Interviews, usability tests, journey mapping, analytics reviews</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">8 years</span></div>
+<div class="row" data-skill="Flow map | Tandem" data-kind="mobile" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font-weight: 500">Interaction</span><span style="flex: 1 1 320px; color: #57504A">User flows, wireframes, prototypes, design systems</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">8 years</span></div>
+<div class="row" data-skill="Type system | Halo" data-kind="app" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font-weight: 500">Visual</span><span style="flex: 1 1 320px; color: #57504A">Typography, layout, iconography, motion</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">10 years</span></div>
+<div class="row" data-skill="Webflow | Northwind Studio" data-kind="web" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font-weight: 500">Tools</span><span style="flex: 1 1 320px; color: #57504A">Figma, Framer, Webflow, Rive, After Effects</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Daily</span></div>
+<div class="row" data-skill="Shop build | VELLAP" data-kind="app" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font-weight: 500">Code</span><span style="flex: 1 1 320px; color: #57504A">HTML, CSS, basic React. Enough to prototype and to talk to engineers</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Weekly</span></div>
+<div style="border-top: 1px solid #F0E9D9"></div>
+</section>
+<section id="education" style="display: flex; flex-direction: column">
+<div class="thead" style="display: flex; align-items: baseline; gap: 12px; margin: 0 -12px 4px; padding: 10px 12px; border-radius: 8px; background: #F9F5EC; box-shadow: inset 0 -1px 0 #EFE8DA"><h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em">Education</h2><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2 degrees</span></div>
+<div class="row" data-skill="Thesis project | 2021" data-kind="web" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2019 to 2021</span><span style="flex: 1 1 320px; font-weight: 500">MA Design and Computation</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Nordhaven School of Design</span></div>
+<div class="row" data-skill="Graduation show | 2018" data-kind="mobile" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2015 to 2018</span><span style="flex: 1 1 320px; font-weight: 500">BA Interaction Design</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Nordhaven School of Design</span></div>
+<div style="border-top: 1px solid #F0E9D9"></div>
+</section>
+<section id="courses" style="display: flex; flex-direction: column">
+<div class="thead" style="display: flex; align-items: baseline; gap: 12px; margin: 0 -12px 4px; padding: 10px 12px; border-radius: 8px; background: #F9F5EC; box-shadow: inset 0 -1px 0 #EFE8DA"><h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em">Courses</h2><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">4 courses</span></div>
+<div class="row" data-skill="Certificate | Motion" data-kind="web" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2026</span><span style="flex: 1 1 320px; font-weight: 500">Motion for interfaces</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">6 weeks | Certificate</span></div>
+<div class="row" data-skill="Certificate | Accessibility" data-kind="app" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2025</span><span style="flex: 1 1 320px; font-weight: 500">Accessibility in practice, WCAG 2.2</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">4 weeks | Certificate</span></div>
+<div class="row" data-skill="Course project | Design systems" data-kind="app" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2024</span><span style="flex: 1 1 320px; font-weight: 500">Design systems at scale</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">8 weeks</span></div>
+<div class="row" data-skill="Certificate | UX research" data-kind="mobile" style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; transition: background 0.12s ease-out"><span style="flex: 0 0 216px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">2023</span><span style="flex: 1 1 320px; font-weight: 500">UX research methods</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">6 weeks | Certificate</span></div>
+<div style="border-top: 1px solid #F0E9D9"></div>
+</section>
+</section>
+<section id="about" style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 48px 72px">
+<span class="tab" aria-hidden="true" style="top: -7px; background: #7FB58A; color: #7FB58A"></span>
+<div style="flex: 1 1 420px; min-width: 0; max-width: 600px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em">Hi, I am Sandra.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #57504A">I design products people have to use every day, so I try to make them calm. Before screens I studied printmaking, which is why I still care a bit too much about paper.</p>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px">
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Currently</dt><dd style="margin: 0; font-weight: 500">Learning to throw pots. Badly.</dd>
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Fuel</dt><dd style="margin: 0; font-weight: 500">Flat white, one sugar</dd>
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Off screen</dt><dd style="margin: 0; font-weight: 500">Bouldering and slow trains</dd>
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Unpopular opinion</dt><dd style="margin: 0; font-weight: 500">Dark mode is overrated</dd>
+</dl>
+<div id="contact" style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid #E9E1CE">
+<span style="font-size: 16px; line-height: 24px; font-weight: 500">Building something? Tell me about it.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 28px">
+<a href="mailto:hello@sandrasolberg.example" style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55; color: #1A1715">hello@sandrasolberg.example</a>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">[Your phone number]</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Vienna, CET | remote friendly</span>
+</div>
+</div>
+</div>
+<div class="fact" style="flex: none; width: min(264px, 100%); transform: rotate(3deg); background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; box-sizing: border-box; transition: transform 0.2s cubic-bezier(.2,0,0,1)">
+<div style="background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px">
+<div role="img" aria-label="Portrait placeholder" style="aspect-ratio: 4 / 5; border-radius: 7px; background: #F4DBC6; display: flex; align-items: center; justify-content: center; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">[Your portrait]</div>
+<div style="padding: 10px 6px 6px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Sandra, Vienna, 2026</div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" style="position: fixed; left: {{ tip.x }}; top: {{ tip.y }}; width: 240px; z-index: 20; pointer-events: none; opacity: {{ tip.o }}; transform: rotate({{ tip.r }}) scale({{ tip.s }}); transform-origin: top left; transition: opacity 0.15s ease-out, transform 0.2s cubic-bezier(.2,0,0,1); box-sizing: border-box; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 12px; padding: 6px 6px 8px; box-shadow: 0 16px 32px -8px rgba(26,23,21,0.22)">
+<div style="border-radius: 8px; overflow: hidden"><dc-import name="Mock" kind="{{ tip.kind }}" hint-size="100%,140px"></dc-import></div>
+<div style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding: 10px 6px 0">{{ tip.label }}</div>
+</div>
+</div>
+</main>
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="Contact" style="position: fixed; right: 28px; bottom: 28px; z-index: 40; width: min(440px, calc(100vw - 56px)); transform: rotate(-2deg); transition: transform 0.25s cubic-bezier(.2,0,0,1)">
+<sc-if value="{{ front }}" hint-placeholder-val="{{ true }}">
+<div class="bcard face" style="position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 85 / 55; padding: 22px 24px; display: flex; flex-direction: column; background: #12100E; color: #F8F3E7; border-radius: 14px; border-bottom: 3px solid #070605; box-shadow: 0 24px 48px -12px rgba(7,6,5,0.55), inset 0 0 0 1px #2B2622">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 37%; display: flex; flex-direction: column"><span style="height: 7px; background: #E2581B"></span><span style="height: 7px; background: #F2A46F"></span><span style="height: 7px; background: #EDE2CB"></span><span style="height: 7px; background: #7FB58A"></span></div>
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 9px; background: #F8F3E7; color: #12100E; display: flex; align-items: center; justify-content: center; font: 500 13px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; box-shadow: 0 2px 0 #BDB4A6">SS</span>
+<div style="display: flex; align-items: center; gap: 12px"><span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #9E9589">Product designer</span><button type="button" aria-label="Close" sc-camel-on-click="{{ closeForm }}" style="flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: #2B2622; color: #F8F3E7; cursor: pointer"><svg aria-hidden="true" width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em">Sandra Solberg<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E2581B"></span></span>
+<div style="display: flex; flex-direction: column; gap: 3px; font: 400 12px/16px 'Geist Mono', monospace; color: #BDB4A6">
+<a href="mailto:hello@sandrasolberg.example" style="color: #F8F3E7">hello@sandrasolberg.example</a>
+<span>[Your phone number]</span>
+<span>Vienna, CET</span>
+</div>
+</div>
+<button class="btn btn-light" type="button" sc-camel-on-click="{{ flip }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out; background: #F8F3E7; color: #12100E; border: 0; box-shadow: 0 3px 0 #BDB4A6; flex: none">Write to me</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ back }}" hint-placeholder-val="{{ false }}">
+<div class="bcard face" style="position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 85 / 55; padding: 22px 24px; display: flex; flex-direction: column; background: #12100E; color: #F8F3E7; border-radius: 14px; border-bottom: 3px solid #070605; box-shadow: 0 24px 48px -12px rgba(7,6,5,0.55), inset 0 0 0 1px #2B2622; aspect-ratio: auto; min-height: 270px; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" aria-label="Back to the card" sc-camel-on-click="{{ toFront }}" style="flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: flex-start; border: 0; padding: 0; background: transparent; color: #F8F3E7; cursor: pointer"><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></button>
+<button type="button" aria-label="Close" sc-camel-on-click="{{ closeForm }}" style="flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: #2B2622; color: #F8F3E7; cursor: pointer"><svg aria-hidden="true" width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ false }}">
+<div class="stepin" style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">First, your name?</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><input aria-label="First, your name?" id="name" type="text" placeholder="Your name" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 8px; background: #FFFEFA; font: 400 14px/22px 'Geist', system-ui, sans-serif; color: #1A1715; min-height: 44px"></div>
+</div>
+</sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div class="stepin" style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">Where can I reply?</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><input aria-label="Where can I reply?" id="email" type="email" placeholder="you@company.com" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 8px; background: #FFFEFA; font: 400 14px/22px 'Geist', system-ui, sans-serif; color: #1A1715; min-height: 44px"></div>
+</div>
+</sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div class="stepin" style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">What are you building?</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><textarea aria-label="What are you building?" id="project" rows="3" placeholder="What is it, where does it stand, when should it ship?" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 8px; background: #FFFEFA; font: 400 14px/22px 'Geist', system-ui, sans-serif; color: #1A1715; resize: vertical"></textarea></div>
+</div>
+</sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div class="stepin" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">Thanks, it is on its way.</span>
+<span style="color: #BDB4A6">I answer within two working days.</span>
+</div>
+</sc-if>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div aria-hidden="true" style="display: flex; gap: 6px">
+<span style="width: 18px; height: 4px; border-radius: 2px; background: {{ d0 }}; transition: background 0.2s"></span><span style="width: 18px; height: 4px; border-radius: 2px; background: {{ d1 }}; transition: background 0.2s"></span><span style="width: 18px; height: 4px; border-radius: 2px; background: {{ d2 }}; transition: background 0.2s"></span>
+</div>
+<button class="btn btn-light" type="button" sc-camel-on-click="{{ nextStep }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out; background: #F8F3E7; color: #12100E; border: 0; box-shadow: 0 3px 0 #BDB4A6">{{ nextLabel }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div class="cur" aria-hidden="true" data-on="0"><div class="cur-in"><svg width="24" height="26" sc-camel-view-box="0 0 24 26" style="position: absolute; left: -3px; top: -2px; filter: drop-shadow(0 2px 2px rgba(26,23,21,0.25))"><path d="M3.5 2.5 L20 11 L12.6 13.3 L9.4 20.6 Z" fill="#E2581B" stroke="#FFFEFA" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="cur-tag">View<svg width="11" height="11" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></div>
+<div class="fx" aria-hidden="true"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:3500}}">
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const f = st.filter || 'all';
+const move = (e) => { const r = e.target && e.target.closest ? e.target.closest('[data-skill]') : null; if (!r) { if (st.show) this.setState({ show: false }); return; } const lab = r.getAttribute('data-skill'); const rot = (st.show && st.label === lab && st.rot) ? st.rot : ((Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 5)).toFixed(1); this.setState({ show: true, tx: e.clientX + 18, ty: e.clientY + 14, label: lab, kind: r.getAttribute('data-kind'), rot: rot }); };
+const leave = () => this.setState({ show: false });
+const tip = { x: (st.tx || 0) + 'px', y: (st.ty || 0) + 'px', o: st.show ? 1 : 0, s: st.show ? 1 : 0.94, r: (st.rot || -3) + 'deg', label: st.label || '', kind: st.kind || 'web' };
+const on = (c) => (f === 'all' || f === c) ? 'flex' : 'none';
+const chip = (id, label, count) => ({ label: label, count: count, pressed: f === id ? 'true' : 'false', bg: f === id ? '#FFFEFA' : 'transparent', fg: f === id ? '#1A1715' : '#57504A', bd: f === id ? '#DED4BF' : 'transparent', cc: '#655D55', lip: f === id ? '2px' : '1px', pick: () => this.setState({ filter: id }) });
+const step = st.step || 0; const dot = (n) => step >= n ? '#F8F3E7' : '#403932';
+const spy = (e) => { const el = e.currentTarget; if (!el || !el.querySelector) return; const top = el.getBoundingClientRect().top; let cur = 'projects'; for (const pair of [['projects','projects'],['skills','skills'],['about','contact']]) { const n = el.querySelector('#' + pair[0]); if (n && n.getBoundingClientRect().top - top <= 200) cur = pair[1]; } if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4) cur = 'contact'; if (cur !== (st.active || 'projects')) this.setState({ active: cur }); };
+const sideNav = (e) => { const ne = e.nativeEvent || e; const path = ne.composedPath ? ne.composedPath() : [e.target]; let href = ''; for (const n of path) { if (n && n.getAttribute && n.tagName === 'A') { href = n.getAttribute('href') || ''; break; } } if (href.charAt(0) !== '#' || href.length < 2) return; const sc = e.currentTarget.parentNode.querySelector('.scroller'); if (!sc) return; const id = href === '#contact' ? '#about' : href; const t = sc.querySelector(id); if (!t) return; e.preventDefault(); sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - sc.getBoundingClientRect().top - 37, behavior: 'smooth' }); };
+const curEl = (e) => e.currentTarget && e.currentTarget.querySelector ? e.currentTarget.querySelector('.cur') : null;
+const curMove = (e) => { const c = curEl(e); if (!c) return; c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; const ne = e.nativeEvent || e; const path = ne.composedPath ? ne.composedPath() : [e.target]; let on = '0'; for (const n of path) { if (n && n.matches && n.matches('a.card')) { on = '1'; break; } } if (c.getAttribute('data-on') !== on) c.setAttribute('data-on', on); };
+const curOut = (e) => { const c = curEl(e); if (c) c.setAttribute('data-on', '0'); };
+const curUp = (e) => { const c = curEl(e); if (c) c.setAttribute('data-down', '0'); };
+const curDown = (e) => { const c = curEl(e); if (c) c.setAttribute('data-down', '1'); const ne0 = e.nativeEvent || e; const path0 = ne0.composedPath ? ne0.composedPath() : [e.target]; let isBtn = false; for (const n of path0) { if (n && n.matches && n.matches('button,.btn')) { isBtn = true; break; } } if (!isBtn) return; const root = e.currentTarget; const box = root && root.querySelector ? root.querySelector('.fx') : null; if (!box) return; const doc = root.ownerDocument; const win = doc.defaultView; if (win && win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const cols = ['#E2581B', '#F2A46F', '#EDE2CB', '#7FB58A', '#FFFEFA', '#1A1715']; for (let i = 0; i < 22; i++) { const p = doc.createElement('i'); const w = 5 + Math.random() * 6; const round = Math.random() < 0.3; p.style.cssText = 'width:' + w + 'px;height:' + (round ? w : w * (0.4 + Math.random() * 0.5)) + 'px;border-radius:' + (round ? '50%' : '1.5px') + ';background:' + cols[i % cols.length] + ';margin:-' + (w / 2) + 'px 0 0 -' + (w / 2) + 'px'; box.appendChild(p); if (!p.animate) { p.remove(); continue; } const ang = Math.random() * Math.PI * 2; const dist = 40 + Math.random() * 80; const dx = Math.cos(ang) * dist; const dy = Math.sin(ang) * dist - 30; const rot = (Math.random() * 720 - 360); const x = e.clientX; const y = e.clientY; const a = p.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) rotate(0deg) scale(0.6)', opacity: 1 }, { transform: 'translate(' + (x + dx) + 'px,' + (y + dy) + 'px) rotate(' + (rot * 0.6) + 'deg) scale(1)', opacity: 1, offset: 0.45, easing: 'ease-in' }, { transform: 'translate(' + (x + dx * 1.15) + 'px,' + (y + dy + 90 + Math.random() * 60) + 'px) rotate(' + rot + 'deg) scale(0.9)', opacity: 0 }], { duration: 750 + Math.random() * 450, easing: 'cubic-bezier(.15,.8,.3,1)', fill: 'forwards' }); a.onfinish = () => p.remove(); } };
+return { curMove: curMove, curOut: curOut, curDown: curDown, curUp: curUp, sideNav: sideNav, active: st.active || 'projects', spy: spy, formClosed: !st.form, front: st.face !== 'back', back: st.face === 'back', flip: () => this.setState({ face: 'back', step: 0 }), toFront: () => this.setState({ face: 'front' }), formOpen: !!st.form, s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, d0: dot(0), d1: dot(1), d2: dot(2), stepLabel: step < 3 ? (step + 1) + ' / 3' : 'Sent', nextLabel: step === 2 ? 'Send' : (step === 3 ? 'Close' : 'Next'), nextStep: () => step === 3 ? this.setState({ form: false, step: 0, face: 'front' }) : this.setState({ step: step + 1 }), openForm: () => this.setState({ form: true, step: 0, face: 'front' }), closeForm: () => this.setState({ form: false }), move: move, leave: leave, tip: tip, show: { product: on('product'), web: on('web'), experiment: on('experiment') }, chips: [chip('all', 'All', '12'), chip('product', 'Product', '5'), chip('web', 'Web', '4'), chip('experiment', 'Experiments', '3')] };
+}
+}
+</script>
+
+
+</body></html>

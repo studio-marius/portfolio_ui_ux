@@ -1,0 +1,5 @@
+build/
+.react-router/
+reference/
+package-lock.json
+CLAUDE.md
