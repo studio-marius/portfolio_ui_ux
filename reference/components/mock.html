@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Media placeholder</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Placeholder for a looping screen recording" style="width: 100%; aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: {{ tint }}">
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<div class="mock-win" style="position: absolute; left: 9%; right: 9%; top: 13%; height: 100%; box-sizing: border-box; padding: 8px; display: flex; gap: 14px; background: #FFFEFA; border: 1px solid #DED4BF; border-radius: 12px; box-shadow: 0 1px 2px rgba(26,23,21,0.05), 0 12px 32px rgba(26,23,21,0.06); transition: transform 0.7s cubic-bezier(0.2,0,0,1)">
+<div style="width: 13%; background: #221E1B; border-radius: 8px"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 14px">
+<div style="width: 45%; height: 10px; border-radius: 5px; background: #E9E1CE"></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div style="height: 20px; width: {{ r.w }}; border-radius: 6px; background: {{ r.c }}"></div></sc-for>
+</div>
+<div style="width: 38%; box-sizing: border-box; padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; background: #F8F3E7; border-radius: 8px">
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="5"><div style="height: 8px; width: {{ l.w }}; border-radius: 4px; background: #E9E1CE"></div></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isWeb }}" hint-placeholder-val="{{ false }}">
+<div class="mock-win" style="position: absolute; left: 9%; right: 9%; top: 13%; height: 100%; box-sizing: border-box; padding: 16px 24px; display: flex; flex-direction: column; gap: 28px; background: #FFFEFA; border: 1px solid #DED4BF; border-radius: 12px; box-shadow: 0 1px 2px rgba(26,23,21,0.05), 0 12px 32px rgba(26,23,21,0.06); transition: transform 0.7s cubic-bezier(0.2,0,0,1)">
+<div style="display: flex; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E9E1CE"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #E9E1CE"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #E9E1CE"></span></div>
+<div style="display: flex; gap: 24px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 22px; width: 88%; border-radius: 6px; background: #221E1B"></div>
+<div style="height: 22px; width: 62%; border-radius: 6px; background: #221E1B"></div>
+<div style="height: 8px; width: 76%; border-radius: 4px; background: #E9E1CE; margin-top: 10px"></div>
+<div style="height: 8px; width: 58%; border-radius: 4px; background: #E9E1CE"></div>
+<div style="height: 28px; width: 84px; border-radius: 6px; background: #E2581B; margin-top: 12px"></div>
+</div>
+<div style="width: 36%; height: 170px; border-radius: 8px; background: #F8F3E7"></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<div class="mock-win" style="position: absolute; left: 0; right: 0; top: 16%; height: 100%; display: flex; justify-content: center; align-items: flex-start; gap: 16px; transition: transform 0.7s cubic-bezier(0.2,0,0,1)">
+<sc-for list="{{ phones }}" as="p" hint-placeholder-count="2">
+<div style="width: 28%; height: 100%; margin-top: {{ p.top }}; box-sizing: border-box; padding: 24px 14px; display: flex; flex-direction: column; gap: 12px; background: #FFFEFA; border: 1px solid #DED4BF; border-radius: 24px; box-shadow: 0 1px 2px rgba(26,23,21,0.05), 0 12px 32px rgba(26,23,21,0.06)">
+<div style="height: 10px; width: 50%; border-radius: 5px; background: #E9E1CE"></div>
+<div style="height: 84px; border-radius: 10px; background: {{ p.c }}"></div>
+<div style="height: 40px; border-radius: 10px; background: #F8F3E7"></div>
+<div style="height: 40px; border-radius: 10px; background: #F8F3E7"></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;app&quot;,&quot;web&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;app&quot;},&quot;$preview&quot;:{&quot;width&quot;:532,&quot;height&quot;:332}}">
+class Component extends DCLogic {
+renderVals() {
+const k = this.props.kind ?? 'app';
+return {
+isApp: k === 'app', isWeb: k === 'web', isMobile: k === 'mobile',
+tint: ({ app: '#DCE5D2', web: '#F4DBC6', mobile: '#EDE2CB' })[k] || '#F0E9D9',
+rows: [{ w: '100%', c: '#E9E1CE' }, { w: '100%', c: '#F8F3E7' }, { w: '100%', c: '#F8F3E7' }, { w: '100%', c: '#F8F3E7' }],
+lines: [{ w: '55%' }, { w: '100%' }, { w: '86%' }, { w: '94%' }, { w: '68%' }],
+phones: [{ top: '0', c: '#221E1B' }, { top: '9%', c: '#F8F3E7' }]
+};
+}
+}
+</script>
+
+
+</body></html>

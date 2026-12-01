@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Wireframe media</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{ label }}" style="width: 100%; aspect-ratio: {{ ratio }}; position: relative; overflow: hidden; background: {{ tint }}; font-family: 'Geist', system-ui, sans-serif; color: #1A1715">
+<sc-if value="{{ isHero }}" hint-placeholder-val="{{ true }}">
+<div class="wa" style="position: absolute; left: 5%; top: 18%; width: 54%; height: 100%; transform: rotate(-7deg); box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: #FFFEFA; border: 1px solid #DED4BF; border-radius: 12px; box-shadow: 0 16px 36px rgba(26,23,21,0.16)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #1A1715"></span><span style="flex: 1"></span><span style="width: 36px; height: 6px; border-radius: 3px; background: #E9E1CE"></span><span style="width: 36px; height: 6px; border-radius: 3px; background: #E9E1CE"></span><span style="width: 36px; height: 6px; border-radius: 3px; background: #E9E1CE"></span></div>
+<div style="height: 26px; border-radius: 6px; background: #F8F3E7; border-left: 3px solid #E2581B"></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid #F0E9D9; border-radius: 8px"><span style="height: 44px; border-radius: 5px; background: #F0E9D9"></span><span style="height: 6px; width: 40%; border-radius: 3px; background: #E2581B"></span><span style="height: 6px; width: 80%; border-radius: 3px; background: #DED4BF"></span><span style="height: 12px; border-radius: 4px; background: #1A1715"></span></div></sc-for>
+</div>
+</div>
+<div class="wb" style="position: absolute; right: 4%; top: 9%; width: 50%; height: 100%; transform: rotate(5deg); box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #1A1715; border-radius: 12px; box-shadow: 0 20px 44px rgba(26,23,21,0.3)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #F8F3E7"></span><span style="flex: 1"></span><span style="width: 36px; height: 6px; border-radius: 3px; background: #403932"></span><span style="width: 36px; height: 6px; border-radius: 3px; background: #403932"></span></div>
+<div style="flex: none; height: 46%; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-left: 4%">
+<span style="height: 20px; width: 62%; border-radius: 5px; background: #F8F3E7"></span>
+<span style="height: 20px; width: 44%; border-radius: 5px; background: #F8F3E7"></span>
+<span style="height: 7px; width: 52%; border-radius: 4px; background: #57504A; margin-top: 6px"></span>
+<span style="display: flex; gap: 8px; margin-top: 8px"><span style="height: 22px; width: 76px; border-radius: 6px; background: #E2581B"></span><span style="height: 22px; width: 76px; border-radius: 6px; border: 1px solid #57504A; box-sizing: border-box"></span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><span style="height: 70px; border-radius: 8px; background: #2B2622"></span><span style="height: 70px; border-radius: 8px; background: #2B2622"></span><span style="height: 70px; border-radius: 8px; background: #2B2622"></span></div>
+</div>
+</sc-if>
+<sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+<div class="ws" style="position: absolute; left: 8%; right: 8%; top: 11%; height: 100%; transform: rotate(-2deg); box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: #FFFEFA; border: 1px solid #DED4BF; border-radius: 12px; box-shadow: 0 16px 36px rgba(26,23,21,0.14)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #1A1715"></span><span style="flex: 1"></span><span style="width: 44px; height: 6px; border-radius: 3px; background: #E9E1CE"></span><span style="width: 44px; height: 6px; border-radius: 3px; background: #E9E1CE"></span><span style="width: 44px; height: 6px; border-radius: 3px; background: #E9E1CE"></span></div>
+<div style="display: flex; gap: 14px">
+<div style="flex: 0 0 20%; display: flex; flex-direction: column; gap: 8px; padding-top: 4px"><span style="height: 20px; border-radius: 5px; border: 1px solid #DED4BF"></span><span style="height: 6px; width: 50%; border-radius: 3px; background: #DED4BF; margin-top: 6px"></span><span style="height: 6px; width: 70%; border-radius: 3px; background: #F0E9D9"></span><span style="height: 6px; width: 60%; border-radius: 3px; background: #F0E9D9"></span><span style="height: 6px; width: 50%; border-radius: 3px; background: #DED4BF; margin-top: 6px"></span><span style="height: 6px; width: 64%; border-radius: 3px; background: #F0E9D9"></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #F8F3E7; border-left: 3px solid #E2581B"><span style="font: 500 9px/12px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; border: 1px solid #DED4BF; border-radius: 4px; padding: 2px 5px">Professionals only</span><span style="font-size: 11px; line-height: 14px; font-weight: 500">Order after login</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid #F0E9D9; border-radius: 8px"><span style="height: 52px; border-radius: 5px; background: #F0E9D9"></span><span style="height: 6px; width: 40%; border-radius: 3px; background: #E2581B"></span><span style="height: 6px; width: 80%; border-radius: 3px; background: #DED4BF"></span><span style="height: 14px; border-radius: 4px; background: #1A1715"></span></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isNotice }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ notices }}" as="n" hint-placeholder-count="3">
+<div class="wn" style="position: absolute; left: {{ n.left }}; top: {{ n.top }}; width: 62%; transform: rotate({{ n.rot }}); box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: #FFFEFA; border: 1px solid #DED4BF; border-left: 3px solid {{ n.color }}; border-radius: 10px; box-shadow: 0 12px 28px rgba(26,23,21,0.12)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font: 500 9px/12px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; border: 1px solid #DED4BF; border-radius: 4px; padding: 2px 5px">{{ n.chip }}</span><span style="font-size: 12px; line-height: 16px; font-weight: 500">{{ n.title }}</span></div>
+<span style="height: 6px; width: 92%; border-radius: 3px; background: #F0E9D9"></span><span style="height: 6px; width: 70%; border-radius: 3px; background: #F0E9D9"></span>
+<span style="font: 400 10px/12px 'Geist Mono', monospace; color: #1A1715; text-decoration: underline">{{ n.link }}</span>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 5%; right: 5%; top: 50%; height: 1px; background: #1A1715; opacity: 0.35"></div>
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 5%">
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="4">
+<div class="wf" style="width: 21.5%; transform: translateY({{ n.y }}) rotate({{ n.rot }}); box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: {{ n.bg }}; color: {{ n.fg }}; border: 1px solid {{ n.bd }}; border-bottom-width: 2px; border-radius: 10px; box-shadow: 0 12px 28px rgba(26,23,21,0.12)">
+<span style="display: flex; align-items: center; gap: 6px; font: 500 9px/12px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ n.dot }}"></span>{{ n.step }}</span>
+<span style="font-size: 13px; line-height: 17px; font-weight: 600">{{ n.title }}</span>
+<span style="font-size: 11px; line-height: 15px; opacity: 0.75">{{ n.text }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isFlows }}" hint-placeholder-val="{{ false }}">
+<div class="wl" style="position: absolute; left: -3%; right: -3%; top: 10%; transform: rotate(-4deg); box-sizing: border-box; padding: 18px 6% 26px; display: flex; flex-direction: column; gap: 16px; background: #FFFEFA; border: 1px solid #DED4BF; box-shadow: 0 16px 36px rgba(26,23,21,0.14)">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 9px/12px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Login and registration</span><div style="display: flex; align-items: flex-start; gap: 8px"><sc-for list="{{ lane0 }}" as="s" hint-placeholder-count="9"><span style="flex: 1; height: {{ s.h }}; border-radius: 4px; background: {{ s.c }}"></span></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 9px/12px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Account</span><div style="display: flex; align-items: flex-start; gap: 8px"><sc-for list="{{ lane1 }}" as="s" hint-placeholder-count="9"><span style="flex: 1; height: {{ s.h }}; border-radius: 4px; background: {{ s.c }}"></span></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 9px/12px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Checkout</span><div style="display: flex; align-items: flex-start; gap: 8px"><sc-for list="{{ lane2 }}" as="s" hint-placeholder-count="9"><span style="flex: 1; height: {{ s.h }}; border-radius: 4px; background: {{ s.c }}"></span></sc-for></div></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hero&quot;,&quot;shop&quot;,&quot;notice&quot;,&quot;flow&quot;,&quot;flows&quot;],&quot;default&quot;:&quot;hero&quot;},&quot;ratio&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;16 / 10&quot;},&quot;$preview&quot;:{&quot;width&quot;:680,&quot;height&quot;:425}}">
+class Component extends DCLogic {
+renderVals() {
+const k = this.props.kind ?? 'hero';
+const tints = { hero: '#DCE5D2', shop: '#EDE2CB', notice: '#F4DBC6', flow: '#DCE5D2', flows: '#EDE2CB' };
+const labels = { hero: 'Wireframe of the home page and the shop', shop: 'Wireframe of a shop overview with a login notice', notice: 'Wireframes of the three access notices', flow: 'Diagram of the four account states', flows: 'Overview of the designed login, account and checkout screens' };
+const lane = (hs, hot) => hs.map((h, i) => ({ h: h + 'px', c: i === hot ? '#E2581B' : '#1A1715' }));
+const node = (step, title, text, y, rot, dark, dot) => ({ step: step, title: title, text: text, y: y, rot: rot, bg: dark ? '#1A1715' : '#FFFEFA', fg: dark ? '#F8F3E7' : '#1A1715', bd: dark ? '#070605' : '#DED4BF', dot: dot });
+return {
+label: labels[k] || 'Wireframe', tint: tints[k] || '#F0E9D9', ratio: this.props.ratio ?? '16 / 10',
+isHero: k === 'hero', isShop: k === 'shop', isNotice: k === 'notice', isFlow: k === 'flow', isFlows: k === 'flows',
+cells: [{}, {}, {}, {}, {}, {}],
+notices: [
+{ chip: 'Guest', title: 'Order after login', link: 'Log in | Create account', color: '#E2581B', left: '10%', top: '9%', rot: '-3deg' },
+{ chip: 'No access', title: 'Order with a B2B account only', link: 'Contact us', color: '#1A1715', left: '24%', top: '36%', rot: '2deg' },
+{ chip: 'In review', title: 'Your B2B access is being checked', link: 'Questions? Contact', color: '#3F7D4E', left: '14%', top: '63%', rot: '-1.5deg' }
+],
+nodes: [
+node('State 1', 'Guest', 'Sees every product and price.', '-22px', '-2deg', false, '#9E9589'),
+node('State 2', 'Private account', 'Orders home tests right away.', '16px', '1.5deg', false, '#E2581B'),
+node('State 3', 'In review', 'Staff check the proof.', '-12px', '-1deg', false, '#E2581B'),
+node('State 4', 'B2B account', 'Orders in all three professional shops.', '20px', '2deg', true, '#7FB58A')
+],
+lane0: lane([64, 64, 88, 64, 104, 64, 76, 64, 64], 4),
+lane1: lane([72, 96, 72, 72, 110, 72, 84, 72, 72], 1),
+lane2: lane([60, 60, 84, 60, 60, 96, 60, 60, 60], 5)
+};
+}
+}
+</script>
+
+
+</body></html>

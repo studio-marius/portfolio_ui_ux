@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Project page | VELLAP</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0;background:#12100E}
+a{color:#1A1715}a:hover{color:#070605}
+.nav:hover{background:#221E1B !important}
+.card{transition:border-color .15s ease-out,background .15s ease-out,transform .2s cubic-bezier(.2,0,0,1),box-shadow .2s ease-out}
+a.card:hover{border-color:#D3C8B2 !important;background:#FFFEFA !important;transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,23,21,.06)}
+a.card:active{transform:translateY(1px);box-shadow:none}
+a.card:hover .mock-win{transform:translateY(-10px)}
+a.card:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid #1A1715;outline-offset:2px}
+.badge .on{display:none}a.card:hover .badge .on{display:inline}a.card:hover .badge .off{display:none}
+a.card:hover .dot{background:#E2581B !important}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(3px)}
+.btn-dark:active{box-shadow:0 0 0 #070605 !important}
+.btn-light:active{box-shadow:0 0 0 #BDB4A6 !important}
+.btn-line:active{box-shadow:0 0 0 #DED4BF !important}
+.chip[aria-pressed="false"]:hover{background:#F0E9D9 !important}
+.chip:active{transform:translateY(1px)}
+.row{position:relative}.row>*{position:relative}
+.row::before{content:"";position:absolute;inset:0 -12px;border-radius:8px;background:transparent;transition:background .12s ease-out}
+.row:hover::before{background:#F7F1E5}
+.scroller{container-type:inline-size}
+.tab{position:absolute;left:-40px;left:calc(50% - 50cqw - 40px);width:16px;height:54px;border-radius:0 6px 6px 0;pointer-events:none}
+@media (max-width:860px){.tab{display:none}}
+@media (hover:hover) and (pointer:fine){a.card,a.card *{cursor:none !important}}
+.cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .12s ease-out;will-change:transform}
+.cur-in{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(.5) rotate(-12deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cur[data-on="1"]{opacity:1}.cur[data-on="1"] .cur-in{transform:scale(1) rotate(0deg)}
+.cur[data-down="1"] .cur-in{transform:scale(.88) rotate(-6deg)}
+.cur-tag{position:absolute;left:16px;top:20px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 5px;border-radius:4px 10px 10px 10px;background:#E2581B;color:#FFFEFA;font:500 11px/16px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 0 #A8400F;rotate:-3deg}
+.fx{position:fixed;left:0;top:0;width:0;height:0;z-index:9998;pointer-events:none}
+.fx i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+@media (hover:none){.cur{display:none}}
+.paper{background-image:radial-gradient(rgba(26,23,21,.028) 1px,transparent 1px),radial-gradient(rgba(26,23,21,.018) 1px,transparent 1px);background-size:3px 3px,5px 5px;background-position:0 0,1px 2px}
+.side>*{flex:1;min-height:0}
+.wa,.wb,.ws,.wn,.wf,.wl{transition:transform .6s cubic-bezier(.2,0,0,1)}
+:is(a.card,.hov):hover .wa{transform:rotate(-10deg) translate(-12px,-8px) !important}:is(a.card,.hov):hover .wb{transform:rotate(8deg) translate(10px,-14px) !important}
+:is(a.card,.hov):hover .ws{transform:rotate(0deg) translateY(-12px) !important}:is(a.card,.hov):hover .wl{transform:rotate(-1.5deg) translateY(-10px) !important}
+:is(a.card,.hov):hover .wn{transform:rotate(0deg) !important}:is(a.card,.hov):hover .wf{transform:translateY(0) rotate(0deg) !important}
+.hov:hover{border-color:#D3C8B2 !important;transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,23,21,.06)}
+.crumb{transition:color .12s ease-out}.crumb svg{transition:transform .2s cubic-bezier(.2,0,0,1)}.crumb:first-of-type:hover svg{transform:translateX(-3px)}.crumb:last-of-type:hover svg{transform:translateX(3px)}
+@media (max-width:860px){.side{position:static !important;height:auto !important}.shell{height:auto !important;overflow:visible !important}.scroller{height:auto !important;overflow:visible !important}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div class="shell" sc-camel-on-mouse-move="{{ curMove }}" sc-camel-on-mouse-leave="{{ curOut }}" sc-camel-on-mouse-down="{{ curDown }}" sc-camel-on-mouse-up="{{ curUp }}" style="height: 100vh; overflow: hidden; box-sizing: border-box; background-color: #12100E; background-image: radial-gradient(rgba(248,243,231,0.05) 0.6px, transparent 0.7px), linear-gradient(180deg, rgba(248,243,231,0.035), rgba(0,0,0,0.3)); background-size: 3px 3px, 100% 100%; padding: 8px 8px 8px 0; display: flex; flex-wrap: wrap; font-family: 'Geist', system-ui, sans-serif; font-size: 14px; line-height: 22px; color: #1A1715">
+<div class="side" style="flex: 0 0 auto; display: flex; flex-direction: column; position: sticky; top: 8px; align-self: flex-start; height: calc(100vh - 16px)">
+<dc-import name="Sidebar" active="ledger" page="project" hint-size="264px,900px"></dc-import>
+</div>
+<main class="paper scroller" style="height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #FDFAF2; border-radius: 16px; padding: 32px 40px 64px">
+<div style="width: 100%; max-width: 1088px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a class="crumb" href="Main.dc.html" style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 32px"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg><span>Projects / Product / VELLAP</span></a>
+<a class="crumb" href="#" style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 32px"><span>01 of 12 | Next: Northwind Studio</span><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+</div>
+<header style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
+<span class="tab" aria-hidden="true" style="bottom: -7px; background: #E2581B; color: #E2581B"></span>
+<h1 style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em">VELLAP</h1>
+<p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 24px; color: #57504A">One shop for private and professional customers of a diagnostics manufacturer, where only verified professionals can order professional products.</p>
+</header>
+<div style="background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px">
+<div class="card hov" style="display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px">
+<div style="overflow: hidden; border-radius: 7px"><dc-import name="Wire" kind="hero" ratio="16 / 9" hint-size="100%,600px"></dc-import></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 32px">
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid #F0E9D9">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Year</span>
+<div style="display: flex; flex-direction: column; font-size: 14px; line-height: 22px"><span>2026</span></div>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid #F0E9D9">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Role</span>
+<div style="display: flex; flex-direction: column; font-size: 14px; line-height: 22px"><span>Strategy and design lead</span><span>Technical lead</span></div>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid #F0E9D9">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Scope</span>
+<div style="display: flex; flex-direction: column; font-size: 14px; line-height: 22px"><span>4 shop areas, 2 account groups</span><span>4 account states</span></div>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid #F0E9D9">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Tools</span>
+<div style="display: flex; flex-direction: column; font-size: 14px; line-height: 22px"><span>Figma</span><span>WordPress, WooCommerce, Bricks</span></div>
+</div>
+</div>
+<section style="display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Problem</span>
+<p style="margin: 0; font-size: 16px; line-height: 26px">VELLAP sells rapid tests to private people, practices, pharmacies, labs and resellers. The old shop was open to professionals only. It had to welcome private customers too, without letting anyone unverified order professional products or see B2B terms.</p>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Solution</span>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Everyone can browse everything. What you can order depends on one thing, your account status. The shop explains that status at every step, so nobody hits a dead end.</p>
+</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 32px 48px; padding-top: 40px; border-top: 1px solid #F0E9D9">
+<div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">01 | Access model</span>
+<h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em">Two groups instead of a role for everyone.</h2>
+<p style="margin: 0; color: #57504A">New professional customers start with a private account, so they can log in and buy home tests on day one. Their proof is checked in the background, then the account moves to the professional group.</p>
+<p style="margin: 0; color: #57504A">After approval the original role no longer matters. Only private or professional does.</p>
+<dl style="margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; padding-top: 16px; border-top: 1px solid #F0E9D9">
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Considered</dt><dd style="margin: 0">One role per customer type, each with its own shop access.</dd>
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Chosen</dt><dd style="margin: 0; font-weight: 500">Two groups. Private and professional.</dd>
+<dt style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-top: 3px">Why</dt><dd style="margin: 0">One rule a customer can understand and staff can maintain.</dd>
+</dl>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px">
+<div class="card hov" style="display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px">
+<div style="overflow: hidden; border-radius: 7px"><dc-import name="Wire" kind="flow" ratio="16 / 10" hint-size="100%,425px"></dc-import></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 32px 48px; padding-top: 40px; border-top: 1px solid #F0E9D9">
+<div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">02 | States</span>
+<h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em">Every state has its own message.</h2>
+<p style="margin: 0; color: #57504A">A guest is led to the login. A logged-in customer without professional access is told what is missing. During the review the customer sees that the check is running and what still works in the meantime.</p>
+<p style="margin: 0; color: #57504A">The notice sits where the order button would be, and never looks like one.</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px">
+<div class="card hov" style="display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px">
+<div style="overflow: hidden; border-radius: 7px"><dc-import name="Wire" kind="notice" ratio="16 / 10" hint-size="100%,425px"></dc-import></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 32px 48px; padding-top: 40px; border-top: 1px solid #F0E9D9">
+<div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">03 | Shop structure</span>
+<h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em">Four shops, one account.</h2>
+<p style="margin: 0; color: #57504A">Home tests, tests for practices and pharmacies, components and reagents, and products for resellers each have their own shop with its own overview.</p>
+<p style="margin: 0; color: #57504A">Prices are visible to everyone. That was a deliberate change, because hidden prices made the shop feel closed.</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px">
+<div class="card hov" style="display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px">
+<div style="overflow: hidden; border-radius: 7px"><dc-import name="Wire" kind="shop" ratio="16 / 10" hint-size="100%,425px"></dc-import></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 32px 48px; padding-top: 40px; border-top: 1px solid #F0E9D9">
+<div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">04 | Prototypes</span>
+<h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em">Decided in Figma, not in code.</h2>
+<p style="margin: 0; color: #57504A">Registration, login, account and checkout were designed with every state, hover and error message before development started.</p>
+<p style="margin: 0; color: #57504A">The verification flow went through several clickable variants that were tested together with VELLAP.</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px">
+<div class="card hov" style="display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px">
+<div style="overflow: hidden; border-radius: 7px"><dc-import name="Wire" kind="flows" ratio="16 / 10" hint-size="100%,425px"></dc-import></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 0; padding-top: 40px; border-top: 1px solid #F0E9D9">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A; padding-bottom: 16px">Outcome</span>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9"><span style="flex: 0 0 200px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Shipped</span><span style="flex: 1 1 320px">Live at vellap.de</span></div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9"><span style="flex: 0 0 200px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Result</span><span style="flex: 1 1 320px">After the launch, management asked for the websites of three more companies in the network.</span></div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9"><span style="flex: 0 0 200px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Measured</span><span style="flex: 1 1 320px">[ADD ONE NUMBER, for example professional registrations or approval time]</span></div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-top: 1px solid #F0E9D9; border-bottom: 1px solid #F0E9D9"><span style="flex: 0 0 200px; font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Worked with</span><span style="flex: 1 1 320px">Management, graphics and marketing at VELLAP</span></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a class="btn btn-dark" href="https://vellap.de" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out; background: #2B2622; color: #FFFEFA; border: 0; box-shadow: 0 3px 0 #070605"><span style="margin-right: 8px">Visit live site</span><svg aria-hidden="true" width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="btn btn-line" href="Main.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out; background: #FFFEFA; color: #1A1715; border: 1px solid #DED4BF; box-shadow: 0 3px 0 #DED4BF">Back to projects</a>
+</div>
+<section style="display: flex; flex-direction: column; gap: 16px; padding-top: 40px; border-top: 1px solid #F0E9D9">
+<span style="font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A">Next project</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; display: flex; flex-direction: column">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="web" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">02</span>
+<span style="flex: 1; font-weight: 500">Northwind Studio</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Web | 2026</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Website for an architecture office. Structure, design and Webflow build.</p>
+</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F8F3E7; border: 1px solid #F0E9D9; border-radius: 16px; padding: 6px; display: flex; flex-direction: column">
+<a class="card" href="#" style="flex: 1; display: block; background: #FFFEFA; border: 1px solid #DED4BF; border-bottom-width: 2px; border-radius: 11px; padding: 4px; text-decoration: none; color: #1A1715">
+<div style="position: relative; overflow: hidden; border-radius: 7px; background: #F0E9D9">
+<dc-import name="Mock" kind="mobile" hint-size="100%,300px"></dc-import>
+<div class="badge" style="position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #FFFEFA; border: 1px solid #DED4BF; font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #57504A"><span class="dot" aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #9E9589"></span><span class="off">Loop 0:12</span><span class="on">Playing</span></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 2px">
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">03</span>
+<span style="flex: 1; font-weight: 500">Tandem</span>
+<span style="font: 400 12px/16px 'Geist Mono', monospace; color: #655D55">Product | 2025</span>
+</div>
+<p style="margin: 0; padding: 0 8px 10px; font-size: 13px; line-height: 20px; color: #57504A">Shared calendar for small teams. Redesign of scheduling on mobile.</p>
+</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<div class="cur" aria-hidden="true" data-on="0"><div class="cur-in"><svg width="24" height="26" sc-camel-view-box="0 0 24 26" style="position: absolute; left: -3px; top: -2px; filter: drop-shadow(0 2px 2px rgba(26,23,21,0.25))"><path d="M3.5 2.5 L20 11 L12.6 13.3 L9.4 20.6 Z" fill="#E2581B" stroke="#FFFEFA" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="cur-tag">View<svg width="11" height="11" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></div>
+<div class="fx" aria-hidden="true"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:4700}}">
+class Component extends DCLogic {
+renderVals() {
+const curEl = (e) => e.currentTarget && e.currentTarget.querySelector ? e.currentTarget.querySelector('.cur') : null;
+const curMove = (e) => { const c = curEl(e); if (!c) return; c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; const ne = e.nativeEvent || e; const path = ne.composedPath ? ne.composedPath() : [e.target]; let on = '0'; for (const n of path) { if (n && n.matches && n.matches('a.card')) { on = '1'; break; } } if (c.getAttribute('data-on') !== on) c.setAttribute('data-on', on); };
+const curOut = (e) => { const c = curEl(e); if (c) c.setAttribute('data-on', '0'); };
+const curUp = (e) => { const c = curEl(e); if (c) c.setAttribute('data-down', '0'); };
+const curDown = (e) => { const c = curEl(e); if (c) c.setAttribute('data-down', '1'); const ne0 = e.nativeEvent || e; const path0 = ne0.composedPath ? ne0.composedPath() : [e.target]; let isBtn = false; for (const n of path0) { if (n && n.matches && n.matches('button,.btn')) { isBtn = true; break; } } if (!isBtn) return; const root = e.currentTarget; const box = root && root.querySelector ? root.querySelector('.fx') : null; if (!box) return; const doc = root.ownerDocument; const win = doc.defaultView; if (win && win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const cols = ['#E2581B', '#F2A46F', '#EDE2CB', '#7FB58A', '#FFFEFA', '#1A1715']; for (let i = 0; i < 22; i++) { const p = doc.createElement('i'); const w = 5 + Math.random() * 6; const round = Math.random() < 0.3; p.style.cssText = 'width:' + w + 'px;height:' + (round ? w : w * (0.4 + Math.random() * 0.5)) + 'px;border-radius:' + (round ? '50%' : '1.5px') + ';background:' + cols[i % cols.length] + ';margin:-' + (w / 2) + 'px 0 0 -' + (w / 2) + 'px'; box.appendChild(p); if (!p.animate) { p.remove(); continue; } const ang = Math.random() * Math.PI * 2; const dist = 40 + Math.random() * 80; const dx = Math.cos(ang) * dist; const dy = Math.sin(ang) * dist - 30; const rot = (Math.random() * 720 - 360); const x = e.clientX; const y = e.clientY; const a = p.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) rotate(0deg) scale(0.6)', opacity: 1 }, { transform: 'translate(' + (x + dx) + 'px,' + (y + dy) + 'px) rotate(' + (rot * 0.6) + 'deg) scale(1)', opacity: 1, offset: 0.45, easing: 'ease-in' }, { transform: 'translate(' + (x + dx * 1.15) + 'px,' + (y + dy + 90 + Math.random() * 60) + 'px) rotate(' + rot + 'deg) scale(0.9)', opacity: 0 }], { duration: 750 + Math.random() * 450, easing: 'cubic-bezier(.15,.8,.3,1)', fill: 'forwards' }); a.onfinish = () => p.remove(); } };
+return { curMove: curMove, curOut: curOut, curDown: curDown, curUp: curUp };
+}
+}
+</script>
+
+
+</body></html>

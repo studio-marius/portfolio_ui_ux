@@ -1,0 +1,90 @@
+/*
+ * Interface copy: headings, labels, button texts, ARIA labels and page meta texts.
+ * Counts and numbers are passed in, never written here.
+ */
+import { SITE_OWNER } from '@/content/site';
+
+export const UI = {
+  skipLink: 'Skip to content',
+
+  meta: {
+    homeTitle: `${SITE_OWNER.name} | ${SITE_OWNER.jobTitle}`,
+    homeDescription: `${SITE_OWNER.name} is a product designer in ${SITE_OWNER.location}. Selected projects, skills and contact.`,
+    projectTitle: (projectTitle: string) => `${projectTitle} | ${SITE_OWNER.name}`,
+    notFoundTitle: `Page not found | ${SITE_OWNER.name}`,
+    notFoundDescription: 'This page does not exist.',
+  },
+
+  home: {
+    /** Visually hidden page heading, so the home page has one h1. */
+    pageHeading: `${SITE_OWNER.name}, ${SITE_OWNER.jobTitle.toLowerCase()}`,
+  },
+
+  projects: {
+    heading: 'Projects',
+    filterLabel: 'Filter projects',
+    allLabel: 'All',
+    showingCount: (visible: number, total: number) => `Showing ${visible} of ${total}`,
+    loadMore: (count: number) => `Load ${count} more`,
+  },
+
+  skills: {
+    heading: 'Skills',
+    intro: 'Toolkit, education and courses. Hover a row for an example.',
+  },
+
+  media: {
+    loopLabel: (duration: string) => `Loop ${duration}`,
+    playingLabel: 'Playing',
+  },
+
+  cursor: {
+    viewLabel: 'View',
+  },
+
+  sidebar: {
+    navLabel: 'Main',
+    homeLabel: `${SITE_OWNER.name}, home`,
+    toggleLabel: 'Toggle sidebar',
+    expandLabel: (itemLabel: string) => `Expand ${itemLabel}`,
+    collapseLabel: (itemLabel: string) => `Collapse ${itemLabel}`,
+    projectsLabel: 'Projects',
+    skillsLabel: 'Skills',
+    contactLabel: 'Contact',
+    cvLabel: 'CV',
+    contactButton: 'Get in touch',
+  },
+
+  contactSheet: {
+    dialogLabel: 'Contact',
+    closeLabel: 'Close',
+    backLabel: 'Back to the card',
+    flipButton: 'Write to me',
+  },
+
+  project: {
+    breadcrumbLabel: 'Breadcrumb',
+    breadcrumbRoot: 'Projects',
+    position: (number: string, total: string) => `${number} of ${total}`,
+    nextLabel: (title: string) => `Next: ${title}`,
+    metaYear: 'Year',
+    metaRole: 'Role',
+    metaScope: 'Scope',
+    metaTools: 'Tools',
+    problem: 'Problem',
+    solution: 'Solution',
+    considered: 'Considered',
+    chosen: 'Chosen',
+    why: 'Why',
+    outcome: 'Outcome',
+    visitLiveSite: 'Visit live site',
+    backToProjects: 'Back to projects',
+    nextProjects: 'Next project',
+  },
+
+  notFound: {
+    heading: 'Page not found',
+    text: 'This page does not exist or has moved.',
+    backHome: 'Back to the home page',
+  },
+} as const;

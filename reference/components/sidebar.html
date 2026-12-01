@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style></style>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main" style="font-family: 'Geist', system-ui, sans-serif; font-size: 14px; line-height: 22px; color: #F8F3E7; background-color: #12100E; background-image: radial-gradient(rgba(248,243,231,0.05) 0.6px, transparent 0.7px), linear-gradient(180deg, rgba(248,243,231,0.035), rgba(0,0,0,0.3)); background-size: 3px 3px, 100% 100%; box-sizing: border-box; width: {{ w }}; height: calc(100vh - 16px); padding: 24px {{ padX }} 20px; display: flex; flex-direction: column; align-items: {{ align }}; gap: 24px; transition: width 0.2s ease-out">
+<div style="display: flex; flex-direction: {{ headDir }}; align-items: center; gap: 12px; align-self: stretch; padding-left: {{ headPad }}">
+<a href="Main.dc.html" aria-label="Sandra Solberg, home" style="flex: none; width: 32px; height: 32px; border-radius: 8px; background: #F8F3E7; color: #12100E; display: flex; align-items: center; justify-content: center; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-decoration: none; box-shadow: 0 2px 0 #BDB4A6">SS</a>
+<sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
+<span style="flex: 1; display: flex; flex-direction: column">
+<span style="font-weight: 500">Sandra Solberg</span>
+<span style="font-size: 13px; line-height: 20px; color: #BDB4A6">Product designer</span>
+</span>
+</sc-if>
+<button class="nav" type="button" aria-label="Toggle sidebar" sc-camel-on-click="{{ toggle }}" style="flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #BDB4A6; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></svg>
+</button>
+</div>
+<sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="align-self: stretch; height: 1px; margin: 0 8px; background: #2B2622"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; align-self: stretch">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="12">
+<div class="nav" style="position: relative; display: flex; align-items: center; gap: 4px; min-height: 34px; margin-top: {{ item.mt }}; padding: 0 {{ item.padR }} 0 {{ item.pad }}; border-radius: 6px; background: {{ item.bg }}; transition: background 0.12s ease-out">
+<sc-if value="{{ item.top }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: -16px; top: 6px; width: 4px; height: 22px; border-radius: 0 4px 4px 0; background: {{ item.c }}; opacity: {{ item.co }}; transition: opacity 0.2s ease-out"></span></sc-if>
+<a href="{{ item.href }}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 34px; color: {{ item.color }}; font-size: {{ item.size }}; font-weight: {{ item.weight }}; text-decoration: none">
+<sc-if value="{{ item.top }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#BDB4A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.d }}"></path></svg></sc-if>
+<span style="flex: 1">{{ item.label }}</span><span style="font: 400 12px/16px 'Geist Mono', monospace; color: #9E9589">{{ item.count }}</span></a>
+<sc-if value="{{ item.kids }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{ item.togLabel }}" sc-camel-on-click="{{ item.tog }}" style="flex: none; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #9E9589; cursor: pointer"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{ item.rot }}); transition: transform 0.2s ease-out"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1; min-height: 24px"></div>
+<div style="display: flex; flex-direction: column; gap: 16px; align-self: stretch">
+<div style="display: flex; gap: 16px; padding-left: 8px; font: 400 12px/16px 'Geist Mono', monospace">
+<a href="#" style="color: #BDB4A6; text-decoration: none; display: inline-flex; align-items: center; gap: 6px"><span>CV</span><svg aria-hidden="true" width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+<sc-if value="{{ hasCb }}" hint-placeholder-val="{{ false }}"><button class="btn btn-light" type="button" sc-camel-on-click="{{ onContact }}" style="display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #F8F3E7; color: #12100E; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; box-shadow: 0 3px 0 #BDB4A6; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; border: 0; width: 100%; cursor: pointer">Get in touch</button></sc-if>
+<sc-if value="{{ noCb }}" hint-placeholder-val="{{ true }}"><a class="btn btn-light" href="{{ contactHref }}" style="display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #F8F3E7; color: #12100E; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; box-shadow: 0 3px 0 #BDB4A6; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out">Get in touch</a></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ collapsed }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ rail }}" as="item" hint-placeholder-count="3">
+<a class="nav" href="{{ item.href }}" aria-label="{{ item.label }}" title="{{ item.label }}" style="position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: {{ item.bg }}; transition: background 0.12s ease-out"><span aria-hidden="true" style="position: absolute; left: -12px; top: 9px; width: 4px; height: 22px; border-radius: 0 4px 4px 0; background: {{ item.c }}; opacity: {{ item.co }}; transition: opacity 0.2s ease-out"></span><svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#DED4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.d }}"></path></svg></a>
+</sc-for>
+</div>
+<div style="flex: 1; min-height: 24px"></div>
+<sc-if value="{{ hasCb }}" hint-placeholder-val="{{ false }}"><button class="btn btn-light" type="button" aria-label="Get in touch" title="Get in touch" sc-camel-on-click="{{ onContact }}" style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #F8F3E7; box-shadow: 0 3px 0 #BDB4A6; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; border: 0; padding: 0; cursor: pointer"><svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#12100E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mailD }}"></path></svg></button></sc-if>
+<sc-if value="{{ noCb }}" hint-placeholder-val="{{ true }}"><a class="btn btn-light" href="{{ contactHref }}" aria-label="Get in touch" title="Get in touch" style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #F8F3E7; box-shadow: 0 3px 0 #BDB4A6; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out"><svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#12100E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mailD }}"></path></svg></a></sc-if>
+</sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;projects&quot;,&quot;ledger&quot;,&quot;skills&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;projects&quot;},&quot;page&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;project&quot;],&quot;default&quot;:&quot;home&quot;},&quot;startCollapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;onContact&quot;:{&quot;editor&quot;:null},&quot;$preview&quot;:{&quot;width&quot;:264,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'projects';
+const home = (this.props.page ?? 'home') === 'home';
+const st = this.state || {};
+const collapsed = st.collapsed === undefined ? !!this.props.startCollapsed : st.collapsed;
+const sq = (x, y) => 'M' + (x + 1) + ' ' + y + 'h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z';
+const D = {
+projects: sq(3, 3) + sq(14, 3) + sq(14, 14) + sq(3, 14),
+skills: 'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+about: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+contact: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'
+};
+const to = (anchor) => home ? '#' + anchor : 'Main.dc.html';
+const mk = (id, label, count, href, lvl, icon, mt) => ({
+c: C[id] || 'transparent', co: (a === id || (id === 'projects' && a === 'ledger')) ? 1 : 0,
+label: label, count: count, href: href, top: lvl === 0, d: icon ? D[icon] : '',
+pad: [8, 32, 48][lvl] + 'px', mt: mt ? '8px' : '0',
+weight: lvl === 0 ? 500 : 400, size: lvl === 2 ? '13px' : '14px',
+bg: a === id ? '#2B2622' : 'transparent',
+color: (a === id || lvl === 0) ? '#F8F3E7' : '#BDB4A6'
+});
+const railActive = a === 'ledger' ? 'projects' : a;
+const C = { projects: '#E2581B', skills: '#F2A46F', contact: '#7FB58A' };
+const open = { projects: st.o_projects !== false, product: st.o_product !== false, skills: st.o_skills === true };
+const tree = [
+['projects', 'Projects', '12', to('projects'), 0, 'projects', false, null],
+['product', 'Product', '5', to('projects'), 1, null, false, 'projects'],
+['ledger', 'VELLAP', '', 'Project.dc.html', 2, null, false, 'product'],
+['tandem', 'Tandem', '', to('projects'), 2, null, false, 'product'],
+['halo', 'Halo', '', to('projects'), 2, null, false, 'product'],
+['web', 'Web', '4', to('projects'), 1, null, false, 'projects'],
+['exp', 'Experiments', '3', to('projects'), 1, null, false, 'projects'],
+['skills', 'Skills', '3', to('skills'), 0, 'skills', true, null],
+['toolkit', 'Toolkit', '', to('toolkit'), 1, null, false, 'skills'],
+['education', 'Education', '', to('education'), 1, null, false, 'skills'],
+['courses', 'Courses', '', to('courses'), 1, null, false, 'skills'],
+['contact', 'Contact', '', to('contact'), 0, 'contact', true, null]
+];
+const parentOf = {}; tree.forEach((t) => { parentOf[t[0]] = t[7]; });
+const shown = (id) => { let p = parentOf[id]; while (p) { if (!open[p]) return false; p = parentOf[p]; } return true; };
+const items = tree.filter((t) => shown(t[0])).map((t) => {
+const it = mk(t[0], t[1], t[2], t[3], t[4], t[5], t[6]);
+const kids = open[t[0]] !== undefined;
+it.kids = kids; it.padR = kids ? '4px' : '8px'; it.rot = kids && open[t[0]] ? '0deg' : '-90deg';
+it.togLabel = (kids && open[t[0]] ? 'Collapse ' : 'Expand ') + t[1];
+it.tog = () => { const u = {}; u['o_' + t[0]] = !open[t[0]]; this.setState(u); };
+return it;
+});
+const cb = typeof this.props.onContact === 'function' ? this.props.onContact : null;
+return {
+hasCb: !!cb, noCb: !cb, onContact: cb || (() => {}),
+expanded: !collapsed, collapsed: collapsed,
+w: collapsed ? '64px' : '264px', padX: collapsed ? '12px' : '16px',
+align: collapsed ? 'center' : 'stretch', headDir: collapsed ? 'column' : 'row', headPad: collapsed ? '0' : '8px',
+toggle: () => this.setState({ collapsed: !collapsed }),
+contactHref: to('contact'), mailD: D.contact,
+items: items,
+rail: [
+{ label: 'Projects', c: C.projects, co: railActive === 'projects' ? 1 : 0, href: to('projects'), d: D.projects, bg: railActive === 'projects' ? '#2B2622' : 'transparent' },
+{ label: 'Skills', c: C.skills, co: railActive === 'skills' ? 1 : 0, href: to('skills'), d: D.skills, bg: railActive === 'skills' ? '#2B2622' : 'transparent' },
+{ label: 'Contact', c: C.contact, co: railActive === 'contact' ? 1 : 0, href: to('contact'), d: D.contact, bg: railActive === 'contact' ? '#2B2622' : 'transparent' }
+]
+};
+}
+}
+</script>
+
+
+</body></html>
