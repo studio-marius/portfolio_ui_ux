@@ -18,6 +18,7 @@ export function FilterChip({ label, count, isPressed, onSelect }: FilterChipProp
     <button
       type="button"
       aria-pressed={isPressed}
+      data-ascii="fade"
       onClick={onSelect}
       className={classNames(BASE_CLASSES, isPressed ? PRESSED_CLASSES : IDLE_CLASSES)}
     >

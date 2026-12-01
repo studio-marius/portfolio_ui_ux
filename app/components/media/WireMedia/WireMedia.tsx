@@ -37,6 +37,7 @@ export function WireMedia({ kind, aspect }: WireMediaProps) {
     <div
       role="img"
       aria-label={WIRE_MEDIA_LABELS[kind]}
+      data-ascii="media"
       className={classNames(
         'relative w-full overflow-hidden font-sans text-ink',
         ASPECT_CLASSES[aspect],
