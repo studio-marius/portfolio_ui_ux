@@ -8,8 +8,6 @@ type CardSide = 'front' | 'back';
 export type ContactSheetProps = {
   isOpen: boolean;
   onClose: () => void;
-  /** Reports the dialog element, so overlays like confetti can render above it. */
-  onDialogChange: (dialog: HTMLDialogElement | null) => void;
 };
 
 /**
@@ -17,16 +15,11 @@ export type ContactSheetProps = {
  * A modal dialog: focus moves into it, Escape and a click outside close it,
  * and focus returns to the button that opened it.
  */
-export function ContactSheet({ isOpen, onClose, onDialogChange }: ContactSheetProps) {
+export function ContactSheet({ isOpen, onClose }: ContactSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<Element | null>(null);
   const [side, setSide] = useState<CardSide>('front');
   const [hasFlippedBack, setHasFlippedBack] = useState(false);
-
-  useEffect(() => {
-    onDialogChange(dialogRef.current);
-    return () => onDialogChange(null);
-  }, [onDialogChange]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
