@@ -12,6 +12,7 @@ export function PortraitCard() {
         <div
           role="img"
           aria-label={portrait.placeholderLabel}
+          data-ascii="media"
           className="flex aspect-portrait items-center justify-center rounded-media bg-placeholder-web font-mono text-label font-medium tracking-label text-muted uppercase"
         >
           {portrait.placeholderText}

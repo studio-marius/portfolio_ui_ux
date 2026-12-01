@@ -2,6 +2,7 @@ import { type ReactNode, useCallback, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { ContactSheet } from '@/components/contact/ContactSheet';
 import { CustomCursor } from '@/components/effects/CustomCursor';
+import { PageReveal } from '@/components/effects/PageReveal';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { UI } from '@/content/ui';
 import { useScrollReset } from '@/hooks/useScrollReset';
@@ -68,7 +69,7 @@ export function AppShell({ children }: AppShellProps) {
         tabIndex={-1}
         className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-16 focus:outline-none desktop:h-shell desktop:overflow-y-auto"
       >
-        {children}
+        <PageReveal>{children}</PageReveal>
       </main>
 
       <ContactSheet isOpen={isContactOpen} onClose={closeContact} />
