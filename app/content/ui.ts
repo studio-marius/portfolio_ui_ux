@@ -48,6 +48,8 @@ export const UI = {
     navLabel: 'Main',
     homeLabel: `${SITE_OWNER.name}, home`,
     toggleLabel: 'Toggle sidebar',
+    openMenuLabel: 'Open menu',
+    closeMenuLabel: 'Close menu',
     expandLabel: (itemLabel: string) => `Expand ${itemLabel}`,
     collapseLabel: (itemLabel: string) => `Collapse ${itemLabel}`,
     projectsLabel: 'Projects',

@@ -29,7 +29,7 @@ export type SkillTableProps = {
 /** One skill group: tinted header with a derived count, then its rows. */
 export function SkillTable({ group, firstRowIndex }: SkillTableProps) {
   return (
-    <section id={group.id} className="flex scroll-mt-9.25 flex-col">
+    <section id={group.id} className="flex scroll-mt-22 flex-col desktop:scroll-mt-9.25">
       <TableHeader title={group.title} countLabel={formatCount(group.rows.length, group.unit)} />
       <div className="border-b border-border-soft">
         {group.rows.map((row, index) => (

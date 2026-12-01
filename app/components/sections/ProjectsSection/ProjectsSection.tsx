@@ -16,7 +16,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative flex scroll-mt-9.25 flex-col gap-x-12 gap-y-8 desktop:grid desktop:grid-projects"
+      className="relative flex scroll-mt-22 flex-col gap-x-12 gap-y-8 desktop:grid desktop:scroll-mt-9.25 desktop:grid-projects"
     >
       <SectionTab tone="projects" placement="heading-row" />
 

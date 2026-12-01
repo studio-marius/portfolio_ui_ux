@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { UI } from '@/content/ui';
 import type { ExternalLink } from '@/types/link';
@@ -15,9 +14,10 @@ export type DefinitionListItem = {
 /** `relaxed`: the About facts. `compact`: decisions inside a case study section. */
 export type DefinitionListSpacing = 'relaxed' | 'compact';
 
+/* Phones stack each term above its description. From the desktop breakpoint they sit in two columns. */
 const SPACING_CLASSES: Record<DefinitionListSpacing, string> = {
-  relaxed: 'gap-x-6 gap-y-2.5',
-  compact: 'gap-x-4 gap-y-2',
+  relaxed: 'gap-4 desktop:gap-x-6 desktop:gap-y-2.5',
+  compact: 'gap-3 desktop:gap-x-4 desktop:gap-y-2',
 };
 
 export type DefinitionListProps = {
@@ -31,11 +31,15 @@ export type DefinitionListProps = {
 export function DefinitionList({ items, spacing, className }: DefinitionListProps) {
   return (
     <dl
-      className={classNames('m-0 grid grid-cols-definition', SPACING_CLASSES[spacing], className)}
+      className={classNames(
+        'm-0 flex flex-col desktop:grid desktop:grid-cols-definition',
+        SPACING_CLASSES[spacing],
+        className,
+      )}
     >
       {items.map((item) => (
-        <Fragment key={item.term}>
-          <Eyebrow as="dt" className="pt-0.75">
+        <div key={item.term} className="flex flex-col gap-1 desktop:contents">
+          <Eyebrow as="dt" className="desktop:pt-0.75">
             {item.term}
           </Eyebrow>
           <dd className={classNames('m-0', item.isEmphasized && 'font-medium')}>
@@ -55,7 +59,7 @@ export function DefinitionList({ items, spacing, className }: DefinitionListProp
               </>
             )}
           </dd>
-        </Fragment>
+        </div>
       ))}
     </dl>
   );

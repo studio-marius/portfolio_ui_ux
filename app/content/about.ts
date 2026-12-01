@@ -12,7 +12,10 @@ export const ABOUT: AboutContent = {
     {
       term: 'Latest highlight',
       description: 'Publishing my own calendar:',
-      link: { label: 'studio.marius-lassl.com', href: 'https://studio.marius-lassl.com/#/calendar-2027' },
+      link: {
+        label: 'studio.marius-lassl.com',
+        href: 'https://studio.marius-lassl.com/#/calendar-2027',
+      },
     },
   ],
   portrait: {
