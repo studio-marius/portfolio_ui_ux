@@ -39,7 +39,7 @@
   --color-accent: #e2581b;
   --color-accent-deep: #a8400f;
 
-  /* Colours: section markers (sidebar, section tabs, card stripes, confetti) */
+  /* Colours: section markers (sidebar, section tabs, business card stripes) */
   --color-marker-projects: #e2581b;
   --color-marker-skills: #f2a46f;
   --color-marker-contact: #7fb58a;
@@ -117,7 +117,6 @@
 
   /* Radii: card, media and 2xl nest concentrically (16 - 4 - 1 = 11, 11 - 4 = 7) */
   --radius-*: initial;
-  --radius-confetti: 1.5px;
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-media: 7px;
@@ -178,42 +177,12 @@
 
 @custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
 
-/* Textures and values that need calc() or container units. */
-@utility bg-shell-texture {
+/* Values that need gradients, calc() or container units. */
+
+/* The dark shell with its soft top-to-bottom shade. */
+@utility bg-shell-shade {
   background-color: var(--color-shell);
-  background-image:
-    radial-gradient(rgb(248 243 231 / 0.05) 0.6px, transparent 0.7px),
-    linear-gradient(180deg, rgb(248 243 231 / 0.035), rgb(0 0 0 / 0.3));
-  background-size:
-    3px 3px,
-    100% 100%;
-}
-
-@utility bg-paper-texture {
-  background-image:
-    radial-gradient(rgb(26 23 21 / 0.028) 1px, transparent 1px),
-    radial-gradient(rgb(26 23 21 / 0.018) 1px, transparent 1px);
-  background-size:
-    3px 3px,
-    5px 5px;
-  background-position:
-    0 0,
-    1px 2px;
-}
-
-@utility bg-business-card-texture {
-  background-image:
-    radial-gradient(rgb(248 243 231 / 0.1) 0.6px, transparent 0.7px),
-    radial-gradient(rgb(248 243 231 / 0.07) 0.6px, transparent 0.7px),
-    radial-gradient(rgb(0 0 0 / 0.35) 0.6px, transparent 0.7px);
-  background-size:
-    2px 2px,
-    3px 3px,
-    5px 5px;
-  background-position:
-    0 0,
-    1px 1px,
-    2px 3px;
+  background-image: linear-gradient(180deg, rgb(248 243 231 / 0.035), rgb(0 0 0 / 0.3));
 }
 
 /* Viewport height minus the shell's 8px inset above and below. */

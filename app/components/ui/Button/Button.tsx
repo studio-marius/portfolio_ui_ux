@@ -46,11 +46,10 @@ export function Button(props: ButtonProps) {
     props.className,
   );
 
-  // Links get data-confetti so the confetti burst treats them like buttons.
   if (props.to !== undefined) {
     const { variant, size, className, to, children, ...anchorProps } = props;
     return (
-      <Link to={to} className={classes} data-confetti="" {...anchorProps}>
+      <Link to={to} className={classes} {...anchorProps}>
         {children}
       </Link>
     );
@@ -59,7 +58,7 @@ export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
     const { variant, size, className, href, children, ...anchorProps } = props;
     return (
-      <a href={href} className={classes} data-confetti="" {...anchorProps}>
+      <a href={href} className={classes} {...anchorProps}>
         {children}
       </a>
     );

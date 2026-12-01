@@ -46,7 +46,7 @@ export function Sidebar({
     <nav
       aria-label={UI.sidebar.navLabel}
       className={classNames(
-        'flex h-shell flex-col gap-6 bg-shell-texture pt-6 pb-5 font-sans text-body text-on-shell transition-all duration-200 ease-out **:focus-visible:outline-on-shell',
+        'flex h-shell flex-col gap-6 bg-shell-shade pt-6 pb-5 font-sans text-body text-on-shell transition-all duration-200 ease-out **:focus-visible:outline-on-shell',
         isCollapsed ? 'w-rail items-center px-3' : 'w-sidebar items-stretch px-4',
       )}
     >
