@@ -1,10 +1,14 @@
 import { Fragment } from 'react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { UI } from '@/content/ui';
+import type { ExternalLink } from '@/types/link';
 import { classNames } from '@/utils/classNames';
 
 export type DefinitionListItem = {
   term: string;
   description: string;
+  /** Optional link after the description. Opens in a new tab. */
+  link?: ExternalLink;
   isEmphasized?: boolean;
 };
 
@@ -36,6 +40,20 @@ export function DefinitionList({ items, spacing, className }: DefinitionListProp
           </Eyebrow>
           <dd className={classNames('m-0', item.isEmphasized && 'font-medium')}>
             {item.description}
+            {item.link && (
+              <>
+                {' '}
+                <a
+                  href={item.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline"
+                >
+                  {item.link.label}
+                  <span className="sr-only"> {UI.newTabHint}</span>
+                </a>
+              </>
+            )}
           </dd>
         </Fragment>
       ))}

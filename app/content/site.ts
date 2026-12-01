@@ -33,7 +33,7 @@ export const SITE_OWNER: SiteOwner = {
   initials: OWNER_NAME_PARTS.map((part) => part.charAt(0))
     .join('')
     .toUpperCase(),
-  jobTitle: 'Product designer',
+  jobTitle: 'UI/UX-Designer',
   email: 'kontakt@marius-lassl.com',
   phone: '+43 664 5859370',
   location: 'Austria',

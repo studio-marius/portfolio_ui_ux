@@ -1,21 +1,25 @@
+import portraitImage from '@/assets/about-me/portrait.jpeg';
 import { SITE_OWNER } from '@/content/site';
 import type { AboutContent } from '@/types/about';
 
 export const ABOUT: AboutContent = {
-  heading: `Hi, I am ${SITE_OWNER.firstName}.`,
-  // TODO(content): intro text from the sketch's sample persona
+  heading: `Hey, I am ${SITE_OWNER.firstName}.`,
   intro:
-    'I design products people have to use every day, so I try to make them calm. Before screens I studied printmaking, which is why I still care a bit too much about paper.',
-  // TODO(content): facts from the sketch's sample persona
+    "I design everyday interfaces and websites with clear direction and none of the visual nonsense. My background is technical, but I still like a playful touch where it doesn't get in the way, so I'm currently taking a course on whimsical animation.",
   facts: [
-    { term: 'Currently', description: 'Learning to throw pots. Badly.' },
-    { term: 'Fuel', description: 'Flat white, one sugar' },
-    { term: 'Off screen', description: 'Bouldering and slow trains' },
-    { term: 'Unpopular opinion', description: 'Dark mode is overrated' },
+    { term: 'Currently', description: 'Learning how to paint miniatures' },
+    { term: 'Off screen', description: 'Sport climbing and photographing birds' },
+    {
+      term: 'Latest highlight',
+      description: 'Publishing my own calendar:',
+      link: { label: 'studio.marius-lassl.com', href: 'https://studio.marius-lassl.com/#/calendar-2027' },
+    },
   ],
   portrait: {
-    placeholderLabel: 'Portrait placeholder',
-    placeholderText: '[Your portrait]', // TODO(content): real portrait
+    src: portraitImage,
+    alt: `${SITE_OWNER.name} outdoors on a sunny day, checking a camera`,
+    width: 1185,
+    height: 1389,
     caption: `${SITE_OWNER.firstName}, ${SITE_OWNER.location}, 2026`,
   },
   contactPrompt: 'Building something? Tell me about it.',
