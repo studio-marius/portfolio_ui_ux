@@ -36,20 +36,26 @@
   --color-ink: #1a1715;
   --color-muted: #57504a;
   --color-subtle: #655d55;
-  --color-accent: #e2581b;
-  --color-accent-deep: #a8400f;
+  --color-accent: #6f9be8;
+  --color-accent-deep: #4a73c2;
 
-  /* Colours: section markers (sidebar, section tabs, business card stripes) */
-  --color-marker-projects: #e2581b;
+  /* Colours: section markers (sidebar and section tabs) */
+  --color-marker-projects: #7fb58a;
   --color-marker-skills: #f2a46f;
-  --color-marker-contact: #7fb58a;
-  --color-marker-neutral: #ede2cb;
+  --color-marker-contact: #6f9be8;
+
+  /* Colours: the four stripes across the business card, fixed and independent of the markers */
+  --color-card-stripe-ember: #e2581b;
+  --color-card-stripe-peach: #f2a46f;
+  --color-card-stripe-sand: #ede2cb;
+  --color-card-stripe-sage: #7fb58a;
 
   /* Colours: media placeholders */
   --color-placeholder-app: #dce5d2;
   --color-placeholder-web: #f4dbc6;
   --color-placeholder-mobile: #ede2cb;
   --color-placeholder-positive: #3f7d4e;
+  --color-placeholder-approved: #7fb58a;
 
   /* Typography */
   --font-*: initial;
@@ -160,6 +166,7 @@
   --animate-*: initial;
   --animate-sheet-rise: sheet-rise 450ms cubic-bezier(0.2, 0, 0, 1);
   --animate-card-flip: card-flip 320ms cubic-bezier(0.2, 0, 0, 1);
+  --animate-backdrop-fade: backdrop-fade 250ms cubic-bezier(0, 0, 0.58, 1);
 
   /* The sheet itself is rotated -2deg, so -8deg here starts the rise at -10deg like the sketch. */
   @keyframes sheet-rise {
@@ -171,6 +178,12 @@
   @keyframes card-flip {
     from {
       transform: rotateY(90deg);
+    }
+  }
+
+  @keyframes backdrop-fade {
+    from {
+      opacity: 0;
     }
   }
 }

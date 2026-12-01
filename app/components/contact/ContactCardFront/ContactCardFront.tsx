@@ -7,12 +7,12 @@ import { SITE_OWNER } from '@/content/site';
 import { UI } from '@/content/ui';
 import { classNames } from '@/utils/classNames';
 
-/** The section colours as four stripes across the card. */
+/** The four stripes across the card. */
 const STRIPE_CLASSES = [
-  'bg-marker-projects',
-  'bg-marker-skills',
-  'bg-marker-neutral',
-  'bg-marker-contact',
+  'bg-card-stripe-ember',
+  'bg-card-stripe-peach',
+  'bg-card-stripe-sand',
+  'bg-card-stripe-sage',
 ];
 
 export type ContactCardFrontProps = {
