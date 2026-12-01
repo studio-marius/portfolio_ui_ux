@@ -1,4 +1,4 @@
-import { type MouseEvent, useState } from 'react';
+import { type MouseEvent, useEffect, useState } from 'react';
 import { SidebarRailItem } from '@/components/layout/SidebarRailItem';
 import { SidebarTree } from '@/components/layout/SidebarTree';
 import { Button } from '@/components/ui/Button';
@@ -14,6 +14,7 @@ import { buildSidebarTree, getInitiallyOpenItemIds, RAIL_SECTIONS } from '@/util
 import { HOME_PATH } from '@/utils/paths';
 
 const SIDEBAR_TREE = buildSidebarTree();
+const MENU_BODY_ID = 'site-menu';
 
 export type SidebarProps = {
   isHomePage: boolean;
@@ -24,7 +25,11 @@ export type SidebarProps = {
   onContact: () => void;
 };
 
-/** Dark navigation column. Collapses to an icon rail. */
+/**
+ * Site navigation.
+ * Phones: a sticky top bar whose menu button opens the full menu over the page.
+ * Desktop: the dark sidebar column, which collapses to an icon rail.
+ */
 export function Sidebar({
   isHomePage,
   activeItemId,
@@ -33,27 +38,51 @@ export function Sidebar({
   onContact,
 }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollToSection = useSectionScroll();
 
-  /** On the home page, section links scroll smoothly instead of navigating. */
+  // Escape closes the open mobile menu.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
+
+  /** Closes the mobile menu. On the home page, section links scroll smoothly instead of navigating. */
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, to: string) => {
+    setIsMenuOpen(false);
     const [path, sectionId] = to.split('#');
     if (!isHomePage || path !== HOME_PATH || !sectionId) return;
     if (scrollToSection(sectionId)) event.preventDefault();
+  };
+
+  const handleContact = () => {
+    setIsMenuOpen(false);
+    onContact();
   };
 
   return (
     <nav
       aria-label={UI.sidebar.navLabel}
       className={classNames(
-        'flex h-shell flex-col gap-6 bg-shell-shade pt-6 pb-5 font-sans text-body text-on-shell transition-all duration-200 ease-out **:focus-visible:outline-on-shell',
-        isCollapsed ? 'w-rail items-center px-3' : 'w-sidebar items-stretch px-4',
+        'flex flex-col rounded-b-2xl bg-shell-shade font-sans text-body text-on-shell **:focus-visible:outline-on-shell',
+        // Phones: closed it is the top bar, open it covers the page.
+        isMenuOpen ? 'absolute inset-x-0 top-0 h-shell shadow-float' : 'h-18',
+        // Desktop: the sidebar column.
+        'desktop:static desktop:h-shell desktop:gap-6 desktop:rounded-none desktop:pt-6 desktop:pb-5 desktop:shadow-none desktop:transition-all desktop:duration-200 desktop:ease-out',
+        isCollapsed
+          ? 'desktop:w-rail desktop:items-center desktop:px-3'
+          : 'desktop:w-sidebar desktop:items-stretch desktop:px-4',
       )}
     >
       <div
         className={classNames(
-          'flex items-center gap-3 self-stretch',
-          isCollapsed ? 'flex-col' : 'flex-row pl-2',
+          'flex h-18 flex-none items-center gap-3 self-stretch px-5 desktop:h-auto desktop:border-b-0 desktop:px-0',
+          isMenuOpen && 'border-b border-shell-raised',
+          isCollapsed ? 'desktop:flex-col' : 'desktop:pl-2',
         )}
       >
         <Monogram
@@ -62,25 +91,76 @@ export function Sidebar({
           to={HOME_PATH}
           label={UI.sidebar.homeLabel}
         />
-        {!isCollapsed && (
-          <span className="flex flex-1 flex-col">
-            <span className="font-medium">{SITE_OWNER.name}</span>
-            <span className="text-small text-on-shell-muted">{SITE_OWNER.jobTitle}</span>
+        <span
+          className={classNames('flex min-w-0 flex-1 flex-col', isCollapsed && 'desktop:hidden')}
+        >
+          <span className="text-lead font-medium desktop:text-body">{SITE_OWNER.name}</span>
+          <span className="text-body text-on-shell-muted desktop:text-small">
+            {SITE_OWNER.jobTitle}
           </span>
-        )}
+        </span>
+
+        {/* Desktop: collapse the sidebar to an icon rail. */}
         <button
           type="button"
           aria-label={UI.sidebar.toggleLabel}
           aria-expanded={!isCollapsed}
           onClick={() => setIsCollapsed((collapsed) => !collapsed)}
-          className="flex size-8 flex-none cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent text-on-shell-muted transition duration-120 ease-out hover:bg-shell-hover"
+          className="hidden size-8 flex-none cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent text-on-shell-muted transition duration-120 ease-out hover:bg-shell-hover desktop:flex"
         >
           <Icon name="sidebar" size={16} />
         </button>
+
+        {/* Phones: open and close the menu. */}
+        <button
+          type="button"
+          aria-label={isMenuOpen ? UI.sidebar.closeMenuLabel : UI.sidebar.openMenuLabel}
+          aria-expanded={isMenuOpen}
+          aria-controls={MENU_BODY_ID}
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-lg border-0 bg-shell-raised text-on-shell desktop:hidden"
+        >
+          <Icon name={isMenuOpen ? 'close' : 'menu'} size={20} />
+        </button>
       </div>
 
-      {isCollapsed ? (
-        <>
+      {/* The full menu: on phones only while open, on desktop whenever the sidebar is expanded. */}
+      <div
+        id={MENU_BODY_ID}
+        className={classNames(
+          'flex-1 flex-col gap-6 self-stretch px-4 py-5 desktop:p-0',
+          isMenuOpen ? 'flex' : 'hidden',
+          isCollapsed ? 'desktop:hidden' : 'desktop:flex',
+        )}
+      >
+        <div aria-hidden="true" className="mx-2 hidden h-px bg-shell-raised desktop:block" />
+        <SidebarTree
+          items={SIDEBAR_TREE}
+          activeItemId={activeItemId}
+          activeSection={activeSection}
+          initiallyOpenItemIds={getInitiallyOpenItemIds(activeCategory)}
+          onNavigate={(event, item) => handleNavigate(event, item.to)}
+        />
+        <div className="min-h-6 flex-1" />
+        <div className="flex flex-col gap-4">
+          <div className="flex gap-4 pl-4 font-mono text-body desktop:pl-2 desktop:text-caption">
+            <a
+              href={SITE_OWNER.cvUrl}
+              className="inline-flex items-center gap-1.5 text-on-shell-muted no-underline hover:text-on-shell-muted"
+            >
+              <span>{UI.sidebar.cvLabel}</span>
+              <Icon name="arrowUpRight" size={13} className="flex-none" />
+            </a>
+          </div>
+          <Button variant="light" size="touch" onClick={handleContact} className="w-full">
+            {UI.sidebar.contactButton}
+          </Button>
+        </div>
+      </div>
+
+      {/* Desktop only: the collapsed icon rail. */}
+      {isCollapsed && (
+        <div className="hidden flex-1 flex-col items-center gap-6 desktop:flex">
           <div className="flex flex-col gap-1">
             {RAIL_SECTIONS.map((railItem) => (
               <SidebarRailItem
@@ -97,39 +177,13 @@ export function Sidebar({
           <Button
             variant="light"
             size="icon"
-            onClick={onContact}
+            onClick={handleContact}
             aria-label={UI.sidebar.contactButton}
             title={UI.sidebar.contactButton}
           >
             <Icon name="contact" size={18} />
           </Button>
-        </>
-      ) : (
-        <>
-          <div aria-hidden="true" className="mx-2 h-px self-stretch bg-shell-raised" />
-          <SidebarTree
-            items={SIDEBAR_TREE}
-            activeItemId={activeItemId}
-            activeSection={activeSection}
-            initiallyOpenItemIds={getInitiallyOpenItemIds(activeCategory)}
-            onNavigate={(event, item) => handleNavigate(event, item.to)}
-          />
-          <div className="min-h-6 flex-1" />
-          <div className="flex flex-col gap-4 self-stretch">
-            <div className="flex gap-4 pl-2 font-mono text-caption">
-              <a
-                href={SITE_OWNER.cvUrl}
-                className="inline-flex items-center gap-1.5 text-on-shell-muted no-underline hover:text-on-shell-muted"
-              >
-                <span>{UI.sidebar.cvLabel}</span>
-                <Icon name="arrowUpRight" size={13} className="flex-none" />
-              </a>
-            </div>
-            <Button variant="light" onClick={onContact} className="w-full">
-              {UI.sidebar.contactButton}
-            </Button>
-          </div>
-        </>
+        </div>
       )}
     </nav>
   );

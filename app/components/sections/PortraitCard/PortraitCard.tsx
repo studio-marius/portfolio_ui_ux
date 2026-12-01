@@ -2,11 +2,14 @@ import { CardFrame } from '@/components/ui/CardFrame';
 import { MonoCaption } from '@/components/ui/MonoCaption';
 import { ABOUT } from '@/content/about';
 
-/** Tilted portrait card beside the About text. Straightens a little on hover. */
+/**
+ * Portrait card. Desktop: tilted beside the About text, straightens a little on hover.
+ * Phones: straight and as wide as the text column above it.
+ */
 export function PortraitCard() {
   const { portrait } = ABOUT;
   return (
-    <div className="box-border w-66 max-w-full flex-none rotate-3 transition-transform duration-200 ease-standard hover:-translate-y-0.75 hover:-rotate-tilt">
+    <div className="box-border w-full max-w-150 flex-none transition-transform duration-200 ease-standard desktop:w-66 desktop:max-w-full desktop:rotate-3 desktop:hover:-translate-y-0.75 desktop:hover:-rotate-tilt">
       <CardFrame variant="static">
         <img
           src={portrait.src}

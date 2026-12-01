@@ -24,7 +24,7 @@ export function SkillsSection() {
       id="skills"
       onPointerMove={preview.handlePointerMove}
       onPointerLeave={preview.handlePointerLeave}
-      className="relative flex scroll-mt-9.25 flex-col gap-12"
+      className="relative flex scroll-mt-22 flex-col gap-12 desktop:scroll-mt-9.25"
     >
       <SectionTab tone="skills" placement="top" />
 

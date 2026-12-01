@@ -28,7 +28,7 @@ export function ProjectFilterBar({ activeFilter, onSelect, className }: ProjectF
       role="group"
       aria-label={UI.projects.filterLabel}
       className={classNames(
-        'sticky -top-4 z-10 box-border flex flex-wrap items-center gap-0.5 self-start rounded-sheet border border-border/85 bg-surface/70 p-1.25 shadow-bar backdrop-blur-md backdrop-saturate-120 desktop:h-12 desktop:flex-nowrap desktop:py-0',
+        'sticky top-20 z-10 box-border flex flex-wrap items-center gap-0.5 self-start rounded-sheet border border-border/85 bg-surface/70 p-1.25 shadow-bar backdrop-blur-md backdrop-saturate-120 desktop:-top-4 desktop:h-12 desktop:flex-nowrap desktop:py-0',
         className,
       )}
     >

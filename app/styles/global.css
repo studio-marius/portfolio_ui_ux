@@ -84,6 +84,11 @@
   --text-subtitle--line-height: 1.5rem;
   --text-subtitle--letter-spacing: -0.02em;
   --text-subtitle--font-weight: 600;
+  /* Mobile menu: larger type for touch (top-level and nested items) */
+  --text-menu: 1.375rem;
+  --text-menu--line-height: 1.75rem;
+  --text-menu-sub: 1.125rem;
+  --text-menu-sub--line-height: 1.5rem;
   --text-lead: 1rem;
   --text-lead--line-height: 1.5rem;
   --text-body-lg: 1rem;

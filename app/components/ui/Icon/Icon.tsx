@@ -6,6 +6,7 @@ export type IconName =
   | 'arrowUpRight'
   | 'close'
   | 'chevronDown'
+  | 'menu'
   | 'sidebar'
   | 'projects'
   | 'skills'
@@ -17,6 +18,7 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
   arrowUpRight: <path d="M7 17L17 7M8 7h9v9" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   sidebar: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="2" />

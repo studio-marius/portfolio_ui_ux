@@ -15,3 +15,6 @@ build/
 .idea/
 .vscode/
 *.log
+
+# Local screenshots for reference, not published
+reference/Screenshot*

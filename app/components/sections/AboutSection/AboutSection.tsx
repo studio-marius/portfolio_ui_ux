@@ -12,7 +12,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative flex scroll-mt-9.25 flex-wrap items-start justify-between gap-x-18 gap-y-12"
+      className="relative flex scroll-mt-22 flex-wrap items-start justify-between gap-x-18 gap-y-12 desktop:scroll-mt-9.25"
     >
       <SectionTab tone="contact" placement="top" />
 

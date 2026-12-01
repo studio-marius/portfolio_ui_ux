@@ -44,7 +44,7 @@ export function AppShell({ children }: AppShellProps) {
   const closeContact = useCallback(() => setIsContactOpen(false), []);
 
   return (
-    <div className="flex flex-wrap bg-shell-shade p-2 pl-0 font-sans text-body text-ink desktop:h-screen desktop:overflow-hidden">
+    <div className="flex flex-wrap bg-shell-shade pr-2 pb-2 font-sans text-body text-ink desktop:h-screen desktop:overflow-hidden desktop:pt-2">
       <a
         href={`#${MAIN_CONTENT_ID}`}
         className="sr-only rounded-md bg-card px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
@@ -52,7 +52,7 @@ export function AppShell({ children }: AppShellProps) {
         {UI.skipLink}
       </a>
 
-      <div className="flex flex-none flex-col self-start *:min-h-0 *:flex-1 desktop:sticky desktop:top-2 desktop:h-shell">
+      <div className="sticky top-0 z-30 flex h-18 w-full flex-none flex-col self-start *:min-h-0 desktop:top-2 desktop:z-auto desktop:h-shell desktop:w-auto desktop:*:flex-1">
         <Sidebar
           isHomePage={isHomePage}
           activeItemId={activeItemId}

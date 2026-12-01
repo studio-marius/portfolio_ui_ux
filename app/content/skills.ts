@@ -1,6 +1,5 @@
 import type { SkillGroup } from '@/types/skills';
 
-// TODO(content): all rows are sample content from the sketch.
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'toolkit',

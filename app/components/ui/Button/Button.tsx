@@ -3,10 +3,11 @@ import { Link } from 'react-router';
 import { classNames } from '@/utils/classNames';
 
 export type ButtonVariant = 'dark' | 'light' | 'line';
-export type ButtonSize = 'default' | 'icon';
+/** `touch`: taller with larger text on phones, the default size from the desktop breakpoint. */
+export type ButtonSize = 'default' | 'icon' | 'touch';
 
 const BASE_CLASSES =
-  'inline-flex cursor-pointer items-center justify-center rounded-md font-mono text-caption font-medium tracking-wide uppercase no-underline shadow-lip transition duration-120 ease-out hover:brightness-108 active:translate-y-0.75 active:shadow-lip-pressed';
+  'inline-flex cursor-pointer items-center justify-center rounded-md font-mono font-medium tracking-wide uppercase no-underline shadow-lip transition duration-120 ease-out hover:brightness-108 active:translate-y-0.75 active:shadow-lip-pressed';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   dark: 'border-0 bg-shell-raised text-card shadow-shell-edge',
@@ -15,8 +16,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  default: 'min-h-11 px-4.5',
-  icon: 'h-11 w-10 p-0',
+  default: 'min-h-11 px-4.5 text-caption',
+  icon: 'h-11 w-10 p-0 text-caption',
+  touch: 'min-h-14 px-4.5 text-body desktop:min-h-11 desktop:text-caption',
 };
 
 type ButtonOwnProps = {
