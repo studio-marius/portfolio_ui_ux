@@ -101,7 +101,6 @@ export function MockMedia({ kind, aspect }: MockMediaProps) {
     <div
       role="img"
       aria-label={MOCK_MEDIA_LABEL}
-      data-ascii="media"
       className={classNames(
         'relative w-full overflow-hidden',
         ASPECT_CLASSES[aspect],

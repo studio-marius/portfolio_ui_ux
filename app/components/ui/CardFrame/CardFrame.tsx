@@ -32,7 +32,7 @@ export type CardFrameProps = CardFrameBaseProps &
 /** The double-bordered card used for projects, media and the portrait. */
 export function CardFrame({ children, className, ...props }: CardFrameProps) {
   return (
-    <div data-ascii="surface" className={classNames(OUTER_CLASSES, className)}>
+    <div className={classNames(OUTER_CLASSES, className)}>
       {props.variant === 'link' ? (
         <Link to={props.to} data-cursor="view" className={classNames(INNER_CLASSES, LINK_CLASSES)}>
           {children}

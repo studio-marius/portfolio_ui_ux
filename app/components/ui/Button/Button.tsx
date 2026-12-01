@@ -49,7 +49,7 @@ export function Button(props: ButtonProps) {
   if (props.to !== undefined) {
     const { variant, size, className, to, children, ...anchorProps } = props;
     return (
-      <Link to={to} className={classes} data-ascii="fade" {...anchorProps}>
+      <Link to={to} className={classes} {...anchorProps}>
         {children}
       </Link>
     );
@@ -58,7 +58,7 @@ export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
     const { variant, size, className, href, children, ...anchorProps } = props;
     return (
-      <a href={href} className={classes} data-ascii="fade" {...anchorProps}>
+      <a href={href} className={classes} {...anchorProps}>
         {children}
       </a>
     );
@@ -66,7 +66,7 @@ export function Button(props: ButtonProps) {
 
   const { variant, size, className, children, type = 'button', ...buttonProps } = props;
   return (
-    <button type={type} className={classes} data-ascii="fade" {...buttonProps}>
+    <button type={type} className={classes} {...buttonProps}>
       {children}
     </button>
   );

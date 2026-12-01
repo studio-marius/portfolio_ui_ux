@@ -8,10 +8,7 @@ export type BadgeProps = {
 /** Status pill on looping media. Reacts to hover of the nearest `group/link` card. */
 export function Badge({ idleLabel, activeLabel }: BadgeProps) {
   return (
-    <div
-      data-ascii="fade"
-      className="flex items-center gap-1.5 rounded-full border border-border bg-card px-2 py-1 font-mono text-label font-medium tracking-label text-muted uppercase"
-    >
+    <div className="flex items-center gap-1.5 rounded-full border border-border bg-card px-2 py-1 font-mono text-label font-medium tracking-label text-muted uppercase">
       <span
         aria-hidden="true"
         className="size-1.5 rounded-full bg-on-shell-subtle group-hover/link:bg-accent"
