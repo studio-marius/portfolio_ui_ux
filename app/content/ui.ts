@@ -32,7 +32,7 @@ export const UI = {
 
   skills: {
     heading: 'Skills',
-    intro: 'Toolkit, education and courses. Hover a row for an example.',
+    intro: 'Toolkit, work, education and courses. Hover a toolkit row for an example.',
   },
 
   media: {

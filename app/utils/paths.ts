@@ -14,7 +14,8 @@ export const NOT_FOUND_PRERENDER_PATH = '/404';
 export const SITEMAP_PATH = '/sitemap.xml';
 export const ROBOTS_PATH = '/robots.txt';
 
-export type HomeSectionId = 'projects' | 'skills' | 'toolkit' | 'education' | 'courses' | 'contact';
+export type HomeSectionId =
+  'projects' | 'skills' | 'toolkit' | 'work' | 'education' | 'courses' | 'contact';
 
 export function getProjectPath(slug: string): string {
   return `/projects/${slug}/`;
