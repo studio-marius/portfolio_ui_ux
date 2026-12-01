@@ -222,12 +222,6 @@
   grid-template-columns: max-content 1fr;
 }
 
-/* Colours and font for the ASCII reveal effect (read from the wrapper by the library). */
-@utility ascii-theme {
-  --ascii-accent: var(--color-accent);
-  --ascii-font: var(--font-mono);
-}
-
 @utility scrollbar-thin {
   scrollbar-width: thin;
 }
