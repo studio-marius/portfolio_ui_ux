@@ -40,22 +40,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
+    id: 'work',
+    title: 'Work',
+    unit: { singular: 'role', plural: 'roles' },
+    layout: 'timeline',
+    rows: [
+      {
+        lead: '2025 to now',
+        main: 'Lead Webdesign and UI UX Designer',
+        trailing: [{ text: 'everfound.io', href: 'https://everfound.io' }],
+      },
+      {
+        lead: '2025',
+        main: 'Freelancing',
+        trailing: 'Webdesign & Graphic Design',
+      },
+    ],
+  },
+  {
     id: 'education',
     title: 'Education',
     unit: { singular: 'degree', plural: 'degrees' },
     layout: 'timeline',
     rows: [
       {
-        lead: '2019 to 2021',
-        main: 'MA Design and Computation',
-        trailing: 'Nordhaven School of Design',
-        preview: { title: 'Thesis project', source: '2021', mediaKind: 'web' },
-      },
-      {
-        lead: '2015 to 2018',
-        main: 'BA Interaction Design',
-        trailing: 'Nordhaven School of Design',
-        preview: { title: 'Graduation show', source: '2018', mediaKind: 'mobile' },
+        lead: '2020 to 2025',
+        main: 'HTL Krems (Informationstechnologie)',
+        trailing: 'Graduated with merit',
       },
     ],
   },
@@ -67,27 +78,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
     rows: [
       {
         lead: '2026',
-        main: 'Motion for interfaces',
-        trailing: '6 weeks | Certificate',
-        preview: { title: 'Certificate', source: 'Motion', mediaKind: 'web' },
+        main: 'Whimsical Animations',
+        trailing: ['from ', { text: 'Josh W. Comeau', href: 'https://whimsy.joshwcomeau.com/' }],
       },
       {
-        lead: '2025',
-        main: 'Accessibility in practice, WCAG 2.2',
-        trailing: '4 weeks | Certificate',
-        preview: { title: 'Certificate', source: 'Accessibility', mediaKind: 'app' },
+        lead: '2026',
+        main: 'Refactoring UI',
+        trailing: [
+          'from the creators of ',
+          { text: 'Tailwind CSS', href: 'https://www.refactoringui.com/' },
+        ],
       },
       {
-        lead: '2024',
-        main: 'Design systems at scale',
-        trailing: '8 weeks',
-        preview: { title: 'Course project', source: 'Design systems', mediaKind: 'app' },
-      },
-      {
-        lead: '2023',
-        main: 'UX research methods',
-        trailing: '6 weeks | Certificate',
-        preview: { title: 'Certificate', source: 'UX research', mediaKind: 'mobile' },
+        lead: '2026',
+        main: 'GSAP Interactions Masterclass',
+        // TODO(content): replace with the exact course URL
+        trailing: ['from ', { text: 'Formburg', href: 'https://formburg.com' }],
       },
     ],
   },

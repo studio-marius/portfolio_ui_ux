@@ -14,7 +14,7 @@ const FIRST_ROW_INDEXES = SKILL_GROUPS.map((_, groupIndex) =>
   SKILL_GROUPS.slice(0, groupIndex).reduce((total, group) => total + group.rows.length, 0),
 );
 
-/** Skills heading and the three tables. Hovering a row shows an example card. */
+/** Skills heading and the tables. Hovering a row that has an example card shows it. */
 export function SkillsSection() {
   const preview = useHoverPreview();
   const activeRow = preview.activeIndex === undefined ? undefined : ALL_ROWS[preview.activeIndex];
@@ -43,7 +43,7 @@ export function SkillsSection() {
 
       <SkillPreviewTooltip
         preview={activeRow?.preview}
-        isVisible={preview.isVisible}
+        isVisible={preview.isVisible && activeRow?.preview !== undefined}
         x={preview.x}
         y={preview.y}
         rotation={preview.rotation}

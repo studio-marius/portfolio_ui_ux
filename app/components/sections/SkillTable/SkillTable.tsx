@@ -1,5 +1,6 @@
 import { DataRow } from '@/components/ui/DataRow';
 import { MonoCaption } from '@/components/ui/MonoCaption';
+import { RichText } from '@/components/ui/RichText';
 import { TableHeader } from '@/components/ui/TableHeader';
 import type { SkillGroup, SkillRow } from '@/types/skills';
 import { formatCount } from '@/utils/format';
@@ -36,10 +37,16 @@ export function SkillTable({ group, firstRowIndex }: SkillTableProps) {
           <DataRow
             key={row.main}
             variant="table"
-            dataIndex={firstRowIndex + index}
+            // Only rows with an example card take part in the hover preview.
+            dataIndex={row.preview ? firstRowIndex + index : undefined}
             lead={renderLead(row, group.layout)}
             main={renderMain(row, group.layout)}
-            trailing={<MonoCaption>{row.trailing}</MonoCaption>}
+            trailing={
+              // From the desktop breakpoint long text wraps right-aligned, also on its own line.
+              <MonoCaption className="desktop:ml-auto desktop:text-right">
+                <RichText content={row.trailing} />
+              </MonoCaption>
+            }
           />
         ))}
       </div>
