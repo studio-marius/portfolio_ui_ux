@@ -18,7 +18,7 @@ const NODE_STYLES = [
   {
     layout: 'translate-y-5 rotate-2',
     theme: 'border-shell-edge bg-ink text-on-shell',
-    dot: 'bg-marker-contact',
+    dot: 'bg-placeholder-approved',
   },
 ];
 

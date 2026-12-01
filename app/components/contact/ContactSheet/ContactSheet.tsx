@@ -60,7 +60,7 @@ export function ContactSheet({ isOpen, onClose }: ContactSheetProps) {
       aria-label={UI.contactSheet.dialogLabel}
       onClose={handleDialogClose}
       onClick={handleDialogClick}
-      className="fixed inset-auto right-7 bottom-7 m-0 max-h-none w-sheet max-w-none overflow-visible border-0 bg-transparent p-0 text-on-shell backdrop:bg-transparent"
+      className="fixed inset-auto right-7 bottom-7 m-0 max-h-none w-sheet max-w-none overflow-visible border-0 bg-transparent p-0 text-on-shell backdrop:bg-shell/35 backdrop:motion-safe:animate-backdrop-fade"
     >
       <div className="-rotate-2 transition-transform duration-250 ease-standard perspective-distant hover:rotate-0 motion-safe:animate-sheet-rise">
         {side === 'front' ? (
