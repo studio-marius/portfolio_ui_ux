@@ -6,10 +6,12 @@ import { SITE_OWNER } from '@/content/site';
 
 export const UI = {
   skipLink: 'Skip to content',
+  /** Read by screen readers after links that open in a new tab. */
+  newTabHint: '(opens in a new tab)',
 
   meta: {
     homeTitle: `${SITE_OWNER.name} | ${SITE_OWNER.jobTitle}`,
-    homeDescription: `${SITE_OWNER.name} is a product designer in ${SITE_OWNER.location}. Selected projects, skills and contact.`,
+    homeDescription: `${SITE_OWNER.name}, ${SITE_OWNER.jobTitle} in ${SITE_OWNER.location}. Selected projects, skills and contact.`,
     projectTitle: (projectTitle: string) => `${projectTitle} | ${SITE_OWNER.name}`,
     notFoundTitle: `Page not found | ${SITE_OWNER.name}`,
     notFoundDescription: 'This page does not exist.',
@@ -17,7 +19,7 @@ export const UI = {
 
   home: {
     /** Visually hidden page heading, so the home page has one h1. */
-    pageHeading: `${SITE_OWNER.name}, ${SITE_OWNER.jobTitle.toLowerCase()}`,
+    pageHeading: `${SITE_OWNER.name}, ${SITE_OWNER.jobTitle}`,
   },
 
   projects: {
