@@ -84,11 +84,12 @@
   --text-subtitle--line-height: 1.5rem;
   --text-subtitle--letter-spacing: -0.02em;
   --text-subtitle--font-weight: 600;
+
   /* Mobile menu: larger type for touch (top-level and nested items) */
-  --text-menu: 1.375rem;
-  --text-menu--line-height: 1.75rem;
-  --text-menu-sub: 1.125rem;
-  --text-menu-sub--line-height: 1.5rem;
+  --text-menu: 1rem;
+  --text-menu--line-height: 1.2rem;
+  --text-menu-sub: 0.9rem;
+  --text-menu-sub--line-height: 1.2rem;
   --text-lead: 1rem;
   --text-lead--line-height: 1.5rem;
   --text-body-lg: 1rem;
@@ -205,7 +206,7 @@
 
 /* Viewport height minus the shell's 8px inset above and below. */
 @utility h-shell {
-  height: calc(100vh - 16px);
+  height: calc(100dvh - 16px);
 }
 
 /* Puts a section tab on the paper's left edge, measured against the scroller container. */
@@ -229,6 +230,12 @@
 
 @utility scrollbar-thin {
   scrollbar-width: thin;
+}
+
+/* Fades the bottom of a scroll area to transparent, so content slides softly out of view.
+ * A mask instead of a dark overlay, so it matches any background (the shell is a gradient). */
+@utility mask-fade-bottom {
+  mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent);
 }
 
 /* Card colours change faster than the lift, as in the sketch. */

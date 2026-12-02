@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ASPECT_CLASSES } from '@/components/media/aspect';
 import { MockMedia } from '@/components/media/MockMedia';
+import { BrowserScreen, PhoneScreens } from '@/components/media/ScreenMedia';
 import { WireMedia } from '@/components/media/WireMedia';
 import type { MediaAspect, ProjectMedia as ProjectMediaData } from '@/types/media';
 import { classNames } from '@/utils/classNames';
@@ -49,7 +50,7 @@ export type ProjectMediaProps = {
 };
 
 /**
- * Renders any project media: CSS placeholders now, real images and video loops later.
+ * Renders any project media: CSS placeholders, framed screenshots, images and video loops.
  * Cards and pages only ever use this component, so swapping media is a data change.
  */
 export function ProjectMedia({ media, aspect = 'media', loading = 'lazy' }: ProjectMediaProps) {
@@ -58,6 +59,14 @@ export function ProjectMedia({ media, aspect = 'media', loading = 'lazy' }: Proj
       return <MockMedia kind={media.kind} aspect={aspect} />;
     case 'wire':
       return <WireMedia kind={media.kind} aspect={aspect} />;
+    case 'browser':
+      return (
+        <BrowserScreen screen={media.screen} alt={media.alt} aspect={aspect} loading={loading} />
+      );
+    case 'phones':
+      return (
+        <PhoneScreens screens={media.screens} alt={media.alt} aspect={aspect} loading={loading} />
+      );
     case 'image':
       return (
         <img

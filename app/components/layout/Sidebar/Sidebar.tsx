@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { SidebarRailItem } from '@/components/layout/SidebarRailItem';
 import { SidebarTree } from '@/components/layout/SidebarTree';
 import { Button } from '@/components/ui/Button';
@@ -6,6 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Monogram } from '@/components/ui/Monogram';
 import { SITE_OWNER } from '@/content/site';
 import { UI } from '@/content/ui';
+import { useHasOverflowBelow } from '@/hooks/useHasOverflowBelow';
 import { useSectionScroll } from '@/hooks/useSectionScroll';
 import type { NavSectionId } from '@/types/navigation';
 import type { ProjectCategory } from '@/types/project';
@@ -25,11 +26,6 @@ export type SidebarProps = {
   onContact: () => void;
 };
 
-/**
- * Site navigation.
- * Phones: a sticky top bar whose menu button opens the full menu over the page.
- * Desktop: the dark sidebar column, which collapses to an icon rail.
- */
 export function Sidebar({
   isHomePage,
   activeItemId,
@@ -40,6 +36,8 @@ export function Sidebar({
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollToSection = useSectionScroll();
+  const treeScrollerRef = useRef<HTMLDivElement>(null);
+  const hasMoreItemsBelow = useHasOverflowBelow(treeScrollerRef);
 
   // Escape closes the open mobile menu.
   useEffect(() => {
@@ -128,21 +126,34 @@ export function Sidebar({
       <div
         id={MENU_BODY_ID}
         className={classNames(
-          'flex-1 flex-col gap-6 self-stretch px-4 py-5 desktop:p-0',
+          'min-h-0 flex-1 flex-col gap-6 self-stretch px-4 py-5 desktop:p-0',
           isMenuOpen ? 'flex' : 'hidden',
           isCollapsed ? 'desktop:hidden' : 'desktop:flex',
         )}
       >
         <div aria-hidden="true" className="mx-2 hidden h-px bg-shell-raised desktop:block" />
-        <SidebarTree
-          items={SIDEBAR_TREE}
-          activeItemId={activeItemId}
-          activeSection={activeSection}
-          initiallyOpenItemIds={getInitiallyOpenItemIds(activeCategory)}
-          onNavigate={(event, item) => handleNavigate(event, item.to)}
-        />
-        <div className="min-h-6 flex-1" />
-        <div className="flex flex-col gap-4">
+        {/*
+         * Only the tree scrolls; the CV link and "Get in touch" stay pinned below it.
+         * The wrapper reaches the sidebar's edges (-mx-4 px-4) and gets a little extra room
+         * above and below (-my-1 py-1), so the section markers and focus outlines aren't clipped.
+         */}
+        <div
+          ref={treeScrollerRef}
+          className={classNames(
+            '-mx-4 -my-1 min-h-0 flex-1 scrollbar-thin overflow-y-auto overscroll-contain px-4 py-1',
+            // While more items are hidden below, the list fades out towards the CV link and button.
+            hasMoreItemsBelow && 'mask-fade-bottom',
+          )}
+        >
+          <SidebarTree
+            items={SIDEBAR_TREE}
+            activeItemId={activeItemId}
+            activeSection={activeSection}
+            initiallyOpenItemIds={getInitiallyOpenItemIds(activeCategory)}
+            onNavigate={(event, item) => handleNavigate(event, item.to)}
+          />
+        </div>
+        <div className="flex flex-none flex-col gap-4">
           <div className="flex gap-4 pl-4 font-mono text-body desktop:pl-2 desktop:text-caption">
             <a
               href={SITE_OWNER.cvUrl}

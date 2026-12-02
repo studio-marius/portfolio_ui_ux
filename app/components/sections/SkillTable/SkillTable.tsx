@@ -1,9 +1,12 @@
 import { DataRow } from '@/components/ui/DataRow';
+import { Icon } from '@/components/ui/Icon';
 import { MonoCaption } from '@/components/ui/MonoCaption';
 import { RichText } from '@/components/ui/RichText';
+import { StretchedLink } from '@/components/ui/StretchedLink';
 import { TableHeader } from '@/components/ui/TableHeader';
 import type { SkillGroup, SkillRow } from '@/types/skills';
 import { formatCount } from '@/utils/format';
+import { getSkillLinkTarget, type SkillLinkTarget } from '@/utils/skillLinks';
 
 function renderLead(row: SkillRow, layout: SkillGroup['layout']) {
   return layout === 'topic' ? (
@@ -13,11 +16,43 @@ function renderLead(row: SkillRow, layout: SkillGroup['layout']) {
   );
 }
 
-function renderMain(row: SkillRow, layout: SkillGroup['layout']) {
-  return layout === 'topic' ? (
-    <span className="text-muted">{row.main}</span>
-  ) : (
-    <span className="font-medium">{row.main}</span>
+function renderMain(
+  row: SkillRow,
+  layout: SkillGroup['layout'],
+  target: SkillLinkTarget | undefined,
+) {
+  if (layout === 'topic') return <span className="text-muted">{row.main}</span>;
+
+  return (
+    <span className="font-medium">
+      {target ? (
+        // The title is the link's name; its click area covers the whole row.
+        <StretchedLink href={target.href} isExternal={target.isExternal}>
+          {row.main}
+        </StretchedLink>
+      ) : (
+        row.main
+      )}
+    </span>
+  );
+}
+
+function renderTrailing(row: SkillRow, target: SkillLinkTarget | undefined) {
+  return (
+    // From the desktop breakpoint long text wraps right-aligned, also on its own line.
+    <MonoCaption className="flex items-center gap-2 desktop:ml-auto desktop:justify-end desktop:text-right">
+      <span>
+        <RichText content={row.trailing} />
+      </span>
+      {target && (
+        // Marks the row as a link; darkens and nudges while the row is hovered or focused.
+        <Icon
+          name={target.isExternal ? 'arrowUpRight' : 'arrowRight'}
+          size={14}
+          className="flex-none text-subtle transition duration-120 ease-out group-focus-within/row:text-ink group-hover/row:translate-x-0.5 group-hover/row:text-ink"
+        />
+      )}
+    </MonoCaption>
   );
 }
 
@@ -33,22 +68,21 @@ export function SkillTable({ group, firstRowIndex }: SkillTableProps) {
     <section id={group.id} className="flex scroll-mt-22 flex-col desktop:scroll-mt-9.25">
       <TableHeader title={group.title} countLabel={formatCount(group.rows.length, group.unit)} />
       <div className="border-b border-border-soft">
-        {group.rows.map((row, index) => (
-          <DataRow
-            key={row.main}
-            variant="table"
-            // Only rows with an example card take part in the hover preview.
-            dataIndex={row.preview ? firstRowIndex + index : undefined}
-            lead={renderLead(row, group.layout)}
-            main={renderMain(row, group.layout)}
-            trailing={
-              // From the desktop breakpoint long text wraps right-aligned, also on its own line.
-              <MonoCaption className="desktop:ml-auto desktop:text-right">
-                <RichText content={row.trailing} />
-              </MonoCaption>
-            }
-          />
-        ))}
+        {group.rows.map((row, index) => {
+          const target = row.link ? getSkillLinkTarget(row.link) : undefined;
+          const hasTooltip = row.preview !== undefined || row.link !== undefined;
+          return (
+            <DataRow
+              key={row.main}
+              variant="table"
+              // Only rows with something to preview take part in the hover tooltip.
+              dataIndex={hasTooltip ? firstRowIndex + index : undefined}
+              lead={renderLead(row, group.layout)}
+              main={renderMain(row, group.layout, target)}
+              trailing={renderTrailing(row, target)}
+            />
+          );
+        })}
       </div>
     </section>
   );

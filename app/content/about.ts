@@ -7,8 +7,6 @@ export const ABOUT: AboutContent = {
   intro:
     "I design everyday interfaces and websites with clear direction and none of the visual nonsense. My background is technical, but I still like a playful touch where it doesn't get in the way, so I'm currently taking a course on whimsical animation.",
   facts: [
-    { term: 'Currently', description: 'Learning how to paint miniatures' },
-    { term: 'Off screen', description: 'Sport climbing and photographing birds' },
     {
       term: 'Latest highlight',
       description: 'Publishing my own calendar:',
@@ -17,6 +15,8 @@ export const ABOUT: AboutContent = {
         href: 'https://studio.marius-lassl.com/#/calendar-2027',
       },
     },
+      { term: 'Off screen', description: 'Sport climbing and photographing birds' },
+      { term: 'Currently', description: 'Learning how to paint miniatures' },
   ],
   portrait: {
     src: portraitImage,

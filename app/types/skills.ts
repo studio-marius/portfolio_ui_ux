@@ -1,5 +1,5 @@
 import type { RichText } from '@/types/link';
-import type { MockKind } from '@/types/media';
+import type { ImageAsset, MockKind } from '@/types/media';
 
 export type SkillGroupId = 'toolkit' | 'work' | 'education' | 'courses';
 
@@ -9,19 +9,37 @@ export type SkillGroupId = 'toolkit' | 'work' | 'education' | 'courses';
  */
 export type SkillRowLayout = 'topic' | 'timeline';
 
+/** Example card for a toolkit row: placeholder media plus "title | source". */
 export type SkillPreview = {
   title: string;
   source: string;
   mediaKind: MockKind;
 };
 
+/** Screenshot of a linked page, shown in the tooltip with the title and the derived domain. */
+export type LinkPreview = {
+  title: string;
+  /** Imported image from app/assets/skills. */
+  image: ImageAsset;
+};
+
+/**
+ * Where a row leads. The whole row becomes the link.
+ * `external`: another site, opens in a new tab, the tooltip shows a screenshot.
+ * `project`: a project on this site by slug, the tooltip shows that project's media.
+ */
+export type SkillRowLink =
+  { kind: 'external'; href: string; preview: LinkPreview } | { kind: 'project'; slug: string };
+
 export type SkillRow = {
   lead: string;
   main: string;
   /** Plain text, or segments where some parts are links, e.g. ['from ', { text, href }]. */
   trailing: RichText;
-  /** Example card shown while hovering the row. Rows without it show nothing. */
+  /** Example card shown while hovering the row (toolkit rows). */
   preview?: SkillPreview;
+  /** Makes the row a link and shows a preview of the target while hovering. */
+  link?: SkillRowLink;
 };
 
 export type SkillGroup = {
