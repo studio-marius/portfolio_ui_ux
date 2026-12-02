@@ -3,7 +3,9 @@ import { useLocation, useParams } from 'react-router';
 import { ContactSheet } from '@/components/contact/ContactSheet';
 import { CustomCursor } from '@/components/effects/CustomCursor';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { PROJECTS } from '@/content/projects';
 import { UI } from '@/content/ui';
+import { ProjectFilterContext, useProjectFilter } from '@/hooks/useProjectFilter';
 import { useScrollReset } from '@/hooks/useScrollReset';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { getProjectItemId } from '@/utils/navigation';
@@ -27,6 +29,7 @@ export function AppShell({ children }: AppShellProps) {
   const { slug } = useParams();
   const scrollerRef = useRef<HTMLElement>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const projectFilter = useProjectFilter(PROJECTS);
 
   const isHomePage = pathname === HOME_PATH;
   const project = getProjectBySlug(slug);
@@ -58,6 +61,7 @@ export function AppShell({ children }: AppShellProps) {
           activeItemId={activeItemId}
           activeSection={activeSection}
           activeCategory={project?.category}
+          onSelectProjectFilter={projectFilter.selectFilter}
           onContact={openContact}
         />
       </div>
@@ -68,7 +72,7 @@ export function AppShell({ children }: AppShellProps) {
         tabIndex={-1}
         className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-16 focus:outline-none desktop:h-shell desktop:overflow-y-auto"
       >
-        {children}
+        <ProjectFilterContext value={projectFilter}>{children}</ProjectFilterContext>
       </main>
 
       <ContactSheet isOpen={isContactOpen} onClose={closeContact} />

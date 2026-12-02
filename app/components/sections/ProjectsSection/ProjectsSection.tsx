@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/Button';
 import { MonoCaption } from '@/components/ui/MonoCaption';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SectionTab } from '@/components/ui/SectionTab';
-import { PROJECTS } from '@/content/projects';
 import { UI } from '@/content/ui';
-import { useProjectFilter } from '@/hooks/useProjectFilter';
+import { useSharedProjectFilter } from '@/hooks/useProjectFilter';
 
 /** Projects heading, sticky category filter, card grid and "Load more". */
 export function ProjectsSection() {
+  // Shared with the sidebar, whose category links set the filter.
   const { activeFilter, selectFilter, visibleProjects, matchingCount, nextBatchSize, loadMore } =
-    useProjectFilter(PROJECTS);
+    useSharedProjectFilter();
 
   return (
     <section
