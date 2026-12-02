@@ -13,23 +13,12 @@ import langfelderVarieties from '../assets/projects/langfelder-bio-kartoffel/des
 import langfelderAbout from '../assets/projects/langfelder-bio-kartoffel/desktop-ueber-uns.jpg';
 import langfelderMobileVarieties from '../assets/projects/langfelder-bio-kartoffel/mobile-sorten.jpg';
 import langfelderMobileHome from '../assets/projects/langfelder-bio-kartoffel/mobile-start.jpg';
-import vellapRegistration from '../assets/projects/vellap/desktop-registration.jpg';
-import vellapHome from '../assets/projects/vellap/desktop-home.jpg';
-import vellapShops from '../assets/projects/vellap/desktop-shops.jpg';
-import vellapMobileProduct from '../assets/projects/vellap/mobile-product.jpg';
-import vellapMobileShop from '../assets/projects/vellap/mobile-shop.jpg';
 import type { ProjectMedia } from '@/types/media';
 import type { CaseStudy, Project, ProjectCategoryInfo } from '@/types/project';
 
 /* Screenshot sizes: desktop at 1440x900 saved at 1200x750, mobile at 390x844 saved 480 wide. */
 const DESKTOP_SCREEN = { width: 1200, height: 750 };
 const MOBILE_SCREEN = { width: 480, height: 1038 };
-
-const VELLAP_HOME: ProjectMedia = {
-  type: 'browser',
-  screen: { src: vellapHome, ...DESKTOP_SCREEN },
-  alt: 'Home page of vellap.de: a rapid test cassette on a dark background, with the headline "Klarheit schaffen, wo Entscheidungen fallen."',
-};
 
 const LANGFELDER_HOME: ProjectMedia = {
   type: 'browser',
@@ -93,11 +82,11 @@ export const PROJECTS: Project[] = [
     year: 2026,
     summary:
       'One shop for private and professional customers of a diagnostics manufacturer. Access model, UI and build.',
-    media: VELLAP_HOME,
+    media: { type: 'wire', kind: 'hero' },
     caseStudy: {
       intro:
         'One shop for private and professional customers of a diagnostics manufacturer, where only verified professionals can order professional products.',
-      heroMedia: VELLAP_HOME,
+      heroMedia: { type: 'wire', kind: 'hero' },
       roles: ['Strategy and design lead', 'Technical lead'],
       scope: ['4 shop areas, 2 account groups', '4 account states'],
       tools: ['Figma', 'WordPress, WooCommerce, Bricks'],
@@ -118,11 +107,7 @@ export const PROJECTS: Project[] = [
             chosen: 'Two groups. Private and professional.',
             why: 'One rule a customer can understand and staff can maintain.',
           },
-          media: {
-            type: 'browser',
-            screen: { src: vellapRegistration, ...DESKTOP_SCREEN },
-            alt: 'Registration page: email, password and a customer type, with the note that professional accounts are verified within one to three days.',
-          },
+          media: { type: 'wire', kind: 'flow' },
         },
         {
           label: 'States',
@@ -131,14 +116,7 @@ export const PROJECTS: Project[] = [
             'A guest is led to the login. A logged-in customer without professional access is told what is missing. During the review the customer sees that the check is running and what still works in the meantime.',
             'The notice sits where the order button would be, and never looks like one.',
           ],
-          media: {
-            type: 'phones',
-            screens: [
-              { src: vellapMobileProduct, ...MOBILE_SCREEN },
-              { src: vellapMobileShop, ...MOBILE_SCREEN },
-            ],
-            alt: 'Two phones as a guest: a product page and the shop for practices and pharmacies, each with the notice "Nur für Fachkund:innen. Bestellen kannst du nach der Anmeldung" and links to log in or create an account.',
-          },
+          media: { type: 'wire', kind: 'notice' },
         },
         {
           label: 'Shop structure',
@@ -147,11 +125,7 @@ export const PROJECTS: Project[] = [
             'Home tests, tests for practices and pharmacies, components and reagents, and products for resellers each have their own shop with its own overview.',
             'Prices are visible to everyone. That was a deliberate change, because hidden prices made the shop feel closed.',
           ],
-          media: {
-            type: 'browser',
-            screen: { src: vellapShops, ...DESKTOP_SCREEN },
-            alt: 'The four shops on the home page: home tests, tests for practices and pharmacies, components and reagents, and products for resellers.',
-          },
+          media: { type: 'wire', kind: 'shop' },
         },
         {
           label: 'Prototypes',
@@ -160,7 +134,6 @@ export const PROJECTS: Project[] = [
             'Registration, login, account and checkout were designed with every state, hover and error message before development started.',
             'The verification flow went through several clickable variants that were tested together with VELLAP.',
           ],
-          // TODO(content): replace with screens of the Figma prototypes (not on the live site).
           media: { type: 'wire', kind: 'flows' },
         },
       ],
