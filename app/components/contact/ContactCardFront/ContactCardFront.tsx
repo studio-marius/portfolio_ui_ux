@@ -55,7 +55,7 @@ export function ContactCardFront({
 
       <div className="flex items-end justify-between gap-3 desktop:gap-4">
         <div className="flex min-w-0 flex-col gap-2.5">
-          <span className="text-title desktop:text-headline">{SITE_OWNER.name}</span>
+          <span className="font-heading text-title desktop:text-headline">{SITE_OWNER.name}</span>
           <div className="hidden flex-col gap-0.75 font-mono text-caption text-on-shell-muted desktop:flex">
             <a href={`mailto:${SITE_OWNER.email}`} className="text-on-shell underline">
               {SITE_OWNER.email}

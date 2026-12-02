@@ -21,14 +21,14 @@ export type ProjectFilterBarProps = {
   className?: string;
 };
 
-/** Sticky, frosted bar of category chips beside the projects heading. */
+/** Sticky, frosted bar of category chips beside the projects heading, sunk into the page. */
 export function ProjectFilterBar({ activeFilter, onSelect, className }: ProjectFilterBarProps) {
   return (
     <div
       role="group"
       aria-label={UI.projects.filterLabel}
       className={classNames(
-        'sticky top-20 z-10 box-border flex flex-wrap items-center gap-0.5 self-start rounded-sheet border border-border/85 bg-surface/70 p-1 shadow-bar backdrop-blur-md backdrop-saturate-120 desktop:-top-4 desktop:h-12 desktop:flex-nowrap desktop:p-1.25 desktop:py-0',
+        'sticky top-20 z-10 box-border flex flex-wrap items-center gap-0.5 self-start rounded-sheet bg-surface/80 p-1 inset-shadow-well backdrop-blur-md backdrop-saturate-120 desktop:-top-4 desktop:h-12 desktop:flex-nowrap desktop:p-1.25 desktop:py-0',
         className,
       )}
     >

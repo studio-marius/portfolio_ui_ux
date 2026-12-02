@@ -20,7 +20,7 @@ export function CaseStudySection({ section, number }: CaseStudySectionProps) {
     <section className="flex flex-wrap gap-x-12 gap-y-8 border-t border-border-soft pt-10">
       <div className="flex max-w-95 shrink grow basis-75 flex-col gap-3">
         <Eyebrow>{joinMeta([number, section.label])}</Eyebrow>
-        <h2 className="m-0 text-title">{section.heading}</h2>
+        <h2 className="m-0 font-heading text-title">{section.heading}</h2>
         {section.paragraphs.map((paragraph) => (
           <p key={paragraph} className="m-0 text-muted">
             {paragraph}

@@ -38,12 +38,16 @@ function renderMain(
 }
 
 function renderTrailing(row: SkillRow, target: SkillLinkTarget | undefined) {
+  if (row.trailing === undefined && !target) return undefined;
+
   return (
     // From the desktop breakpoint long text wraps right-aligned, also on its own line.
     <MonoCaption className="flex items-center gap-2 desktop:ml-auto desktop:justify-end desktop:text-right">
-      <span>
-        <RichText content={row.trailing} />
-      </span>
+      {row.trailing !== undefined && (
+        <span>
+          <RichText content={row.trailing} />
+        </span>
+      )}
       {target && (
         // Marks the row as a link; darkens and nudges while the row is hovered or focused.
         <Icon
