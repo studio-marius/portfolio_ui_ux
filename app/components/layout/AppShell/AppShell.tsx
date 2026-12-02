@@ -44,7 +44,7 @@ export function AppShell({ children }: AppShellProps) {
   const closeContact = useCallback(() => setIsContactOpen(false), []);
 
   return (
-    <div className="flex flex-wrap bg-shell-shade pr-2 pb-2 font-sans text-body text-ink desktop:h-screen desktop:overflow-hidden desktop:pt-2">
+    <div className="flex flex-wrap bg-shell-shade pr-2 pb-2 font-sans text-body text-ink desktop:h-screen desktop:overflow-hidden desktop:pt-2 desktop:pr-4">
       <a
         href={`#${MAIN_CONTENT_ID}`}
         className="sr-only rounded-md bg-card px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"

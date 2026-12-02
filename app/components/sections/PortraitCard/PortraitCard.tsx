@@ -20,7 +20,7 @@ export function PortraitCard() {
           decoding="async"
           className="block aspect-portrait h-auto w-full rounded-media object-cover"
         />
-        <MonoCaption as="p" className="px-1.5 pt-2.5 pb-1.5">
+        <MonoCaption as="p" className="hidden px-1.5 pt-2.5 pb-1.5">
           {portrait.caption}
         </MonoCaption>
       </CardFrame>

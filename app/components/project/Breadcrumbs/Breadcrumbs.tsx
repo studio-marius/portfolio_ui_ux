@@ -29,7 +29,8 @@ export function Breadcrumbs({ project }: BreadcrumbsProps) {
   return (
     <nav
       aria-label={UI.project.breadcrumbLabel}
-      className="flex flex-wrap items-center justify-between gap-3"
+      // Desktop only: on phones the menu already covers this navigation.
+      className="hidden flex-wrap items-center justify-between gap-3 desktop:flex"
     >
       <Link
         to={getHomeSectionPath('projects')}

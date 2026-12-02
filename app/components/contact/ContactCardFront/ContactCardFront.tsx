@@ -29,26 +29,34 @@ export function ContactCardFront({
 }: ContactCardFrontProps) {
   return (
     <BusinessCardFace side="front">
-      <div aria-hidden="true" className="absolute inset-x-0 top-37/100 flex flex-col">
-        {STRIPE_CLASSES.map((colourClass) => (
-          <span key={colourClass} className={classNames('h-1.75', colourClass)} />
-        ))}
-      </div>
-
+      {/* Phones show a simpler front: no monogram and no contact details, those are on the back. */}
       <div className="flex items-start justify-between gap-3">
-        <Monogram initials={SITE_OWNER.initials} size="md" />
-        <div className="flex items-center gap-3">
+        <div className="hidden desktop:block">
+          <Monogram initials={SITE_OWNER.initials} size="md" />
+        </div>
+        <div className="flex flex-1 items-center justify-between gap-3 desktop:flex-none">
           <Eyebrow tone="shell">{SITE_OWNER.jobTitle}</Eyebrow>
           <SheetIconButton kind="close" label={UI.contactSheet.closeLabel} onPress={onClose} />
         </div>
       </div>
 
+      {/*
+       * The stripes run across the card between the header and the name. They are part of the
+       * layout, so they never cover the name. The spacing places them at about 37% of the
+       * card height, as in the sketch.
+       */}
+      <div aria-hidden="true" className="-mx-6 my-5 flex flex-col desktop:mt-10.75 desktop:mb-8.75">
+        {STRIPE_CLASSES.map((colourClass) => (
+          <span key={colourClass} className={classNames('h-1.75', colourClass)} />
+        ))}
+      </div>
+
       <div className="flex-1" />
 
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between gap-3 desktop:gap-4">
         <div className="flex min-w-0 flex-col gap-2.5">
-          <span className="flex items-center gap-2.5 text-headline">{SITE_OWNER.name}</span>
-          <div className="flex flex-col gap-0.75 font-mono text-caption text-on-shell-muted">
+          <span className="text-title desktop:text-headline">{SITE_OWNER.name}</span>
+          <div className="hidden flex-col gap-0.75 font-mono text-caption text-on-shell-muted desktop:flex">
             <a href={`mailto:${SITE_OWNER.email}`} className="text-on-shell underline">
               {SITE_OWNER.email}
             </a>

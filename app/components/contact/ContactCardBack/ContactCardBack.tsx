@@ -10,7 +10,8 @@ export type ContactCardBackProps = {
 };
 
 /**
- * Back of the business card. Shows only the email address for now.
+ * Back of the business card: the email address, and on phones also the phone number and
+ * location, which the simpler mobile front leaves out.
  * A contact form can replace this component later without touching the sheet.
  */
 export function ContactCardBack({ onBack, onClose }: ContactCardBackProps) {
@@ -34,6 +35,12 @@ export function ContactCardBack({ onBack, onClose }: ContactCardBackProps) {
       >
         {SITE_OWNER.email}
       </a>
+      <div className="flex flex-col gap-1 font-mono text-caption text-on-shell-muted desktop:hidden">
+        <a href={`tel:${SITE_OWNER.phone.replace(/\s/g, '')}`} className="self-start text-inherit">
+          {SITE_OWNER.phone}
+        </a>
+        <span>{SITE_OWNER.location}</span>
+      </div>
     </BusinessCardFace>
   );
 }

@@ -10,7 +10,8 @@ import { classNames } from '@/utils/classNames';
 const PADDING_LEFT_CLASSES: Record<SidebarTreeItem['level'], string> = {
   0: 'pl-3.5 desktop:pl-2',
   1: 'pl-11.5 desktop:pl-8',
-  2: 'pl-16 desktop:pl-12',
+  // Project rows start under their category's label; the line bullet comes first.
+  2: 'pl-11.5 desktop:pl-8',
 };
 
 const TEXT_CLASSES: Record<SidebarTreeItem['level'], string> = {
@@ -46,7 +47,7 @@ export function SidebarNavItem({
   return (
     <div
       className={classNames(
-        'relative flex min-h-13.5 items-center gap-1 rounded-xl transition duration-120 ease-out hover:bg-shell-hover desktop:min-h-8.5 desktop:rounded-sm',
+        'relative flex min-h-12.5 items-center gap-1 rounded-xl transition duration-120 ease-out hover:bg-shell-hover desktop:min-h-8.5 desktop:rounded-sm',
         PADDING_LEFT_CLASSES[item.level],
         hasToggle ? 'pr-0 desktop:pr-1' : 'pr-0 desktop:pr-2',
         isActive && 'bg-shell-raised',
@@ -56,7 +57,7 @@ export function SidebarNavItem({
         <span
           aria-hidden="true"
           className={classNames(
-            'absolute top-4 -left-4 h-5.5 w-1 rounded-r-xs transition-opacity duration-200 ease-out desktop:top-1.5',
+            'absolute -left-4 h-9 w-1 rounded-r-xs transition-opacity duration-200 ease-out desktop:top-1.5 desktop:h-5.5',
             SECTION_MARKER_CLASSES[item.section],
             isMarked ? 'opacity-100' : 'opacity-0',
           )}
@@ -67,7 +68,7 @@ export function SidebarNavItem({
         onClick={(event) => onNavigate(event, item)}
         aria-current={isActive ? 'true' : undefined}
         className={classNames(
-          'flex min-h-13.5 min-w-0 flex-1 items-center gap-3 no-underline desktop:min-h-8.5 desktop:gap-2',
+          'flex min-h-12 min-w-0 flex-1 items-center gap-3 no-underline desktop:min-h-8.5 desktop:gap-2',
           isActive || isTopLevel ? 'text-on-shell' : 'text-on-shell-muted',
           TEXT_CLASSES[item.level],
           isTopLevel && 'font-medium',
@@ -77,7 +78,16 @@ export function SidebarNavItem({
           <Icon
             name={item.section}
             size={16}
-            className="size-5 flex-none text-on-shell-muted desktop:size-4"
+            className="size-4 flex-none text-on-shell-muted desktop:size-4"
+          />
+        )}
+        {/* Projects (the only third-level items) get a short line as a bullet. */}
+        {item.level === 2 && (
+          <Icon
+            name="dash"
+            size={12}
+            strokeWidth={2.5}
+            className="size-3 flex-none text-on-shell-subtle"
           />
         )}
         <span className="flex-1">{item.label}</span>

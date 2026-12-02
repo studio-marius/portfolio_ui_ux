@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react';
 import { classNames } from '@/utils/classNames';
 
-/** `front`: business card proportions. `back`: grows with its content. */
+/**
+ * `front`: business card proportions.
+ * `back`: also business card proportions on phones, so the card keeps its size when it flips;
+ * from the desktop breakpoint it grows with its content.
+ */
 export type BusinessCardSide = 'front' | 'back';
 
 const SIDE_CLASSES: Record<BusinessCardSide, string> = {
   front: 'aspect-business-card',
-  back: 'min-h-67.5 gap-3.5',
+  back: 'aspect-business-card gap-3.5 desktop:aspect-auto desktop:min-h-67.5',
 };
 
 export type BusinessCardFaceProps = {

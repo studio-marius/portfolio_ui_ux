@@ -7,8 +7,12 @@ import { classNames } from '@/utils/classNames';
  */
 export type DataRowVariant = 'table' | 'list';
 
+/*
+ * The hover highlight sits behind the cells (isolate + -z-10), so the cells need no positioning
+ * of their own. That lets a link in a cell stretch its click area over the whole row.
+ */
 const ROW_CLASSES =
-  'relative flex flex-wrap gap-x-6 border-t border-border-soft py-4 *:relative before:absolute before:inset-y-0 before:-inset-x-3 before:rounded-md before:transition before:duration-120 before:ease-out hover:before:bg-surface';
+  'group/row relative isolate flex flex-wrap gap-x-6 border-t border-border-soft py-4 before:absolute before:inset-y-0 before:-inset-x-3 before:-z-10 before:rounded-md before:transition before:duration-120 before:ease-out hover:before:bg-surface';
 
 const VARIANT_CLASSES: Record<DataRowVariant, string> = {
   table: 'gap-y-1 first:border-t-transparent',

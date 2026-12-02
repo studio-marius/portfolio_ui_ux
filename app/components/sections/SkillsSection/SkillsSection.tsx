@@ -6,7 +6,7 @@ import { SKILL_GROUPS } from '@/content/skills';
 import { UI } from '@/content/ui';
 import { useHoverPreview } from '@/hooks/useHoverPreview';
 
-/** All rows across the tables, in order, so a row index finds its preview. */
+/** All rows across the tables, in order, so a row index finds its tooltip content. */
 const ALL_ROWS = SKILL_GROUPS.flatMap((group) => group.rows);
 
 /** Index of each group's first row in ALL_ROWS. */
@@ -14,7 +14,7 @@ const FIRST_ROW_INDEXES = SKILL_GROUPS.map((_, groupIndex) =>
   SKILL_GROUPS.slice(0, groupIndex).reduce((total, group) => total + group.rows.length, 0),
 );
 
-/** Skills heading and the tables. Hovering a row that has an example card shows it. */
+/** Skills heading and the tables. Hovering a row shows its example or a preview of its link. */
 export function SkillsSection() {
   const preview = useHoverPreview();
   const activeRow = preview.activeIndex === undefined ? undefined : ALL_ROWS[preview.activeIndex];
@@ -42,10 +42,14 @@ export function SkillsSection() {
       ))}
 
       <SkillPreviewTooltip
-        preview={activeRow?.preview}
-        isVisible={preview.isVisible && activeRow?.preview !== undefined}
+        row={activeRow}
+        isVisible={
+          preview.isVisible && (activeRow?.preview !== undefined || activeRow?.link !== undefined)
+        }
         x={preview.x}
         y={preview.y}
+        sideX={preview.sideX}
+        sideY={preview.sideY}
         rotation={preview.rotation}
       />
     </section>
