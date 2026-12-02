@@ -26,6 +26,7 @@ export function buildSidebarTree(): SidebarTreeItem[] {
       count: projects.length,
       to: getHomeSectionPath('projects'),
       level: 1,
+      projectFilter: category.id,
       children: projects.map((project) => ({
         id: getProjectItemId(project.slug),
         label: project.title,
@@ -52,6 +53,7 @@ export function buildSidebarTree(): SidebarTreeItem[] {
       to: getHomeSectionPath('projects'),
       level: 0,
       section: 'projects',
+      projectFilter: 'all',
       children: categoryItems,
     },
     {

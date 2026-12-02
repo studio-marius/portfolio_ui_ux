@@ -1,7 +1,7 @@
 import { FilterChip } from '@/components/ui/FilterChip';
 import { PROJECT_CATEGORIES, PROJECTS } from '@/content/projects';
 import { UI } from '@/content/ui';
-import type { ProjectFilter } from '@/hooks/useProjectFilter';
+import type { ProjectFilter } from '@/types/project';
 import { classNames } from '@/utils/classNames';
 import { getProjectsInCategory } from '@/utils/projectSelectors';
 

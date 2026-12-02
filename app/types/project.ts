@@ -2,6 +2,9 @@ import type { ProjectMedia } from '@/types/media';
 
 export type ProjectCategory = 'product' | 'web' | 'experiment';
 
+/** The project grid shows all projects or one category. */
+export type ProjectFilter = 'all' | ProjectCategory;
+
 export type ProjectCategoryInfo = {
   id: ProjectCategory;
   /** Used on cards and in breadcrumbs, e.g. "Experiment | 2024". */

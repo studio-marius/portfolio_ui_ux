@@ -8,8 +8,8 @@ import { SITE_OWNER } from '@/content/site';
 import { UI } from '@/content/ui';
 import { useHasOverflowBelow } from '@/hooks/useHasOverflowBelow';
 import { useSectionScroll } from '@/hooks/useSectionScroll';
-import type { NavSectionId } from '@/types/navigation';
-import type { ProjectCategory } from '@/types/project';
+import type { NavSectionId, SidebarTreeItem } from '@/types/navigation';
+import type { ProjectCategory, ProjectFilter } from '@/types/project';
 import { classNames } from '@/utils/classNames';
 import { buildSidebarTree, getInitiallyOpenItemIds, RAIL_SECTIONS } from '@/utils/navigation';
 import { HOME_PATH } from '@/utils/paths';
@@ -23,6 +23,8 @@ export type SidebarProps = {
   activeSection: NavSectionId | undefined;
   /** Category of the project page that is open, so its group starts expanded. */
   activeCategory: ProjectCategory | undefined;
+  /** Called by Projects and its categories before they lead to the project grid. */
+  onSelectProjectFilter: (filter: ProjectFilter) => void;
   onContact: () => void;
 };
 
@@ -31,6 +33,7 @@ export function Sidebar({
   activeItemId,
   activeSection,
   activeCategory,
+  onSelectProjectFilter,
   onContact,
 }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -55,6 +58,12 @@ export function Sidebar({
     const [path, sectionId] = to.split('#');
     if (!isHomePage || path !== HOME_PATH || !sectionId) return;
     if (scrollToSection(sectionId)) event.preventDefault();
+  };
+
+  /** Tree items may also filter the project grid, then navigate like any link. */
+  const handleTreeNavigate = (event: MouseEvent<HTMLAnchorElement>, item: SidebarTreeItem) => {
+    if (item.projectFilter) onSelectProjectFilter(item.projectFilter);
+    handleNavigate(event, item.to);
   };
 
   const handleContact = () => {
@@ -92,8 +101,8 @@ export function Sidebar({
         <span
           className={classNames('flex min-w-0 flex-1 flex-col', isCollapsed && 'desktop:hidden')}
         >
-          <span className="text-lead font-medium desktop:text-body">{SITE_OWNER.name}</span>
-          <span className="text-body text-on-shell-muted desktop:text-small">
+          <span className="text-lead font-medium desktop:text-body leading-4 pt-1">{SITE_OWNER.name}</span>
+          <span className="text-body text-on-shell-muted desktop:text-small leading-4">
             {SITE_OWNER.jobTitle}
           </span>
         </span>
@@ -150,7 +159,7 @@ export function Sidebar({
             activeItemId={activeItemId}
             activeSection={activeSection}
             initiallyOpenItemIds={getInitiallyOpenItemIds(activeCategory)}
-            onNavigate={(event, item) => handleNavigate(event, item.to)}
+            onNavigate={handleTreeNavigate}
           />
         </div>
         <div className="flex flex-none flex-col gap-4">
