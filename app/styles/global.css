@@ -117,7 +117,7 @@
   --breakpoint-*: initial;
   --breakpoint-desktop: 53.8125rem; /* 861px: the sketch switches to mobile at max-width 860px */
 
-  --spacing-section: 8rem;
+  --spacing-section: 12rem;
   --spacing-sidebar: 16.5rem;
   --spacing-rail: 4rem;
   --container-content: 68rem;

@@ -21,44 +21,6 @@ const gsapMasterclassShot = screenshot(gsapMasterclassImage);
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'toolkit',
-    title: 'Toolkit',
-    unit: { singular: 'area', plural: 'areas' },
-    layout: 'topic',
-    rows: [
-      {
-        lead: 'Research',
-        main: 'Interviews, usability tests, journey mapping, analytics reviews',
-        trailing: '8 years',
-        preview: { title: 'Verification flow', source: 'VELLAP', mediaKind: 'app' },
-      },
-      {
-        lead: 'Interaction',
-        main: 'User flows, wireframes, prototypes, design systems',
-        trailing: '8 years',
-        preview: { title: 'Flow map', source: 'Tandem', mediaKind: 'mobile' },
-      },
-      {
-        lead: 'Visual',
-        main: 'Typography, layout, iconography, motion',
-        trailing: '10 years',
-        preview: { title: 'Type system', source: 'Halo', mediaKind: 'app' },
-      },
-      {
-        lead: 'Tools',
-        main: 'Figma, Framer, Webflow, Rive, After Effects',
-        trailing: 'Daily',
-        preview: { title: 'Webflow', source: 'Northwind Studio', mediaKind: 'web' },
-      },
-      {
-        lead: 'Code',
-        main: 'HTML, CSS, basic React. Enough to prototype and to talk to engineers',
-        trailing: 'Weekly',
-        preview: { title: 'Shop build', source: 'VELLAP', mediaKind: 'app' },
-      },
-    ],
-  },
-  {
     id: 'work',
     title: 'Work',
     unit: { singular: 'role', plural: 'roles' },
@@ -138,4 +100,43 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
     ],
   },
+
+    {
+        id: 'toolkit',
+        title: 'Toolkit',
+        unit: { singular: 'area', plural: 'areas' },
+        layout: 'topic',
+        rows: [
+            {
+                lead: 'Research',
+                main: 'Interviews, usability tests, journey mapping, analytics reviews',
+                trailing: '8 years',
+                preview: { title: 'Verification flow', source: 'VELLAP', mediaKind: 'app' },
+            },
+            {
+                lead: 'Interaction',
+                main: 'User flows, wireframes, prototypes, design systems',
+                trailing: '8 years',
+                preview: { title: 'Flow map', source: 'Tandem', mediaKind: 'mobile' },
+            },
+            {
+                lead: 'Visual',
+                main: 'Typography, layout, iconography, motion',
+                trailing: '10 years',
+                preview: { title: 'Type system', source: 'Halo', mediaKind: 'app' },
+            },
+            {
+                lead: 'Tools',
+                main: 'Figma, Framer, Webflow, Rive, After Effects',
+                trailing: 'Daily',
+                preview: { title: 'Webflow', source: 'Northwind Studio', mediaKind: 'web' },
+            },
+            {
+                lead: 'Code',
+                main: 'HTML, CSS, basic React. Enough to prototype and to talk to engineers',
+                trailing: 'Weekly',
+                preview: { title: 'Shop build', source: 'VELLAP', mediaKind: 'app' },
+            },
+        ],
+    },
 ];
