@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!--
+    Dark linen paper, drawn once as a seamless tile (stitchTiles) and repeated.
+    Warp and weft fibres plus fine grain and a soft mottle form a height map,
+    lit from about 70 degrees (top, slightly right). The result is a faint
+    grey layer that the shell colour shows through.
+  -->
+  <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.72" numOctaves="2" seed="4" stitchTiles="stitch" result="warp" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.72 0.008" numOctaves="2" seed="9" stitchTiles="stitch" result="weft" />
+    <feComposite in="warp" in2="weft" operator="arithmetic" k2="0.5" k3="0.5" result="weave" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="13" stitchTiles="stitch" result="grain" />
+    <feComposite in="weave" in2="grain" operator="arithmetic" k2="0.7" k3="0.3" result="fibres" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="21" stitchTiles="stitch" result="mottle" />
+    <feComposite in="fibres" in2="mottle" operator="arithmetic" k2="0.88" k3="0.12" result="surface" />
+    <feDiffuseLighting in="surface" surfaceScale="2.2" diffuseConstant="1.1" lighting-color="#ffffff" result="lit">
+      <feDistantLight azimuth="-70" elevation="58" />
+    </feDiffuseLighting>
+    <feColorMatrix in="lit" type="matrix" values="0.62 0 0 0 0  0.62 0 0 0 0  0.62 0 0 0 0  0 0 0 0 0.12" />
+  </filter>
+  <rect width="100%" height="100%" filter="url(#paper)" />
+</svg>

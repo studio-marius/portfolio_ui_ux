@@ -34,8 +34,11 @@ export type SkillRowLink =
 export type SkillRow = {
   lead: string;
   main: string;
-  /** Plain text, or segments where some parts are links, e.g. ['from ', { text, href }]. */
-  trailing: RichText;
+  /**
+   * Right-hand column. Plain text, or segments where some parts are links,
+   * e.g. ['from ', { text, href }]. Left out, the row has no right-hand column (Toolkit).
+   */
+  trailing?: RichText;
   /** Example card shown while hovering the row (toolkit rows). */
   preview?: SkillPreview;
   /** Makes the row a link and shows a preview of the target while hovering. */

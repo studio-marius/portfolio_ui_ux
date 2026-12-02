@@ -36,7 +36,8 @@ export function Sidebar({
   onSelectProjectFilter,
   onContact,
 }: SidebarProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  // Desktop starts with the collapsed icon rail; the toggle opens the full sidebar.
+  const [isCollapsed, setIsCollapsed] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollToSection = useSectionScroll();
   const treeScrollerRef = useRef<HTMLDivElement>(null);
@@ -75,11 +76,11 @@ export function Sidebar({
     <nav
       aria-label={UI.sidebar.navLabel}
       className={classNames(
-        'flex flex-col rounded-b-2xl bg-shell-shade font-sans text-body text-on-shell **:focus-visible:outline-on-shell',
+        'flex flex-col rounded-b-2xl bg-shell-paper-top font-sans text-body text-on-shell **:focus-visible:outline-on-shell',
         // Phones: closed it is the top bar, open it covers the page.
         isMenuOpen ? 'absolute inset-x-0 top-0 h-shell shadow-float' : 'h-18',
-        // Desktop: the sidebar column.
-        'desktop:static desktop:h-shell desktop:gap-6 desktop:rounded-none desktop:pt-6 desktop:pb-5 desktop:shadow-none desktop:transition-all desktop:duration-200 desktop:ease-out',
+        // Desktop: the sidebar column, on the shell's own paper.
+        'desktop:static desktop:h-shell desktop:gap-6 desktop:rounded-none desktop:bg-transparent desktop:bg-none desktop:pt-6 desktop:pb-5 desktop:shadow-none desktop:transition-all desktop:duration-200 desktop:ease-out',
         isCollapsed
           ? 'desktop:w-rail desktop:items-center desktop:px-3'
           : 'desktop:w-sidebar desktop:items-stretch desktop:px-4',
@@ -101,8 +102,10 @@ export function Sidebar({
         <span
           className={classNames('flex min-w-0 flex-1 flex-col', isCollapsed && 'desktop:hidden')}
         >
-          <span className="text-lead font-medium desktop:text-body leading-4 pt-1">{SITE_OWNER.name}</span>
-          <span className="text-body text-on-shell-muted desktop:text-small leading-4">
+          <span className="pt-1 text-lead leading-4 font-medium desktop:text-body">
+            {SITE_OWNER.name}
+          </span>
+          <span className="text-body leading-4 text-on-shell-muted desktop:text-small">
             {SITE_OWNER.jobTitle}
           </span>
         </span>
