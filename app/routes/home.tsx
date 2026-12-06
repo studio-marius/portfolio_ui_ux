@@ -15,11 +15,11 @@ export const meta: Route.MetaFunction = () =>
 
 export default function HomeRoute() {
   return (
-    <div className="mx-auto flex w-full max-w-content flex-col gap-section">
+    <div className="mx-auto my-18 flex w-full max-w-content flex-col gap-section">
       <h1 className="sr-only">{UI.home.pageHeading}</h1>
-      <ProjectsSection />
-      <SkillsSection />
-      <AboutSection />
+        <AboutSection />
+        <ProjectsSection />
+        <SkillsSection />
     </div>
   );
 }
