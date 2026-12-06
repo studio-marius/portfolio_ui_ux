@@ -45,7 +45,16 @@ export function buildSidebarTree(): SidebarTreeItem[] {
     children: [],
   }));
 
+  // Same order as the sections on the home page: About (with the contact details), Projects, Skills.
   return [
+    {
+      id: 'contact',
+      label: UI.sidebar.contactLabel,
+      to: getHomeSectionPath('contact'),
+      level: 0,
+      section: 'contact',
+      children: [],
+    },
     {
       id: 'projects',
       label: UI.sidebar.projectsLabel,
@@ -65,22 +74,14 @@ export function buildSidebarTree(): SidebarTreeItem[] {
       section: 'skills',
       children: skillItems,
     },
-    {
-      id: 'contact',
-      label: UI.sidebar.contactLabel,
-      to: getHomeSectionPath('contact'),
-      level: 0,
-      section: 'contact',
-      children: [],
-    },
   ];
 }
 
-/** The three entries of the collapsed icon rail. */
+/** The three entries of the collapsed icon rail, in the order of the home page sections. */
 export const RAIL_SECTIONS: Array<{ section: NavSectionId; label: string; to: string }> = [
+  { section: 'contact', label: UI.sidebar.contactLabel, to: getHomeSectionPath('contact') },
   { section: 'projects', label: UI.sidebar.projectsLabel, to: getHomeSectionPath('projects') },
   { section: 'skills', label: UI.sidebar.skillsLabel, to: getHomeSectionPath('skills') },
-  { section: 'contact', label: UI.sidebar.contactLabel, to: getHomeSectionPath('contact') },
 ];
 
 /** Item ids that start expanded: Projects, plus the category of the open project or the first one. */
