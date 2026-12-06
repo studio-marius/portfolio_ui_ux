@@ -2,7 +2,23 @@ import everfoundImage from '@/assets/skills/everfound.jpg';
 import gsapMasterclassImage from '@/assets/skills/gsap-masterclass.jpg';
 import htlKremsImage from '@/assets/skills/htl-krems.jpg';
 import refactoringUiImage from '@/assets/skills/refactoring-ui.jpg';
+import claudeLogo from '@/assets/tools/claude.svg';
+import figjamLogo from '@/assets/tools/figjam.svg';
+import figmaLogo from '@/assets/tools/figma.svg';
+import gsapLogo from '@/assets/tools/gsap.svg';
+import githubLogo from '@/assets/tools/github.svg';
+import illustratorLogo from '@/assets/tools/illustrator.svg';
+import indesignLogo from '@/assets/tools/indesign.svg';
+import javascriptLogo from '@/assets/tools/javascript.svg';
+import photoshopLogo from '@/assets/tools/photoshop.svg';
+import reactLogo from '@/assets/tools/react.svg';
+import shopifyLogo from '@/assets/tools/shopify.svg';
+import tailwindLogo from '@/assets/tools/tailwind.svg';
+import typescriptLogo from '@/assets/tools/typescript.svg';
+import webflowLogo from '@/assets/tools/webflow.svg';
+import wordpressLogo from '@/assets/tools/wordpress.svg';
 import whimsicalAnimationsImage from '@/assets/skills/whimsical-animations.jpg';
+import type { Tool } from '@/components/ui/ToolBox';
 import type { ImageAsset } from '@/types/media';
 import type { SkillGroup } from '@/types/skills';
 
@@ -135,3 +151,31 @@ export const SKILL_GROUPS: SkillGroup[] = [
         ],
     },
 ];
+
+/**
+ * The most important tools from the Toolkit table, shown as logo cards in the toolbox at the
+ * end of Skills: design first, then site builders, then code, then AI. HTML, CSS and
+ * WooCommerce stay in the table only (implied by React, Tailwind and WordPress).
+ * Logos from Simple Icons (CC0). Drawn stand-ins: the three Adobe tiles (in Adobe's style) and
+ * FigJam (Figma's mark on purple); replace them with the official icons when available.
+ */
+export const TOOLBOX = {
+  title: 'Toolkit',
+  tools: [
+    { name: 'Figma', icon: figmaLogo },
+    { name: 'FigJam', icon: figjamLogo },
+    { name: 'Illustrator', icon: illustratorLogo },
+    { name: 'Photoshop', icon: photoshopLogo },
+    { name: 'InDesign', icon: indesignLogo },
+    { name: 'Webflow', icon: webflowLogo },
+    { name: 'WordPress', icon: wordpressLogo },
+    { name: 'Shopify', icon: shopifyLogo },
+    { name: 'JavaScript', icon: javascriptLogo },
+    { name: 'React', icon: reactLogo },
+    { name: 'TypeScript', icon: typescriptLogo },
+    { name: 'Tailwind', icon: tailwindLogo },
+    { name: 'GSAP', icon: gsapLogo },
+    { name: 'GitHub', icon: githubLogo, href: 'https://github.com/studio-marius' },
+    { name: 'Claude', icon: claudeLogo },
+  ] satisfies Tool[],
+};

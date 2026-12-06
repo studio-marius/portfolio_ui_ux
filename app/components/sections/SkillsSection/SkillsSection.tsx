@@ -2,7 +2,9 @@ import { SkillPreviewTooltip } from '@/components/sections/SkillPreviewTooltip';
 import { SkillTable } from '@/components/sections/SkillTable';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SectionTab } from '@/components/ui/SectionTab';
-import { SKILL_GROUPS } from '@/content/skills';
+import { Toolbox } from '@/components/ui/ToolBox';
+import { SITE_OWNER } from '@/content/site';
+import { SKILL_GROUPS, TOOLBOX } from '@/content/skills';
 import { UI } from '@/content/ui';
 import { useHoverPreview } from '@/hooks/useHoverPreview';
 
@@ -52,6 +54,8 @@ export function SkillsSection() {
         sideY={preview.sideY}
         rotation={preview.rotation}
       />
+
+      <Toolbox title={TOOLBOX.title} owner={SITE_OWNER.name} tools={TOOLBOX.tools} />
     </section>
   );
 }

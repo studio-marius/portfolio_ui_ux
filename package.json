@@ -11,12 +11,15 @@
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "toolbox:lab": "vite --config scripts/toolbox-lab/vite.config.ts",
+    "toolbox:frames": "node scripts/toolbox-lab/capture.ts"
   },
   "dependencies": {
     "@fontsource/alumni-sans": "^5.3.0",
     "@fontsource/besley": "^5.3.0",
     "@fontsource/geist": "5.3.0",
+    "motion": "^15.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.3"
@@ -31,6 +34,7 @@
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-react-hooks": "7.1.1",
+    "playwright": "^1.65.2",
     "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",

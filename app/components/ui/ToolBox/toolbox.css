@@ -1,0 +1,685 @@
+/*
+ * Red steel toolbox in CSS 3D.
+ *
+ * Structure (all inside .tb-tilt, which tilts the box so it is seen slightly from above):
+ *   .tb-body            the box; moves by --bump (set on .tb-stage) when the lid lands
+ *     .tb-front         front face = the toggle button, with the nameplate
+ *     .tb-back, .tb-side--*, .tb-floor   inside faces
+ *     .tb-tools > .tb-rows > .tb-row     one plane per row of cards, back row first
+ *     .tb-lid           hinged at the back top edge; overhangs the body by --tb-ov
+ *       .tb-lid__inner / .tb-lid__outer  the two sides of the lid
+ *       .tb-handle, .tb-mount            rubber carry handle on chrome mounts
+ *       .tb-skirt--*                     the lid's lip on the front and sides
+ *         .tb-hasp                       the latch plate, hinged at the front lip
+ * .tb-tilt--front > .tb-body > .tb-staple
+ *   the loop the hasp hangs over, in a second 3D layer with the same tilt, painted after the
+ *   box, so the lip and the hasp can never be drawn in front of it
+ *
+ * Motion only sets progress values (--lid-p, --hasp-p, --row-p, --bump; see
+ * useToolboxAnimation.ts). Every transform is computed here from them and from the size
+ * variables below, so the box can resize at any moment.
+ */
+
+@property --tb-hasp-hint {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tb {
+  --tb-red: #cf2027;
+  --tb-red-light: #d82d31;
+  --tb-red-lip: #c81e25;
+  --tb-red-inside: #7d1418;
+  --tb-red-deep: #5f0e12;
+  --tb-red-floor: #4a0a0d;
+  --tb-grip-color: #1c1c1e;
+  --tb-chrome: linear-gradient(90deg, #8f959d, #eef0f3 38%, #c4c8ce 62%, #868c94);
+  --tb-focus: #1d1d1f;
+
+  container-type: inline-size;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tb-stage {
+  /* Box size, all derived from the available width. */
+  --tb-ov: 5px;
+  /* Perspective draws the front of the box a little larger than its layout width: keep 8% spare. */
+  --tb-w: min((100cqi - 2 * var(--tb-ov)) * 0.92, 500px);
+  /* Body + lip together about 2.5 times as wide as high, like the reference photo. */
+  --tb-h: calc(var(--tb-w) * 0.35);
+  --tb-d: calc(var(--tb-w) * 0.42);
+  --tb-skirt: calc(var(--tb-w) * 0.045);
+  --tb-handle-w: calc(var(--tb-w) * 0.28);
+  --tb-handle-h: calc(var(--tb-w) * 0.09);
+  --tb-grip: max(7px, calc(var(--tb-w) * 0.032));
+  --tb-mount: calc(var(--tb-w) * 0.062);
+  --tb-hasp-w: clamp(16px, calc(var(--tb-w) * 0.05), 24px);
+  --tb-hasp-h: calc(var(--tb-hasp-w) * 1.9);
+
+  /* Cards. --tb-rise-step is at least a card's logo + label, so a card in front never covers them.
+     --tb-card-label is the room for a name under the logo (0 when the cards show logos only). */
+  --tb-card-pad: 9px;
+  --tb-card-icon: 32px;
+  --tb-card-font: 12px;
+  --tb-card-line: 14px;
+  --tb-card-label: calc(4px + var(--tb-card-line));
+  /* Well below the box height, so closed cards rest deep inside it at every size. */
+  --tb-card-h: min(96px, calc(var(--tb-h) * 0.62));
+  --tb-rise-step: calc(var(--tb-card-pad) + var(--tb-card-icon) + var(--tb-card-label) + 6px);
+  --tb-rise-base: var(--tb-rise-step);
+  /* Closed cards rest just above the floor, far below the rim. */
+  --tb-sink: calc(var(--tb-h) - var(--tb-card-h) - 6px);
+  --tb-rise-max: calc(var(--tb-rise-base) + (var(--tb-rows) - 1) * var(--tb-rise-step));
+  /* Depth between two rows: spread over the whole box by default. */
+  --tb-row-spacing: calc((var(--tb-d) - 36px) / max(var(--tb-rows) - 1, 1));
+
+  /* Room above the box for the open lid (perspective draws it up to 15% taller) or the highest
+     row, whichever is taller. */
+  --tb-head: max(
+    calc(var(--tb-d) * 1.15 + 24px),
+    calc(var(--tb-rise-max) + 20px + var(--tb-tip-room))
+  );
+  /* Room for a tooltip above the back row (only logo cards have one). */
+  --tb-tip-room: 0px;
+
+  position: relative;
+  height: calc(var(--tb-head) + var(--tb-h) + 28px);
+  perspective: 2600px;
+  perspective-origin: 50% calc(var(--tb-head) + var(--tb-h) * 0.5);
+}
+
+.tb *,
+.tb *::before,
+.tb *::after {
+  box-sizing: border-box;
+}
+
+.tb-shadow {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: calc(var(--tb-w) * 1.06);
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.2), transparent);
+}
+
+.tb-tilt {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  width: var(--tb-w);
+  height: var(--tb-h);
+  margin-left: calc(var(--tb-w) / -2);
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg);
+  transform-origin: 50% 100%;
+}
+
+.tb-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--bump) * 1px));
+}
+
+.tb-face {
+  position: absolute;
+}
+
+/* The staple's layer lies over the box; clicks go through it to the button. */
+.tb-tilt--front {
+  pointer-events: none;
+}
+
+/* Only the front face (the button), the lid and the cards take clicks. */
+.tb-back,
+.tb-side,
+.tb-floor,
+.tb-staple,
+.tb-shadow {
+  pointer-events: none;
+}
+
+/* ---------- Body ---------- */
+
+.tb-front {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 3px 3px;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translateZ(calc(var(--tb-d) / 2));
+  background: linear-gradient(180deg, var(--tb-red-light), var(--tb-red) 30%, #c71d24);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.1);
+}
+
+.tb-front:focus-visible {
+  outline: 3px solid var(--tb-focus);
+  outline-offset: 4px;
+}
+
+.tb-nameplate {
+  position: absolute;
+  top: calc(var(--tb-skirt) + (var(--tb-h) - var(--tb-skirt)) * 0.2);
+  left: 6%;
+  padding: 0.38em 0.75em 0.32em;
+  border: 1.5px solid #c9cdd3;
+  border-radius: 2px;
+  background: #1b1b1d;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  color: #fff;
+  font-size: clamp(9px, calc(var(--tb-w) * 0.023), 12px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tb-staple {
+  position: absolute;
+  top: calc(var(--tb-skirt) + var(--tb-hasp-h) * 0.46);
+  left: 50%;
+  width: 9px;
+  height: 11px;
+  margin-left: -4.5px;
+  border: 2.5px solid #dfe2e6;
+  border-radius: 3px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+  /* In its own layer (.tb-tilt--front), so it shows through the hasp's slot at any angle. */
+  transform: translateZ(calc(var(--tb-d) / 2 + var(--tb-ov) + 2px));
+}
+
+.tb-back {
+  inset: 0;
+  transform: translateZ(calc(var(--tb-d) / -2));
+  background: var(--tb-red-inside);
+}
+
+.tb-side {
+  top: 0;
+  left: calc((var(--tb-w) - var(--tb-d)) / 2);
+  width: var(--tb-d);
+  height: var(--tb-h);
+  background: var(--tb-red-deep);
+}
+
+.tb-side--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--tb-w) / 2));
+}
+
+.tb-side--right {
+  transform: rotateY(90deg) translateZ(calc(var(--tb-w) / 2));
+}
+
+.tb-floor {
+  top: calc((var(--tb-h) - var(--tb-d)) / 2);
+  left: 0;
+  width: var(--tb-w);
+  height: var(--tb-d);
+  background: var(--tb-red-floor);
+  transform: rotateX(-90deg) translateZ(calc(var(--tb-h) / 2));
+}
+
+/* ---------- Cards ---------- */
+
+.tb-tools {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 14px;
+  height: var(--tb-h);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.tb-rows {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.tb-row {
+  /* Rows stand one behind the other from just behind the front wall, at most to just before
+     the back wall. */
+  --row-z: calc(var(--tb-d) / 2 - 20px - var(--row-from-front) * var(--tb-row-spacing));
+  --row-rise: calc(var(--tb-rise-base) + var(--row-from-front) * var(--tb-rise-step));
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  /* Cards huddle in the middle of the box instead of spreading to the walls. */
+  justify-content: center;
+  gap: var(--tb-card-gap);
+  /* 0: card tops --tb-sink below the rim. 1: risen by --row-rise above it. */
+  transform: translateZ(var(--row-z))
+    translateY(calc(var(--tb-sink) - var(--row-p) * (var(--row-rise) + var(--tb-sink))));
+}
+
+.tb-card {
+  position: relative;
+  flex: none;
+  pointer-events: auto;
+}
+
+/* The hovered or focused card and its tooltip lie over its neighbours in the row. */
+.tb-card:hover,
+.tb-card:focus-within {
+  z-index: 1;
+}
+
+.tb-card__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+  height: var(--tb-card-h);
+  padding: var(--tb-card-pad) 10px 0;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 14px -10px rgb(0 0 0 / 0.55);
+  color: #1d1d1f;
+  text-decoration: none;
+  /* Dropped in by hand: each card is a little off its neat place (set per card, see cardScatter). */
+  translate: var(--card-shift-x, 0px) var(--card-shift-y, 0px);
+  rotate: var(--card-tilt, 0deg);
+  transition:
+    translate 0.2s ease,
+    rotate 0.2s ease,
+    scale 0.2s ease;
+}
+
+a.tb-card__face:hover {
+  color: #1d1d1f;
+}
+
+.tb-card__face:focus-visible {
+  outline: 2px solid var(--tb-focus);
+  outline-offset: 2px;
+  translate: var(--card-shift-x, 0px) calc(var(--card-shift-y, 0px) - 4px);
+  rotate: 0deg;
+}
+
+@media (hover: hover) {
+  /* Picked up: the card straightens and lifts a little. */
+  .tb-card__face:hover {
+    translate: var(--card-shift-x, 0px) calc(var(--card-shift-y, 0px) - 4px);
+    rotate: 0deg;
+    scale: 1.06;
+  }
+}
+
+/* The tool's name over a logo card, on hover and keyboard focus. */
+.tb-card__tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #1d1d1f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 3px;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease;
+}
+
+.tb-card__face:hover .tb-card__tip,
+.tb-card__face:focus-visible .tb-card__tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.tb-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tb-card-icon);
+  height: var(--tb-card-icon);
+}
+
+.tb-card__icon img,
+.tb-card__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tb-card__name {
+  font-size: var(--tb-card-font);
+  font-weight: 500;
+  line-height: var(--tb-card-line);
+  white-space: nowrap;
+}
+
+/* Without a logo the name sits in the middle of the space a logo would take. */
+.tb-card__face--text-only .tb-card__name {
+  margin-top: max(0px, calc((var(--tb-card-icon) + var(--tb-card-label) - var(--tb-card-line)) / 2));
+}
+
+/* Logo cards: square tiles, as wide as the logo plus padding. */
+.tb-card__face:not(.tb-card__face--text-only) {
+  min-width: 0;
+  padding-inline: var(--tb-card-pad);
+}
+
+/* Only logos: each card is just its logo with white padding all round. Rows rise by about one
+   card, so a card in front only tucks under the bottom padding of the one behind it; the front
+   row keeps its lower edge inside the box. */
+.tb[data-cards='logos'] .tb-stage {
+  --tb-card-pad: 12px;
+  --tb-card-icon: 44px;
+  --tb-card-label: 0px;
+  --tb-card-h: calc(var(--tb-card-icon) + 2 * var(--tb-card-pad) + 2px);
+  /* Rows close together in depth too; spread over the whole box, the tilt would open a wide
+     gap between them. The depth already lifts a row a little, so the step is a bit shorter. */
+  --tb-row-spacing: min(22px, calc((var(--tb-d) - 36px) / max(var(--tb-rows) - 1, 1)));
+  --tb-rise-step: calc(var(--tb-card-h) - 8px);
+  --tb-rise-base: calc(var(--tb-card-h) * 0.8);
+  --tb-tip-room: 26px;
+}
+
+.tb[data-cards='logos'] .tb-card__face {
+  padding-block: var(--tb-card-pad);
+}
+
+/* Only names: no logo above them, same idea. */
+.tb[data-cards='names'] .tb-stage {
+  --tb-card-icon: 0px;
+  --tb-rise-base: calc(var(--tb-rise-step) + 14px);
+}
+
+/* Narrow boxes: smaller cards, so more fit in a row and the stack stays low. */
+@container (width < 480px) {
+  .tb-stage {
+    --tb-card-pad: 7px;
+    --tb-card-icon: 26px;
+    --tb-card-font: 11px;
+    --tb-card-line: 13px;
+  }
+
+  .tb[data-cards='logos'] .tb-stage {
+    --tb-card-pad: 9px;
+    --tb-card-icon: 32px;
+  }
+
+  .tb-tools {
+    right: 8px;
+    left: 8px;
+  }
+
+  .tb-card__face {
+    border-radius: 8px;
+  }
+
+  .tb-card__face--text-only {
+    padding-inline: 7px;
+  }
+
+  /* The lid is short here: the sticker only fits above a single row. */
+  .tb:not([data-rows='1']) .tb-sticker {
+    display: none;
+  }
+}
+
+/* Three or more rows reach the top of the lid and would cover the sticker. */
+.tb:not([data-rows='1'], [data-rows='2']) .tb-sticker {
+  display: none;
+}
+
+/* ---------- Lid ---------- */
+
+.tb-lid {
+  position: absolute;
+  /* 1px above the rim, so the closed lid never shares a plane with the walls' top edges. */
+  top: calc(-1 * (var(--tb-d) + var(--tb-ov)) - 1px);
+  left: calc(-1 * var(--tb-ov));
+  width: calc(var(--tb-w) + 2 * var(--tb-ov));
+  height: calc(var(--tb-d) + var(--tb-ov));
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  /* 0: lying on the box (-90deg). 1: leaning back slightly past upright (+12deg). */
+  transform: translateZ(calc(var(--tb-d) / -2)) rotateX(calc(-90deg + var(--lid-p) * 102deg));
+  cursor: pointer;
+}
+
+.tb-lid__inner,
+.tb-lid__outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.tb-lid__inner {
+  transform: translateZ(0.5px);
+  background: var(--tb-red-inside);
+  box-shadow: inset 0 0 0 6px #6e1115;
+}
+
+.tb-lid__outer {
+  transform: translateZ(-0.5px) rotateX(180deg);
+  background: var(--tb-red-light);
+}
+
+/* Faint pressed panel on top of the lid. */
+.tb-lid__outer::before {
+  position: absolute;
+  inset: 13% 6%;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1),
+    0 1px 0 rgb(255 255 255 / 0.14);
+  content: '';
+}
+
+.tb-sticker {
+  position: absolute;
+  top: 7%;
+  right: 6%;
+  display: grid;
+  gap: 2px;
+  padding: 6px 9px;
+  border-radius: 2px;
+  background: #f4efe3;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  color: #2a2522;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.tb-sticker strong {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* Rubber carry handle, standing up from the middle of the lid. */
+.tb-handle {
+  position: absolute;
+  top: calc(50% - var(--tb-handle-h));
+  left: 50%;
+  width: var(--tb-handle-w);
+  height: var(--tb-handle-h);
+  margin-left: calc(var(--tb-handle-w) / -2);
+  border: var(--tb-grip) solid var(--tb-grip-color);
+  border-bottom: 0;
+  border-radius: calc(var(--tb-handle-h) * 0.9) calc(var(--tb-handle-h) * 0.9) 0 0;
+  transform-origin: 50% 100%;
+  transform: translateZ(-1px) rotateX(90deg);
+}
+
+.tb-mount {
+  position: absolute;
+  top: 50%;
+  width: var(--tb-mount);
+  height: var(--tb-mount);
+  margin: calc(var(--tb-mount) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #c3c7cd 45%, #80868e);
+  transform: translateZ(-1.5px);
+}
+
+.tb-mount--left {
+  left: calc(50% - var(--tb-handle-w) / 2 + var(--tb-grip) / 2);
+}
+
+.tb-mount--right {
+  left: calc(50% + var(--tb-handle-w) / 2 - var(--tb-grip) / 2);
+}
+
+/* The lid's lip, folded down from its front and side edges. */
+.tb-skirt {
+  position: absolute;
+  top: 0;
+  background: var(--tb-red-lip);
+}
+
+.tb-skirt--front {
+  left: 0;
+  width: 100%;
+  height: var(--tb-skirt);
+  border-radius: 0 0 3px 3px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -2px 0 rgb(0 0 0 / 0.14);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+
+/* Hinge barrel along the lip's lower edge. It does not turn, so the hasp always shows a
+   solid hinge, also in the instant the plate is seen edge-on. */
+.tb-skirt--front::after {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 50%;
+  width: calc(var(--tb-hasp-w) + 6px);
+  height: 6px;
+  margin-left: calc(var(--tb-hasp-w) / -2 - 3px);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #7d838b, #f2f4f6 45%, #a9aeb5 70%, #6f757d);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
+  transform: translateZ(1.5px);
+  content: '';
+}
+
+.tb-skirt--left,
+.tb-skirt--right {
+  width: var(--tb-skirt);
+  height: 100%;
+  background: #b51b21;
+}
+
+.tb-skirt--left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+
+.tb-skirt--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+
+/* Chrome hasp, hinged at the lip's lower edge; it hangs over the staple when closed. */
+.tb-hasp {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: var(--tb-hasp-w);
+  height: var(--tb-hasp-h);
+  margin-left: calc(var(--tb-hasp-w) / -2);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  /* 1: folded right back against the outside of the lip. The hover hint only applies to the
+     hanging hasp, so it fades out as the hasp folds up and in as it drops. */
+  transform: rotateX(calc(var(--hasp-p) * 168deg + (1 - var(--hasp-p)) * var(--tb-hasp-hint)))
+    translateZ(1px);
+  transition: --tb-hasp-hint 0.25s ease;
+}
+
+/* The plate itself; flat, so its slot is drawn on it rather than as a 3D layer. */
+.tb-hasp__plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 2px 5px 5px;
+  background: var(--tb-chrome);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* The plate's lower edge, 3px thick: what shows while the plate swings through edge-on. */
+.tb-hasp__tip {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 1px;
+  left: 1px;
+  height: 3px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #6f757d, #c9cdd2 45%, #8d939a);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+
+/* Slot the staple pokes through. */
+.tb-hasp__plate::after {
+  position: absolute;
+  top: 40%;
+  left: 30%;
+  width: 40%;
+  height: 26%;
+  border-radius: 2px;
+  background: #3b3f45;
+  content: '';
+}
+
+/* Hover hint on the closed box: the hasp lifts a little. */
+@media (hover: hover) {
+  .tb:not([data-open]):has(.tb-front:hover) .tb-hasp {
+    --tb-hasp-hint: 6deg;
+  }
+}
+
+.tb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-card__face,
+  .tb-hasp {
+    transition: none;
+  }
+}
