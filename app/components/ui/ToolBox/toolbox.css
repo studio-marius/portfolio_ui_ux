@@ -15,6 +15,8 @@
  *   the loop the hasp hangs over, in a second 3D layer with the same tilt, painted after the
  *   box, so the lip and the hasp can never be drawn in front of it
  *
+ * useMagneticPull sets --tb-pull-x/y on .tb while the mouse is over it; .tb-stage follows.
+ *
  * Motion only sets progress values (--lid-p, --hasp-p, --row-p, --bump; see
  * useToolboxAnimation.ts). Every transform is computed here from them and from the size
  * variables below, so the box can resize at any moment.
@@ -87,6 +89,9 @@
   position: relative;
   height: calc(var(--tb-head) + var(--tb-h) + 28px);
   perspective: 2600px;
+  /* Slightly magnetic: follows the mouse a few px (set by useMagneticPull), eases back. */
+  translate: var(--tb-pull-x, 0px) var(--tb-pull-y, 0px);
+  transition: translate 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
   perspective-origin: 50% calc(var(--tb-head) + var(--tb-h) * 0.5);
 }
 

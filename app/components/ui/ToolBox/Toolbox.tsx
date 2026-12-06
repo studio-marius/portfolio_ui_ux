@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ToolboxCard } from './ToolboxCard';
+import { useMagneticPull } from './useMagneticPull';
 import { useToolboxAnimation } from './useToolboxAnimation';
 import { CARD_GAP, useToolboxLayout } from './useToolboxLayout';
 import './toolbox.css';
@@ -46,13 +47,14 @@ function cssVariables(values: Record<`--${string}`, string | number>): CSSProper
 /**
  * A red steel toolbox drawn in CSS 3D. The front of the box is the toggle button: the hasp
  * flips up, the lid swings open and the tools rise out of the box on cards showing their logo
- * (or their name, for tools without one). Escape closes it and returns focus to the button.
+ * (or their name, for tools without one). The box leans slightly towards the mouse pointer. Escape closes it and returns focus to the button.
  */
 export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, className }: ToolboxProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   // Parts start where the first render draws them; afterwards only the animation moves them.
   const [initialProgress] = useState(defaultOpen ? 1 : 0);
   const listId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -61,6 +63,7 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
   const rowElementsRef = useRef(new Map<number, HTMLElement>());
   const { rows, toolsRef } = useToolboxLayout(tools.map((tool) => tool.name));
 
+  useMagneticPull(rootRef);
   useToolboxAnimation({
     isOpen,
     rowCount: rows.length,
@@ -84,6 +87,7 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
 
   return (
     <div
+      ref={rootRef}
       className={['tb', className].filter(Boolean).join(' ')}
       data-open={isOpen || undefined}
       data-rows={rows.length}
