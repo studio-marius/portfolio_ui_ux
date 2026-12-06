@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ASPECT_CLASSES } from '@/components/media/aspect';
+import { LayeredMedia } from '@/components/media/LayeredMedia';
 import { MockMedia } from '@/components/media/MockMedia';
 import { BrowserScreen, PhoneScreens } from '@/components/media/ScreenMedia';
 import { WireMedia } from '@/components/media/WireMedia';
@@ -66,6 +67,16 @@ export function ProjectMedia({ media, aspect = 'media', loading = 'lazy' }: Proj
     case 'phones':
       return (
         <PhoneScreens screens={media.screens} alt={media.alt} aspect={aspect} loading={loading} />
+      );
+    case 'layered':
+      return (
+        <LayeredMedia
+          background={media.background}
+          subject={media.subject}
+          alt={media.alt}
+          aspect={aspect}
+          loading={loading}
+        />
       );
     case 'image':
       return (

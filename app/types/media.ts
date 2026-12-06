@@ -23,6 +23,11 @@ export type ProjectMedia =
   | { type: 'browser'; screen: ImageAsset; alt: string }
   /** Two mobile screenshots inside the phone frames. Slide up on hover like the mock. */
   | { type: 'phones'; screens: [ImageAsset, ImageAsset]; alt: string }
+  /**
+   * A background and a cut-out subject (transparent image) with the same proportions.
+   * The layers move apart on hover like the wireframe hero.
+   */
+  | { type: 'layered'; background: ImageAsset; subject: ImageAsset; alt: string }
   | {
       type: 'video';
       src: string;

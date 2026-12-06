@@ -8,7 +8,8 @@
  * this file only imports media files, with relative paths.
  */
 import langfelderBusinessCard from '../assets/projects/langfelder-bio-kartoffel/business-card.jpg';
-import langfelderHome from '../assets/projects/langfelder-bio-kartoffel/desktop-start.jpg';
+import langfelderHeroBackground from '../assets/projects/langfelder-bio-kartoffel/langfelder-hero_bg.webp';
+import langfelderHeroSubject from '../assets/projects/langfelder-bio-kartoffel/langfelder-hero_subject.webp';
 import langfelderVarieties from '../assets/projects/langfelder-bio-kartoffel/desktop-sorten.jpg';
 import langfelderAbout from '../assets/projects/langfelder-bio-kartoffel/desktop-ueber-uns.jpg';
 import langfelderMobileVarieties from '../assets/projects/langfelder-bio-kartoffel/mobile-sorten.jpg';
@@ -20,10 +21,13 @@ import type { CaseStudy, Project, ProjectCategoryInfo } from '@/types/project';
 const DESKTOP_SCREEN = { width: 1200, height: 750 };
 const MOBILE_SCREEN = { width: 480, height: 1038 };
 
-const LANGFELDER_HOME: ProjectMedia = {
-  type: 'browser',
-  screen: { src: langfelderHome, ...DESKTOP_SCREEN },
-  alt: 'Home page of langfelder-biokartoffel.at: a pond and fields under a blue sky, with the headline "Langfelder Bio Erdäpfel".',
+/* Hero: a laptop on a concrete block in front of a soft blue and cream background. Both
+   images are 5:4 (the background at twice the size). */
+const LANGFELDER_HERO: ProjectMedia = {
+  type: 'layered',
+  background: { src: langfelderHeroBackground, width: 4836, height: 3868 },
+  subject: { src: langfelderHeroSubject, width: 2418, height: 1934 },
+  alt: 'A laptop on a concrete block showing the home page of langfelder-biokartoffel.at, with the headline "Langfelder Bio Erdäpfel" over a pond and fields.',
 };
 
 export const PROJECT_CATEGORIES: ProjectCategoryInfo[] = [
@@ -162,11 +166,11 @@ export const PROJECTS: Project[] = [
     year: 2025,
     summary:
       'First online presence for an organic family farm. Brand identity, photography, website design and build.',
-    media: LANGFELDER_HOME,
+    media: LANGFELDER_HERO,
     caseStudy: {
       intro:
         'The first website for an organic potato farm in the Waldviertel, run by one family since 1992. Brand identity, photography, design and build.',
-      heroMedia: LANGFELDER_HOME,
+      heroMedia: LANGFELDER_HERO,
       roles: ['Design and development', 'Brand identity and photography'],
       scope: [
         'Logo, colour and type concept',
