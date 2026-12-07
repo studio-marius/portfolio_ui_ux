@@ -61,6 +61,7 @@ export function SkillsSection() {
         ownerLabel={TOOLBOX.ownerLabel}
         tools={TOOLBOX.tools}
         note={TOOLBOX.note}
+        hint={TOOLBOX.hint}
       />
     </section>
   );

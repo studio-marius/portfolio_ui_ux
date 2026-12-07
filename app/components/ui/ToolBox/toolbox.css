@@ -17,6 +17,9 @@
  *   the loop the hasp hangs over, in a second 3D layer with the same tilt, painted after the
  *   box, so the lip and the hasp can never be drawn in front of it
  *
+ * .tb-hint (optional, drawn behind the box): handwritten note with arrows above the box, on its
+ *   left.
+ *
  * .tb-note (optional, after the box but drawn behind it): a note listing methods. On wide
  *   layouts it lies beside the box and slides out from behind it when the box opens
  *   (--note-p); on narrow ones it sits under the box.
@@ -971,6 +974,90 @@ a.tb-card__face:hover {
   .tb:not([data-open]) .tb-note__method {
     visibility: hidden;
     transition: visibility 0s 0.3s;
+  }
+}
+
+/* Handwritten hint in the empty room above the closed box: writing up and to the left, the
+   arrows' tips pointing at the lid's left corner with a gap, so they never touch the box (also
+   at the end of their nudge). Kept inside the container on narrow layouts. */
+.tb-hint {
+  --tb-hint-w: 316px;
+
+  position: absolute;
+  top: calc(var(--tb-head) - 34px);
+  left: max(0px, calc(50% - var(--tb-w) * 0.535 - 2px - var(--tb-hint-w)));
+  /* Behind the box, so the open lid and the cards cover it where they reach it. */
+  z-index: -1;
+  width: var(--tb-hint-w);
+  height: 126px;
+  translate: 0 -100%;
+  color: var(--color-note-check);
+  pointer-events: none;
+}
+
+.tb-hint__text {
+  position: absolute;
+  top: -14px;
+  right: 124px;
+  font-family: var(--font-hand);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  rotate: 4deg;
+}
+
+.tb-hint__arrows {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 130px;
+  height: 120px;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The arrows keep nudging towards the box, one a beat after the other. */
+.tb-hint__arrow {
+  animation: tb-hint-nudge 1.4s ease-in-out infinite alternate;
+}
+
+.tb-hint__arrow--short {
+  animation-delay: -0.5s;
+}
+
+@keyframes tb-hint-nudge {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 3px 5px;
+  }
+}
+
+@container (width < 480px) {
+  .tb-hint {
+    --tb-hint-w: 250px;
+    height: 104px;
+  }
+
+  .tb-hint__text {
+    right: 100px;
+    font-size: 25px;
+  }
+
+  .tb-hint__arrows {
+    width: 108px;
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-hint__arrow {
+    animation: none;
   }
 }
 

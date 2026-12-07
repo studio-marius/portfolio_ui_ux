@@ -6,6 +6,8 @@
 @import '@fontsource/geist/latin-600.css';
 @import '@fontsource/besley/latin-500.css';
 @import '@fontsource/besley/latin-600.css';
+/* Handwriting, only for the note beside the toolbox. */
+@import '@fontsource/caveat/latin-600.css';
 
 /*
  * Alumni Sans is very narrow, so it is drawn 25% larger than the font size asks for.
@@ -81,6 +83,8 @@
   --font-sans: 'Geist', system-ui, sans-serif;
   /* Headings: page and section titles, case study headings, table titles, the name on the card */
   --font-heading: 'Besley', Georgia, serif;
+  /* Handwritten notes */
+  --font-hand: 'Caveat', cursive;
   /*
    * Labels, captions, dates and counts. Kept as `mono` for its role.
    * Only the light weight (300) is loaded, so every label is light, also where it asks for medium.

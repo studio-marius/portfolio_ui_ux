@@ -168,6 +168,7 @@ const TOOLBOX_METHODS = [
 export const TOOLBOX = {
   title: 'Toolkit',
   ownerLabel: 'Property of',
+  hint: 'check out my toolset',
   tools: TOOLBOX_TOOLS,
   note: { title: 'Methods', methods: TOOLBOX_METHODS } satisfies ToolboxNote,
 };

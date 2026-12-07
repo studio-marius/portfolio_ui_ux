@@ -67,12 +67,12 @@ export type FloatingPrintsProps = {
 };
 
 /**
- * Posters and posts as paper prints on the page. Hovering one straightens and lifts it; the
- * prints alternate between moving a little faster and slower on scroll.
+ * Posters and posts as paper prints on the page. Hovering one straightens and lifts it. On
+ * scroll the prints drift together as one sheet, so a whole grid of them stays calm.
  */
 export function FloatingPrints({ images, loading }: FloatingPrintsProps) {
   return (
-    <div className={PRINT_LAYOUT_CLASSES[printLayout(images.length)]}>
+    <div className={classNames(PRINT_LAYOUT_CLASSES[printLayout(images.length)], 'parallax-drift')}>
       {images.map((image, index) => (
         <FloatingImage
           key={image.src}
@@ -81,7 +81,6 @@ export function FloatingPrints({ images, loading }: FloatingPrintsProps) {
           className={classNames(
             'relative block h-auto w-full rounded-xs shadow-float-high hover:z-10 motion-safe:transition motion-safe:duration-300 motion-safe:ease-standard motion-safe:hover:scale-104 motion-safe:hover:rotate-0',
             PRINT_TURNS[index % PRINT_TURNS.length],
-            index % 2 === 0 ? 'parallax-back' : 'parallax-front',
           )}
         />
       ))}

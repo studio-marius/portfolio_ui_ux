@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource/alumni-sans": "^5.3.0",
     "@fontsource/besley": "^5.3.0",
+    "@fontsource/caveat": "^5.3.1",
     "@fontsource/geist": "5.3.0",
     "motion": "^15.0.1",
     "react": "19.3.1",

@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { NoteSheet } from './NoteSheet';
 import { ToolboxCard } from './ToolboxCard';
+import { ToolboxHint } from './ToolboxHint';
 import { useToolboxTurn } from './useToolboxTurn';
 import { useToolboxAnimation } from './useToolboxAnimation';
 import { CARD_GAP, useToolboxLayout } from './useToolboxLayout';
@@ -33,6 +34,8 @@ export type ToolboxProps = {
   /** Printed above the owner's name on the sticker inside the lid. */
   ownerLabel?: string;
   note?: ToolboxNote;
+  /** Handwritten call to look inside, with arrows to the box. */
+  hint?: string;
   defaultOpen?: boolean;
   className?: string;
 };
@@ -66,6 +69,7 @@ export function Toolbox({
   owner,
   ownerLabel = 'Property of',
   note,
+  hint,
   defaultOpen = false,
   className,
 }: ToolboxProps) {
@@ -275,6 +279,7 @@ export function Toolbox({
             }}
           />
         )}
+        {hint && <ToolboxHint text={hint} />}
       </div>
     </div>
   );
