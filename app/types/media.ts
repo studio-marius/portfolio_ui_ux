@@ -28,6 +28,19 @@ export type ProjectMedia =
    * The layers move apart on hover like the wireframe hero.
    */
   | { type: 'layered'; background: ImageAsset; subject: ImageAsset; alt: string }
+  /**
+   * Two long page screenshots tilted against each other on a background, placed and moving on
+   * hover like the wireframe hero. The first lies behind on the left, the second in front.
+   */
+  | { type: 'pages'; background: ImageAsset; pages: [ImageAsset, ImageAsset]; alt: string }
+  /**
+   * Whole images side by side on a light surface, never cropped: posters, social posts,
+   * packaging. `print`: sheets with a soft shadow. `cutout`: transparent images with a drop
+   * shadow that follows their shape. Up to four in one row, five or six in two rows of three.
+   */
+  | { type: 'gallery'; images: ImageAsset[]; look: 'print' | 'cutout'; alt: string }
+  /** One transparent image cropped to its outline, e.g. a laptop showing a site. */
+  | { type: 'cutout'; image: ImageAsset; alt: string }
   | {
       type: 'video';
       src: string;

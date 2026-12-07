@@ -16,7 +16,7 @@ export function NextProjects({ project }: NextProjectsProps) {
   if (following.length === 0) return null;
 
   return (
-    <section className="flex flex-col gap-4 border-t border-border-soft pt-10">
+    <section className="mt-24 flex flex-col gap-4 pt-10">
       <Eyebrow as="h2">{UI.project.nextProjects}</Eyebrow>
       <div className="flex flex-wrap gap-6">
         {following.map((nextProject) => (

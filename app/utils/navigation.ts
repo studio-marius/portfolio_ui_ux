@@ -1,13 +1,13 @@
 /*
  * The sidebar tree, derived from projects, categories and skill groups.
  */
-import { PROJECT_CATEGORIES, PROJECTS } from '@/content/projects';
+import { PROJECTS } from '@/content/projects';
 import { SKILL_GROUPS } from '@/content/skills';
 import { UI } from '@/content/ui';
 import type { NavSectionId, SidebarTreeItem } from '@/types/navigation';
 import type { ProjectCategory } from '@/types/project';
 import { getHomeSectionPath, getProjectPath } from '@/utils/paths';
-import { getProjectsInCategory } from '@/utils/projectSelectors';
+import { getCategoriesWithProjects, getProjectsInCategory } from '@/utils/projectSelectors';
 
 export function getCategoryItemId(category: ProjectCategory): string {
   return `category-${category}`;
@@ -18,7 +18,7 @@ export function getProjectItemId(slug: string): string {
 }
 
 export function buildSidebarTree(): SidebarTreeItem[] {
-  const categoryItems: SidebarTreeItem[] = PROJECT_CATEGORIES.map((category) => {
+  const categoryItems: SidebarTreeItem[] = getCategoriesWithProjects().map((category) => {
     const projects = getProjectsInCategory(category.id);
     return {
       id: getCategoryItemId(category.id),
@@ -86,7 +86,7 @@ export const RAIL_SECTIONS: Array<{ section: NavSectionId; label: string; to: st
 
 /** Item ids that start expanded: Projects, plus the category of the open project or the first one. */
 export function getInitiallyOpenItemIds(activeCategory: ProjectCategory | undefined): string[] {
-  const firstCategory = PROJECT_CATEGORIES[0]?.id;
+  const firstCategory = getCategoriesWithProjects()[0]?.id;
   const openCategory = activeCategory ?? firstCategory;
   return openCategory ? ['projects', getCategoryItemId(openCategory)] : ['projects'];
 }

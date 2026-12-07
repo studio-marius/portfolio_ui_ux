@@ -1,6 +1,6 @@
 import type { ProjectMedia } from '@/types/media';
 
-export type ProjectCategory = 'product' | 'web' | 'experiment';
+export type ProjectCategory = 'product' | 'web' | 'graphic' | 'experiment';
 
 /** The project grid shows all projects or one category. */
 export type ProjectFilter = 'all' | ProjectCategory;
@@ -36,6 +36,8 @@ export type OutcomeRow = {
 export type CaseStudy = {
   intro: string;
   heroMedia: ProjectMedia;
+  /** What the project achieved, a few short lines on the note over the hero image. */
+  achievements: string[];
   roles: string[];
   scope: string[];
   tools: string[];
@@ -56,4 +58,6 @@ export type Project = {
   media: ProjectMedia;
   /** Projects without a case study get no detail page and their card is not a link. */
   caseStudy?: CaseStudy;
+  /** `coming-soon`: shown with a "Coming soon" badge on its card. */
+  status?: 'coming-soon';
 };

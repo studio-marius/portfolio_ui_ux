@@ -11,11 +11,11 @@ export type OutcomeListProps = {
 /** "Outcome" heading and its labelled rows. */
 export function OutcomeList({ rows }: OutcomeListProps) {
   return (
-    <section className="flex flex-col border-t border-border-soft pt-10">
+    <section className="mt-32 flex flex-col">
       <Eyebrow as="h2" className="pb-4">
         {UI.project.outcome}
       </Eyebrow>
-      <div className="border-b border-border-soft">
+      <div>
         {rows.map((row) => (
           <DataRow
             key={row.label}

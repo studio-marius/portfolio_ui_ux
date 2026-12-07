@@ -36,6 +36,11 @@ export function getProjectsInCategory(category: ProjectCategory): Project[] {
   return PROJECTS.filter((project) => project.category === category);
 }
 
+/** The categories that have at least one project, for the filter chips and the sidebar. */
+export function getCategoriesWithProjects(): ProjectCategoryInfo[] {
+  return PROJECT_CATEGORIES.filter((category) => getProjectsInCategory(category.id).length > 0);
+}
+
 /** Detail page path, or undefined when the project has no case study. */
 export function getProjectHref(project: Project): string | undefined {
   return project.caseStudy ? getProjectPath(project.slug) : undefined;

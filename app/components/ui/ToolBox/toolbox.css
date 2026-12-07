@@ -2,9 +2,11 @@
  * Red steel toolbox in CSS 3D.
  *
  * Structure (all inside .tb-tilt, which tilts the box so it is seen slightly from above):
+ *   .tb-ground          contact shadow lying on the ground under the box
  *   .tb-body            the box; moves by --bump (set on .tb-stage) when the lid lands
  *     .tb-front         front face = the toggle button, with the nameplate
- *     .tb-back, .tb-side--*, .tb-floor   inside faces
+ *     .tb-side--left/right             outside walls, seen when the box turns
+ *     .tb-back, .tb-side--inner-*, .tb-floor   inside faces
  *     .tb-tools > .tb-rows > .tb-row     one plane per row of cards, back row first
  *     .tb-lid           hinged at the back top edge; overhangs the body by --tb-ov
  *       .tb-lid__inner / .tb-lid__outer  the two sides of the lid
@@ -15,7 +17,12 @@
  *   the loop the hasp hangs over, in a second 3D layer with the same tilt, painted after the
  *   box, so the lip and the hasp can never be drawn in front of it
  *
- * useMagneticPull sets --tb-pull-x/y on .tb while the mouse is over it; .tb-stage follows.
+ * .tb-note (optional, after the box but drawn behind it): a note listing methods. On wide
+ *   layouts it lies beside the box and slides out from behind it when the box opens
+ *   (--note-p); on narrow ones it sits under the box.
+ *
+ * useToolboxTurn sets --tb-turn-y (left/right) and --tb-turn-x (up/down), in degrees, on .tb
+ * while the mouse is over it. Both 3D layers turn by them around the middle of the box.
  *
  * Motion only sets progress values (--lid-p, --hasp-p, --row-p, --bump; see
  * useToolboxAnimation.ts). Every transform is computed here from them and from the size
@@ -38,6 +45,9 @@
   --tb-grip-color: #1c1c1e;
   --tb-chrome: linear-gradient(90deg, #8f959d, #eef0f3 38%, #c4c8ce 62%, #868c94);
   --tb-focus: #1d1d1f;
+  /* Powder-coat grain on the painted steel: a fine grey noise tile, blended soft-light onto
+     each red surface so it lightens and darkens the paint without changing its colour. */
+  --tb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.75'/%3E%3C/svg%3E");
 
   container-type: inline-size;
   width: 100%;
@@ -86,12 +96,16 @@
   /* Room for a tooltip above the back row (only logo cards have one). */
   --tb-tip-room: 0px;
 
+  --tb-note-w: 212px;
+  --tb-note-gap: 30px;
+  /* How much of the closed box's note shows beside it, and how small it is while tucked
+     behind the box (further back, so smaller; and it stays below the closed lid). */
+  --tb-note-peek: 34px;
+  --tb-note-tucked-scale: 0.7;
+
   position: relative;
   height: calc(var(--tb-head) + var(--tb-h) + 28px);
   perspective: 2600px;
-  /* Slightly magnetic: follows the mouse a few px (set by useMagneticPull), eases back. */
-  translate: var(--tb-pull-x, 0px) var(--tb-pull-y, 0px);
-  transition: translate 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
   perspective-origin: 50% calc(var(--tb-head) + var(--tb-h) * 0.5);
 }
 
@@ -103,24 +117,32 @@
 
 .tb-shadow {
   position: absolute;
-  bottom: 12px;
+  top: calc(var(--tb-head) + var(--tb-h) - 12px);
   left: 50%;
-  width: calc(var(--tb-w) * 1.06);
+  width: calc(var(--tb-w) * 1.12);
   height: 28px;
-  transform: translateX(-50%);
+  /* Slides a little against the box's turn, as if lit from the front. */
+  transform: translateX(calc(-50% - var(--tb-turn-y, 0) * 0.6px));
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.2), transparent);
+  /* Only the faint ambient shade; the contact shadow is .tb-ground. */
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.09), transparent);
 }
 
 .tb-tilt {
   position: absolute;
-  bottom: 26px;
+  /* From the top, so a note under the box (narrow layouts) can make the stage taller. */
+  top: calc(var(--tb-head) + 2px);
   left: 50%;
   width: var(--tb-w);
   height: var(--tb-h);
   margin-left: calc(var(--tb-w) / -2);
   transform-style: preserve-3d;
-  transform: rotateX(-20deg);
+  /* Seen slightly from above, and turned towards the pointer (read right to left): left/right
+     around the upright through the middle of the box, then up/down around the front bottom
+     edge, where the box stands, so tipping it never moves its foot. */
+  transform: rotateX(-20deg) translateZ(calc(var(--tb-d) / 2))
+    rotateX(calc(var(--tb-turn-x, 0) * 1deg)) translateZ(calc(var(--tb-d) / -2))
+    rotateY(calc(var(--tb-turn-y, 0) * 1deg));
   transform-origin: 50% 100%;
 }
 
@@ -135,6 +157,17 @@
   position: absolute;
 }
 
+/* Every painted surface carries the grain (its first background layer). */
+.tb-front,
+.tb-back,
+.tb-side,
+.tb-floor,
+.tb-lid__inner,
+.tb-lid__outer,
+.tb-skirt {
+  background-blend-mode: soft-light, normal;
+}
+
 /* The staple's layer lies over the box; clicks go through it to the button. */
 .tb-tilt--front {
   pointer-events: none;
@@ -144,6 +177,7 @@
 .tb-back,
 .tb-side,
 .tb-floor,
+.tb-ground,
 .tb-staple,
 .tb-shadow {
   pointer-events: none;
@@ -166,8 +200,26 @@
   text-align: left;
   cursor: pointer;
   transform: translateZ(calc(var(--tb-d) / 2));
-  background: linear-gradient(180deg, var(--tb-red-light), var(--tb-red) 30%, #c71d24);
+  background:
+    var(--tb-grain), linear-gradient(180deg, var(--tb-red-light), var(--tb-red) 30%, #c71d24);
   box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.1);
+}
+
+/* A faint sheen that slides across the front as the box turns. */
+.tb-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.09) 50%,
+    transparent 65%
+  );
+  background-size: 300% 100%;
+  background-position: calc(50% - var(--tb-turn-y, 0) * 4%) 0;
+  pointer-events: none;
 }
 
 .tb-front:focus-visible {
@@ -210,7 +262,7 @@
 .tb-back {
   inset: 0;
   transform: translateZ(calc(var(--tb-d) / -2));
-  background: var(--tb-red-inside);
+  background: var(--tb-grain) var(--tb-red-inside);
 }
 
 .tb-side {
@@ -218,7 +270,15 @@
   left: calc((var(--tb-w) - var(--tb-d)) / 2);
   width: var(--tb-d);
   height: var(--tb-h);
-  background: var(--tb-red-deep);
+  /* Each wall is two faces, each only seen from its own side. */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Outside walls: the body red, a shade darker than the front, which faces the light. */
+.tb-side--left,
+.tb-side--right {
+  background: var(--tb-grain), linear-gradient(180deg, #c41e24, #b01a20 30%, #a8191f);
 }
 
 .tb-side--left {
@@ -229,13 +289,44 @@
   transform: rotateY(90deg) translateZ(calc(var(--tb-w) / 2));
 }
 
+/* Inside walls, a hair inside the outside ones so the two never fight. */
+.tb-side--inner-left,
+.tb-side--inner-right {
+  background: var(--tb-grain) var(--tb-red-deep);
+}
+
+.tb-side--inner-left {
+  transform: rotateY(90deg) translateZ(calc(var(--tb-w) / -2 + 0.5px));
+}
+
+.tb-side--inner-right {
+  transform: rotateY(-90deg) translateZ(calc(var(--tb-w) / -2 + 0.5px));
+}
+
 .tb-floor {
   top: calc((var(--tb-h) - var(--tb-d)) / 2);
   left: 0;
   width: var(--tb-w);
   height: var(--tb-d);
-  background: var(--tb-red-floor);
+  background: var(--tb-grain) var(--tb-red-floor);
   transform: rotateX(-90deg) translateZ(calc(var(--tb-h) / 2));
+}
+
+/* Contact shadow: a plane just under the floor, the size of the box's foot, that only paints
+   its soft shadow. It lies on the ground, so it is foreshortened and turns like the box; the
+   light comes from the front left, so the wide falloff reaches back and to the right. */
+.tb-ground {
+  top: calc((var(--tb-h) - var(--tb-d)) / 2);
+  left: 0;
+  width: var(--tb-w);
+  height: var(--tb-d);
+  border-radius: 2px;
+  /* Level with the foot; it paints nothing under the box, so it never fights the floor. */
+  transform: rotateX(-90deg) translateZ(calc(var(--tb-h) / 2));
+  box-shadow:
+    0 0 2px 1px rgb(0 0 0 / 0.16),
+    0 0 9px 2px rgb(0 0 0 / 0.09),
+    10px -14px 34px 8px rgb(0 0 0 / 0.07);
 }
 
 /* ---------- Cards ---------- */
@@ -280,6 +371,25 @@
   position: relative;
   flex: none;
   pointer-events: auto;
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* A method on the note is active: its tools are picked up and named, the rest fade back. */
+.tb[data-highlight] .tb-card[data-highlight='dim'] {
+  opacity: 0.3;
+  filter: saturate(0.3);
+}
+
+.tb[data-highlight] .tb-card[data-highlight='match'] {
+  z-index: 1;
+}
+
+.tb[data-highlight] .tb-card[data-highlight='match'] .tb-card__face {
+  translate: var(--card-shift-x, 0px) calc(var(--card-shift-y, 0px) - 5px);
+  rotate: 0deg;
+  scale: 1.06;
 }
 
 /* The hovered or focused card and its tooltip lie over its neighbours in the row. */
@@ -353,7 +463,8 @@ a.tb-card__face:hover {
 }
 
 .tb-card__face:hover .tb-card__tip,
-.tb-card__face:focus-visible .tb-card__tip {
+.tb-card__face:focus-visible .tb-card__tip,
+.tb[data-highlight] .tb-card[data-highlight='match'] .tb-card__tip {
   opacity: 1;
   translate: -50% 0;
 }
@@ -383,7 +494,10 @@ a.tb-card__face:hover {
 
 /* Without a logo the name sits in the middle of the space a logo would take. */
 .tb-card__face--text-only .tb-card__name {
-  margin-top: max(0px, calc((var(--tb-card-icon) + var(--tb-card-label) - var(--tb-card-line)) / 2));
+  margin-top: max(
+    0px,
+    calc((var(--tb-card-icon) + var(--tb-card-label) - var(--tb-card-line)) / 2)
+  );
 }
 
 /* Logo cards: square tiles, as wide as the logo plus padding. */
@@ -445,6 +559,11 @@ a.tb-card__face:hover {
     padding-inline: 7px;
   }
 
+  /* Cards stand close here: the picked tools' names would overlap, so only the lift shows. */
+  .tb[data-highlight] .tb-card[data-highlight='match'] .tb-card__tip {
+    opacity: 0;
+  }
+
   /* The lid is short here: the sticker only fits above a single row. */
   .tb:not([data-rows='1']) .tb-sticker {
     display: none;
@@ -483,13 +602,13 @@ a.tb-card__face:hover {
 
 .tb-lid__inner {
   transform: translateZ(0.5px);
-  background: var(--tb-red-inside);
+  background: var(--tb-grain) var(--tb-red-inside);
   box-shadow: inset 0 0 0 6px #6e1115;
 }
 
 .tb-lid__outer {
   transform: translateZ(-0.5px) rotateX(180deg);
-  background: var(--tb-red-light);
+  background: var(--tb-grain) var(--tb-red-light);
 }
 
 /* Faint pressed panel on top of the lid. */
@@ -564,7 +683,7 @@ a.tb-card__face:hover {
 .tb-skirt {
   position: absolute;
   top: 0;
-  background: var(--tb-red-lip);
+  background: var(--tb-grain) var(--tb-red-lip);
 }
 
 .tb-skirt--front {
@@ -600,7 +719,7 @@ a.tb-card__face:hover {
 .tb-skirt--right {
   width: var(--tb-skirt);
   height: 100%;
-  background: #b51b21;
+  background: var(--tb-grain) #b51b21;
 }
 
 .tb-skirt--left {
@@ -682,9 +801,189 @@ a.tb-card__face:hover {
   white-space: nowrap;
 }
 
+/* ---------- Note ---------- */
+
+/* Narrow layouts: the note sits under the box, always out. */
+.tb[data-note] .tb-stage {
+  height: auto;
+  padding-top: calc(var(--tb-head) + var(--tb-h) + 28px);
+}
+
+.tb-note {
+  position: relative;
+  /* Behind the box (the stage's perspective makes it a stacking context). */
+  z-index: -1;
+  width: min(var(--tb-note-w), 100%);
+  margin: 20px auto 10px;
+  rotate: 1.5deg;
+}
+
+.tb-note__paper {
+  position: relative;
+  padding: 20px 16px 12px;
+  border-radius: 3px;
+  background: var(--color-note, #fffefb);
+  /* Lit from the front left like the box: the shadow falls to the right and down. */
+  box-shadow: var(--shadow-note);
+  color: var(--color-ink, #181818);
+}
+
+/* A strip of tape over the top edge. */
+.tb-note__paper::before {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  background: var(--color-note-tape);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.06);
+  translate: -50% 0;
+  rotate: -3deg;
+  content: '';
+}
+
+.tb-note__title {
+  margin: 0 0 2px;
+  padding-bottom: 7px;
+  border-bottom: 1.5px solid currentColor;
+  font-family: var(--font-mono, system-ui);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tb-note__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-note__list li {
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+}
+
+.tb-note__list li:last-child {
+  border-bottom: 0;
+}
+
+.tb-note__method {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 3px;
+  /* A highlighter stroke that swipes in on hover, focus and while pinned. */
+  background: linear-gradient(rgb(242 164 111 / 0.45), rgb(242 164 111 / 0.45)) no-repeat 0 80% / 0%
+    45%;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-size 0.25s ease;
+}
+
+.tb-note__method:focus-visible {
+  outline: 2px solid var(--tb-focus);
+  outline-offset: 1px;
+}
+
+.tb-note__method[aria-pressed='true'],
+.tb-note__method:focus-visible {
+  background-size: 100% 45%;
+}
+
+@media (hover: hover) {
+  .tb-note__method:hover {
+    background-size: 100% 45%;
+  }
+}
+
+.tb-note__check {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+/* Ticked while pinned. */
+.tb-note__method[aria-pressed='true'] .tb-note__check::after {
+  position: absolute;
+  top: -1px;
+  left: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 40deg;
+  content: '';
+}
+
+/* Wide layouts: the note lies beside the box. Closed, it is tucked behind the box with only a
+   corner showing; it slides out as the box opens. Its writing is hidden while tucked away, so
+   it cannot be reached there (the box covers it). */
+@container (width >= 1060px) {
+  .tb[data-note] .tb-stage {
+    height: calc(var(--tb-head) + var(--tb-h) + 28px);
+    padding-top: 0;
+  }
+
+  .tb-note {
+    --tb-note-scale: calc(
+      var(--tb-note-tucked-scale) + var(--note-p) * (1 - var(--tb-note-tucked-scale))
+    );
+    --tb-note-tucked: calc(
+      var(--tb-note-peek) - var(--tb-note-w) * var(--tb-note-tucked-scale) - var(--tb-note-gap)
+    );
+
+    position: absolute;
+    bottom: 30px;
+    /* Perspective draws the box's front about 6% wider than its layout width. */
+    left: calc(50% + var(--tb-w) * 0.535 + var(--tb-note-gap));
+    width: var(--tb-note-w);
+    margin: 0;
+    transform-origin: 0 100%;
+    translate: calc((1 - var(--note-p)) * var(--tb-note-tucked) - var(--tb-turn-y, 0) * 0.4px)
+      calc((1 - var(--note-p)) * 10px);
+    rotate: calc(-4deg + var(--note-p) * 6.5deg);
+    scale: var(--tb-note-scale);
+  }
+
+  .tb:not([data-open]) .tb-note {
+    cursor: pointer;
+  }
+
+  /* The writing fades in as the note comes out from behind the box, and out as it goes back. */
+  .tb-note__title,
+  .tb-note__method {
+    opacity: clamp(0, (var(--note-p) - 0.35) * 2.5, 1);
+  }
+
+  .tb:not([data-open]) .tb-note__title,
+  .tb:not([data-open]) .tb-note__method {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tb-card,
   .tb-card__face,
-  .tb-hasp {
+  .tb-hasp,
+  .tb-note__method {
     transition: none;
+  }
+
+  .tb[data-highlight] .tb-card[data-highlight='match'] .tb-card__face {
+    translate: var(--card-shift-x, 0px) var(--card-shift-y, 0px);
+    scale: none;
   }
 }

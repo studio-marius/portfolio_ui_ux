@@ -55,7 +55,13 @@ export function SkillsSection() {
         rotation={preview.rotation}
       />
 
-      <Toolbox title={TOOLBOX.title} owner={SITE_OWNER.name} tools={TOOLBOX.tools} />
+      <Toolbox
+        title={TOOLBOX.title}
+        owner={SITE_OWNER.name}
+        ownerLabel={TOOLBOX.ownerLabel}
+        tools={TOOLBOX.tools}
+        note={TOOLBOX.note}
+      />
     </section>
   );
 }

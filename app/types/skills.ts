@@ -1,7 +1,7 @@
 import type { RichText } from '@/types/link';
 import type { ImageAsset, MockKind } from '@/types/media';
 
-export type SkillGroupId = 'toolkit' | 'work' | 'education' | 'courses';
+export type SkillGroupId = 'work' | 'education' | 'courses';
 
 /**
  * `topic`: the lead cell is the topic name in medium weight (Toolkit).
@@ -39,6 +39,8 @@ export type SkillRow = {
    * e.g. ['from ', { text, href }]. Left out, the row has no right-hand column (Toolkit).
    */
   trailing?: RichText;
+  /** What came out of it, under the title: what improved or was achieved, not the tasks. */
+  description?: string;
   /** Example card shown while hovering the row (toolkit rows). */
   preview?: SkillPreview;
   /** Makes the row a link and shows a preview of the target while hovering. */

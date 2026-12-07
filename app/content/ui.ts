@@ -32,12 +32,13 @@ export const UI = {
 
   skills: {
     heading: 'Skills',
-    intro: 'Toolkit, work, education and courses.',
+    intro: 'Work, education, courses and toolkit.',
   },
 
   media: {
     loopLabel: (duration: string) => `Loop ${duration}`,
     playingLabel: 'Playing',
+    comingSoonLabel: 'Coming soon',
   },
 
   cursor: {
@@ -68,6 +69,7 @@ export const UI = {
 
   project: {
     breadcrumbLabel: 'Breadcrumb',
+    achievementsTitle: 'Achieved',
     breadcrumbRoot: 'Projects',
     position: (number: string, total: string) => `${number} of ${total}`,
     nextLabel: (title: string) => `Next: ${title}`,

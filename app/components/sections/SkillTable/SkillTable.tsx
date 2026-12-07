@@ -23,7 +23,7 @@ function renderMain(
 ) {
   if (layout === 'topic') return <span className="text-muted">{row.main}</span>;
 
-  return (
+  const title = (
     <span className="font-medium">
       {target ? (
         // The title is the link's name; its click area covers the whole row.
@@ -33,6 +33,14 @@ function renderMain(
       ) : (
         row.main
       )}
+    </span>
+  );
+  if (row.description === undefined) return title;
+
+  return (
+    <span className="flex flex-col gap-1">
+      {title}
+      <span className="max-w-120 text-small text-muted">{row.description}</span>
     </span>
   );
 }

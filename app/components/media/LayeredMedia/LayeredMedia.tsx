@@ -1,5 +1,5 @@
 import { ASPECT_CLASSES } from '@/components/media/aspect';
-import { WIRE_MOTION } from '@/components/media/WireMedia/wireStyles';
+import { BACKDROP_MOTION, WIRE_MOTION } from '@/components/media/WireMedia/wireStyles';
 import type { ImageAsset, MediaAspect } from '@/types/media';
 import { classNames } from '@/utils/classNames';
 
@@ -12,7 +12,6 @@ import { classNames } from '@/utils/classNames';
  */
 const LAYER_CLASSES = 'absolute inset-0 size-full object-cover';
 
-const BACKGROUND_MOTION = 'group-hover/card:scale-104 group-hover/card:-translate-x-1.5';
 const SUBJECT_MOTION = 'origin-bottom-right group-hover/card:scale-107 group-hover/card:-rotate-1';
 
 type LayerProps = {
@@ -52,7 +51,7 @@ export function LayeredMedia({ background, subject, alt, aspect, loading }: Laye
       aria-label={alt}
       className={classNames('relative w-full overflow-hidden', ASPECT_CLASSES[aspect])}
     >
-      <Layer image={background} loading={loading} className={BACKGROUND_MOTION} />
+      <Layer image={background} loading={loading} className={BACKDROP_MOTION} />
       <Layer image={subject} loading={loading} className={SUBJECT_MOTION} />
     </div>
   );

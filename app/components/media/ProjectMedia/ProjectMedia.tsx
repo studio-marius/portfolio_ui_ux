@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { ASPECT_CLASSES } from '@/components/media/aspect';
+import { GalleryMedia } from '@/components/media/GalleryMedia';
 import { LayeredMedia } from '@/components/media/LayeredMedia';
 import { MockMedia } from '@/components/media/MockMedia';
+import { PageScreens } from '@/components/media/PageScreens';
 import { BrowserScreen, PhoneScreens } from '@/components/media/ScreenMedia';
 import { WireMedia } from '@/components/media/WireMedia';
 import type { MediaAspect, ProjectMedia as ProjectMediaData } from '@/types/media';
@@ -73,6 +75,36 @@ export function ProjectMedia({ media, aspect = 'media', loading = 'lazy' }: Proj
         <LayeredMedia
           background={media.background}
           subject={media.subject}
+          alt={media.alt}
+          aspect={aspect}
+          loading={loading}
+        />
+      );
+    case 'pages':
+      return (
+        <PageScreens
+          background={media.background}
+          pages={media.pages}
+          alt={media.alt}
+          aspect={aspect}
+          loading={loading}
+        />
+      );
+    case 'gallery':
+      return (
+        <GalleryMedia
+          images={media.images}
+          look={media.look}
+          alt={media.alt}
+          aspect={aspect}
+          loading={loading}
+        />
+      );
+    case 'cutout':
+      return (
+        <GalleryMedia
+          images={[media.image]}
+          look="cutout"
           alt={media.alt}
           aspect={aspect}
           loading={loading}

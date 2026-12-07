@@ -4,7 +4,11 @@
  * as narrow as possible (rows come out about equally full). Returns the card indexes per row,
  * back row first.
  */
-export function packToolRows(cardWidths: number[], availableWidth: number, gap: number): number[][] {
+export function packToolRows(
+  cardWidths: number[],
+  availableWidth: number,
+  gap: number,
+): number[][] {
   const cardCount = cardWidths.length;
   if (cardCount === 0) return [];
 

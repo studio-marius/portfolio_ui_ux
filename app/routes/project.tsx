@@ -1,4 +1,5 @@
 import { ProjectMedia } from '@/components/media/ProjectMedia';
+import { AchievementNote } from '@/components/project/AchievementNote';
 import { Breadcrumbs } from '@/components/project/Breadcrumbs';
 import { CaseStudySection } from '@/components/project/CaseStudySection';
 import { NextProjects } from '@/components/project/NextProjects';
@@ -46,17 +47,29 @@ export default function ProjectRoute({ params }: Route.ComponentProps) {
       <Breadcrumbs project={project} />
       <ProjectHeader title={project.title} intro={caseStudy.intro} />
 
-      <CardFrame variant="hoverable">
-        <div className="overflow-hidden rounded-media">
-          <ProjectMedia media={caseStudy.heroMedia} aspect="wide" loading="eager" />
-        </div>
-      </CardFrame>
+      {/* The achievements note lies over the hero's corner, breaking out of the column. */}
+      <div className="relative">
+        {/* Static: on this page the hero stays still; only the note reacts to hover. */}
+        <CardFrame variant="static">
+          <div className="overflow-hidden rounded-media">
+            <ProjectMedia media={caseStudy.heroMedia} aspect="wide" loading="eager" />
+          </div>
+        </CardFrame>
+        <AchievementNote achievements={caseStudy.achievements} />
+      </div>
 
       <ProjectMeta year={project.year} caseStudy={caseStudy} />
       <ProblemSolution problem={caseStudy.problem} solution={caseStudy.solution} />
+      {/* The sections below have no rules of their own; this one closes the overview. */}
+      <hr className="m-0 border-0 border-t border-border-soft" />
 
       {caseStudy.sections.map((section, index) => (
-        <CaseStudySection key={section.label} section={section} number={padNumber(index + 1)} />
+        <CaseStudySection
+          key={section.label}
+          section={section}
+          number={padNumber(index + 1)}
+          mediaSide={index % 2 === 1 ? 'start' : 'end'}
+        />
       ))}
 
       <OutcomeList rows={caseStudy.outcome} />

@@ -14,7 +14,10 @@ const CARD_PADDING_X = 20;
 const CARD_MIN_WIDTH = 64;
 
 function estimateCardWidth(name: string): number {
-  return Math.max(CARD_MIN_WIDTH, Math.ceil(name.length * ESTIMATED_CHARACTER_WIDTH) + CARD_PADDING_X);
+  return Math.max(
+    CARD_MIN_WIDTH,
+    Math.ceil(name.length * ESTIMATED_CHARACTER_WIDTH) + CARD_PADDING_X,
+  );
 }
 
 /**
@@ -32,7 +35,9 @@ export function useToolboxLayout(names: string[]) {
   useLayoutEffect(() => {
     const toolsElement = toolsRef.current;
     if (!toolsElement) return;
-    const cardElements = Array.from(toolsElement.querySelectorAll<HTMLElement>('[data-card-index]'));
+    const cardElements = Array.from(
+      toolsElement.querySelectorAll<HTMLElement>('[data-card-index]'),
+    );
 
     const measure = () => {
       const widths: number[] = [];

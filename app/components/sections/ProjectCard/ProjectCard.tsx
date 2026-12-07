@@ -3,6 +3,7 @@ import { ProjectMedia } from '@/components/media/ProjectMedia';
 import { Badge } from '@/components/ui/Badge';
 import { CardFrame } from '@/components/ui/CardFrame';
 import { MonoCaption } from '@/components/ui/MonoCaption';
+import { StickyNote } from '@/components/ui/StickyNote';
 import { UI } from '@/content/ui';
 import type { Project } from '@/types/project';
 import { getProjectHref, getProjectMetaLine, getProjectNumber } from '@/utils/projectSelectors';
@@ -28,13 +29,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <>
       <div className="relative overflow-hidden rounded-media bg-border-soft">
         <ProjectMedia media={project.media} />
-        {loopDuration && (
-          <div className="absolute bottom-2.5 left-2.5">
-            <Badge
-              idleLabel={UI.media.loopLabel(loopDuration)}
-              activeLabel={UI.media.playingLabel}
-            />
+        {project.status === 'coming-soon' ? (
+          <div className="absolute top-4 left-4 -rotate-3">
+            <StickyNote size="label">
+              <p className="m-0 font-mono text-body-lg leading-none font-medium tracking-label uppercase">
+                {UI.media.comingSoonLabel}
+              </p>
+            </StickyNote>
           </div>
+        ) : (
+          loopDuration && (
+            <div className="absolute bottom-2.5 left-2.5">
+              <Badge
+                idleLabel={UI.media.loopLabel(loopDuration)}
+                activeLabel={UI.media.playingLabel}
+              />
+            </div>
+          )
         )}
       </div>
       <div className="flex items-baseline gap-2.5 px-2 pt-3 pb-0.5">

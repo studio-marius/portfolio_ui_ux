@@ -1,13 +1,13 @@
 import { FilterChip } from '@/components/ui/FilterChip';
-import { PROJECT_CATEGORIES, PROJECTS } from '@/content/projects';
+import { PROJECTS } from '@/content/projects';
 import { UI } from '@/content/ui';
 import type { ProjectFilter } from '@/types/project';
 import { classNames } from '@/utils/classNames';
-import { getProjectsInCategory } from '@/utils/projectSelectors';
+import { getCategoriesWithProjects, getProjectsInCategory } from '@/utils/projectSelectors';
 
 const FILTER_OPTIONS: Array<{ filter: ProjectFilter; label: string; count: number }> = [
   { filter: 'all', label: UI.projects.allLabel, count: PROJECTS.length },
-  ...PROJECT_CATEGORIES.map((category) => ({
+  ...getCategoriesWithProjects().map((category) => ({
     filter: category.id,
     label: category.pluralLabel,
     count: getProjectsInCategory(category.id).length,

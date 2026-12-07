@@ -6,8 +6,9 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { NoteSheet } from './NoteSheet';
 import { ToolboxCard } from './ToolboxCard';
-import { useMagneticPull } from './useMagneticPull';
+import { useToolboxTurn } from './useToolboxTurn';
 import { useToolboxAnimation } from './useToolboxAnimation';
 import { CARD_GAP, useToolboxLayout } from './useToolboxLayout';
 import './toolbox.css';
@@ -19,21 +20,29 @@ export type Tool = {
   href?: string;
 };
 
+/** A note beside the box listing methods, each with the names of the tools it uses. */
+export type ToolboxNote = {
+  title: string;
+  methods: readonly { name: string; tools: readonly string[] }[];
+};
+
 export type ToolboxProps = {
-  tools: Tool[];
+  tools: readonly Tool[];
   title?: string;
   owner?: string;
+  /** Printed above the owner's name on the sticker inside the lid. */
+  ownerLabel?: string;
+  note?: ToolboxNote;
   defaultOpen?: boolean;
   className?: string;
 };
 
 const TEXT = {
-  ownerLabel: 'Property of',
   toolCount: (count: number) => `${count} ${count === 1 ? 'tool' : 'tools'}`,
 };
 
 /** Logo cards and name cards need different room; `mixed` leaves room for both. */
-function toolsCardStyle(tools: Tool[]): 'logos' | 'names' | 'mixed' {
+function toolsCardStyle(tools: readonly Tool[]): 'logos' | 'names' | 'mixed' {
   if (tools.every((tool) => tool.icon)) return 'logos';
   if (tools.every((tool) => !tool.icon)) return 'names';
   return 'mixed';
@@ -47,10 +56,22 @@ function cssVariables(values: Record<`--${string}`, string | number>): CSSProper
 /**
  * A red steel toolbox drawn in CSS 3D. The front of the box is the toggle button: the hasp
  * flips up, the lid swings open and the tools rise out of the box on cards showing their logo
- * (or their name, for tools without one). The box leans slightly towards the mouse pointer. Escape closes it and returns focus to the button.
+ * (or their name, for tools without one). The box turns slightly towards the mouse pointer.
+ * Escape closes it and returns focus to the button. An optional note beside the box lists
+ * methods; hovering, focusing or pinning one lifts the tools it uses and dims the rest.
  */
-export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, className }: ToolboxProps) {
+export function Toolbox({
+  tools,
+  title = 'My Toolkit',
+  owner,
+  ownerLabel = 'Property of',
+  note,
+  defaultOpen = false,
+  className,
+}: ToolboxProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [previewMethod, setPreviewMethod] = useState<string>();
+  const [pinnedMethod, setPinnedMethod] = useState<string>();
   // Parts start where the first render draws them; afterwards only the animation moves them.
   const [initialProgress] = useState(defaultOpen ? 1 : 0);
   const listId = useId();
@@ -60,28 +81,52 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
   const stageRef = useRef<HTMLDivElement>(null);
   const lidRef = useRef<HTMLDivElement>(null);
   const haspRef = useRef<HTMLSpanElement>(null);
+  const noteRef = useRef<HTMLDivElement>(null);
   const rowElementsRef = useRef(new Map<number, HTMLElement>());
   const { rows, toolsRef } = useToolboxLayout(tools.map((tool) => tool.name));
 
-  useMagneticPull(rootRef);
+  useToolboxTurn(rootRef);
   useToolboxAnimation({
     isOpen,
     rowCount: rows.length,
     lidRef,
     haspRef,
     bumpRef: stageRef,
+    noteRef,
     rowElementsRef,
   });
+
+  // The cards only show a highlight while they are out of the box.
+  const activeMethod = isOpen ? (previewMethod ?? pinnedMethod) : undefined;
+  const highlightedTools = new Set(
+    note?.methods.find((method) => method.name === activeMethod)?.tools,
+  );
+
+  const close = () => {
+    setIsOpen(false);
+    setPinnedMethod(undefined);
+  };
 
   const handleToggle = () => {
     // Focus on a card would be lost when the list becomes inert, so it moves to the button.
     if (isOpen && listRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
-    setIsOpen(!isOpen);
+    if (isOpen) close();
+    else setIsOpen(true);
+  };
+
+  // A method picked while the box is closed opens it with that method's tools lifted.
+  const handlePinMethod = (method: string) => {
+    if (!isOpen) {
+      setIsOpen(true);
+      setPinnedMethod(method);
+      return;
+    }
+    setPinnedMethod(pinnedMethod === method ? undefined : method);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Escape' || !isOpen) return;
-    setIsOpen(false);
+    close();
     buttonRef.current?.focus();
   };
 
@@ -92,12 +137,19 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
       data-open={isOpen || undefined}
       data-rows={rows.length}
       data-cards={toolsCardStyle(tools)}
-      style={cssVariables({ '--tb-rows': Math.max(rows.length, 1), '--tb-card-gap': `${CARD_GAP}px` })}
+      data-note={note ? '' : undefined}
+      data-highlight={activeMethod === undefined ? undefined : ''}
+      style={cssVariables({
+        '--tb-rows': Math.max(rows.length, 1),
+        '--tb-card-gap': `${CARD_GAP}px`,
+      })}
       onKeyDown={handleKeyDown}
     >
       <div ref={stageRef} className="tb-stage" style={cssVariables({ '--bump': 0 })}>
         <div className="tb-shadow" aria-hidden="true" />
         <div className="tb-tilt">
+          {/* Contact shadow on the ground. Outside the body, so it stays put when the box bumps. */}
+          <div className="tb-face tb-ground" aria-hidden="true" />
           <div className="tb-body">
             <button
               ref={buttonRef}
@@ -113,10 +165,19 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
             <div className="tb-face tb-back" aria-hidden="true" />
             <div className="tb-face tb-side tb-side--left" aria-hidden="true" />
             <div className="tb-face tb-side tb-side--right" aria-hidden="true" />
+            <div className="tb-face tb-side tb-side--inner-left" aria-hidden="true" />
+            <div className="tb-face tb-side tb-side--inner-right" aria-hidden="true" />
             <div className="tb-face tb-floor" aria-hidden="true" />
 
             <div ref={toolsRef} className="tb-tools">
-              <div ref={listRef} id={listId} role="list" aria-label={title} className="tb-rows" inert={!isOpen}>
+              <div
+                ref={listRef}
+                id={listId}
+                role="list"
+                aria-label={title}
+                className="tb-rows"
+                inert={!isOpen}
+              >
                 {rows.map((row, rowIndex) => (
                   <div
                     key={rowIndex}
@@ -136,7 +197,22 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
                   >
                     {row.map((toolIndex) => {
                       const tool = tools[toolIndex];
-                      return tool && <ToolboxCard key={tool.name} tool={tool} index={toolIndex} />;
+                      return (
+                        tool && (
+                          <ToolboxCard
+                            key={tool.name}
+                            tool={tool}
+                            index={toolIndex}
+                            highlight={
+                              activeMethod === undefined
+                                ? undefined
+                                : highlightedTools.has(tool.name)
+                                  ? 'match'
+                                  : 'dim'
+                            }
+                          />
+                        )
+                      );
                     })}
                   </div>
                 ))}
@@ -154,7 +230,7 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
               <div className="tb-lid__inner">
                 {owner && (
                   <span className="tb-sticker">
-                    {TEXT.ownerLabel}
+                    {ownerLabel}
                     <strong>{owner}</strong>
                   </span>
                 )}
@@ -164,7 +240,11 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
               <span className="tb-mount tb-mount--left" />
               <span className="tb-mount tb-mount--right" />
               <div className="tb-skirt tb-skirt--front">
-                <span ref={haspRef} className="tb-hasp" style={cssVariables({ '--hasp-p': initialProgress })}>
+                <span
+                  ref={haspRef}
+                  className="tb-hasp"
+                  style={cssVariables({ '--hasp-p': initialProgress })}
+                >
                   <span className="tb-hasp__plate" />
                   <span className="tb-hasp__tip" />
                 </span>
@@ -181,6 +261,20 @@ export function Toolbox({ tools, title = 'Toolkit', owner, defaultOpen = false, 
             <span className="tb-staple" />
           </div>
         </div>
+        {/* After the box, so keyboard users reach the box first; toolbox.css draws it behind. */}
+        {note && (
+          <NoteSheet
+            note={note}
+            pinnedMethod={pinnedMethod}
+            initialProgress={initialProgress}
+            noteRef={noteRef}
+            onPreviewMethod={setPreviewMethod}
+            onPinMethod={handlePinMethod}
+            onPaperClick={() => {
+              if (!isOpen) setIsOpen(true);
+            }}
+          />
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { classNames } from '@/utils/classNames';
 import { WireProductGrid } from './WireProductGrid';
-import { WIRE_MOTION } from './wireStyles';
+import { HERO_PAGE_BACK, HERO_PAGE_FRONT, WIRE_MOTION } from './wireStyles';
 
 /** A light shop page and a dark home page, tilted against each other. */
 export function WireHero() {
@@ -8,9 +8,9 @@ export function WireHero() {
     <>
       <div
         className={classNames(
-          'absolute top-18/100 left-5/100 flex h-full w-54/100 -rotate-7 flex-col gap-3 rounded-xl border border-border bg-card p-3.5 shadow-wire',
+          'flex flex-col gap-3 border border-border bg-card p-3.5 shadow-wire',
+          HERO_PAGE_BACK,
           WIRE_MOTION,
-          'group-hover/card:-translate-x-3 group-hover/card:-translate-y-2 group-hover/card:-rotate-10',
         )}
       >
         <div className="flex items-center gap-2">
@@ -26,9 +26,9 @@ export function WireHero() {
 
       <div
         className={classNames(
-          'absolute top-9/100 right-4/100 flex h-full w-1/2 rotate-5 flex-col gap-3 rounded-xl bg-ink p-4 shadow-wire-deep',
+          'flex flex-col gap-3 bg-ink p-4 shadow-wire-deep',
+          HERO_PAGE_FRONT,
           WIRE_MOTION,
-          'group-hover/card:translate-x-2.5 group-hover/card:-translate-y-3.5 group-hover/card:rotate-8',
         )}
       >
         <div className="flex items-center gap-2">

@@ -67,6 +67,12 @@
   --color-placeholder-app: #e6e6e6;
   --color-placeholder-web: #ececec;
   --color-placeholder-mobile: #e3e3e3;
+
+  /* Paper notes: the methods note by the toolbox, the achievements note on project pages. */
+  --color-note: #fffefb;
+  --color-note-tape: rgb(232 226 210 / 0.8);
+  --color-sticky-note: #fae38a;
+  --color-note-check: #3f7d4e;
   --color-placeholder-positive: #3f7d4e;
   --color-placeholder-approved: #7fb58a;
 
@@ -170,11 +176,16 @@
   --shadow-bar: 0 1px 3px -1px rgb(24 24 24 / 0.12);
   --shadow-lift: 0 6px 16px rgb(24 24 24 / 0.06);
   --shadow-float: 0 16px 32px -8px rgb(24 24 24 / 0.22);
+  /* Windows and phones floating free on the page, well above it. */
+  --shadow-float-high: 0 1px 2px rgb(24 24 24 / 0.06), 0 32px 64px -24px rgb(24 24 24 / 0.36);
   --shadow-sheet: 0 24px 48px -12px rgb(6 6 6 / 0.55), inset 0 0 0 1px #272727;
   --shadow-window: 0 1px 2px rgb(24 24 24 / 0.05), 0 12px 32px rgb(24 24 24 / 0.06);
   --shadow-wire: 0 16px 36px rgb(24 24 24 / 0.15);
   --shadow-wire-deep: 0 20px 44px rgb(24 24 24 / 0.3);
   --shadow-wire-sm: 0 12px 28px rgb(24 24 24 / 0.12);
+  /* Lit from the front left: the shadow falls to the right and down. */
+  --shadow-note:
+    0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 1px rgb(0 0 0 / 0.06), 6px 10px 20px -10px rgb(0 0 0 / 0.28);
   --shadow-lip: 0 3px 0 #000;
   --shadow-lip-sm: 0 2px 0 #000;
   --shadow-lip-pressed: 0 0 0 #000;
@@ -186,6 +197,7 @@
 
   --drop-shadow-*: initial;
   --drop-shadow-cursor: 0 2px 2px rgb(24 24 24 / 0.25);
+  --drop-shadow-cutout: 0 14px 16px rgb(24 24 24 / 0.22);
 
   /* Motion */
   --ease-*: initial;
@@ -273,6 +285,22 @@
  * A mask instead of a dark overlay, so it matches any background (the shell is a gradient). */
 @utility mask-fade-bottom {
   mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent);
+}
+
+/*
+ * Layers of a floating composition drift apart while it scrolls through the view: the front
+ * faster, the back slower. --scroll-p (-1 to 1) is written by useScrollProgress.
+ */
+@utility parallax-back {
+  translate: 0 calc(var(--scroll-p, 0) * -14px);
+}
+
+@utility parallax-front {
+  translate: 0 calc(var(--scroll-p, 0) * 40px);
+}
+
+@utility parallax-drift {
+  translate: 0 calc(var(--scroll-p, 0) * 20px);
 }
 
 /* Card colours change faster than the lift, as in the sketch. */

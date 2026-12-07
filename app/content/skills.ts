@@ -18,7 +18,7 @@ import typescriptLogo from '@/assets/tools/typescript.svg';
 import webflowLogo from '@/assets/tools/webflow.svg';
 import wordpressLogo from '@/assets/tools/wordpress.svg';
 import whimsicalAnimationsImage from '@/assets/skills/whimsical-animations.jpg';
-import type { Tool } from '@/components/ui/ToolBox';
+import type { Tool, ToolboxNote } from '@/components/ui/ToolBox';
 import type { ImageAsset } from '@/types/media';
 import type { SkillGroup } from '@/types/skills';
 
@@ -43,9 +43,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     layout: 'timeline',
     rows: [
       {
-        lead: '2025 to now',
+        lead: 'Dec 2025 to now',
         main: 'Lead Webdesign and UI UX Designer',
         trailing: 'everfound.io',
+        description:
+          'Projects ship faster than ever since I reshaped how the team works, with employees and freelancers. The agency grew from small sites for local sole traders to complex online shops for a large company in Germany.',
         link: {
           kind: 'external',
           href: 'https://everfound.io',
@@ -53,9 +55,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
         },
       },
       {
-        lead: '2025',
+        lead: 'Jun to Dec 2025',
         main: 'Freelancing',
         trailing: 'Webdesign & Graphic Design',
+        description:
+          'Learned to plan projects and lead clients from first call to launch. Langfelder, for example: since launch the farm gets enquiries from several Austrian states.',
         link: { kind: 'project', slug: 'langfelder-bio-kartoffel' },
       },
     ],
@@ -67,9 +71,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     layout: 'timeline',
     rows: [
       {
-        lead: '2020 to 2025',
+        lead: 'Sep 2020 to Jun 2025',
         main: 'HTL Krems (Informationstechnologie)',
         trailing: 'Graduated with merit',
+        description:
+          'Finished with a diploma project in cooperation with WVNET, a large regional internet provider, and four months of work experience from internships.',
         link: {
           kind: 'external',
           href: 'https://www.htlkrems.ac.at',
@@ -116,66 +122,52 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
     ],
   },
-
-    {
-        id: 'toolkit',
-        title: 'Toolkit',
-        unit: { singular: 'area', plural: 'areas' },
-        layout: 'topic',
-        rows: [
-            {
-                lead: 'UX',
-                main: 'User flows, wireframes and clickable prototypes, built around real users',
-                preview: { title: 'Verification flow', source: 'VELLAP', mediaKind: 'app' },
-            },
-            {
-                lead: 'UI',
-                main: 'Design systems in Figma with components, variants and variables',
-                preview: { title: 'Flow map', source: 'Tandem', mediaKind: 'mobile' },
-            },
-            {
-                lead: 'Brand',
-                main: 'Logos and corporate design in Illustrator, InDesign and Photoshop',
-                preview: { title: 'Type system', source: 'Halo', mediaKind: 'app' },
-            },
-            {
-                lead: 'Web',
-                main: 'WordPress & WooCommerce, Webflow, Shopify. Responsive and accessible',
-                preview: { title: 'Webflow', source: 'Northwind Studio', mediaKind: 'web' },
-            },
-            {
-                lead: 'Code',
-                main: 'HTML, CSS, JavaScript, React, TypeScript, Tailwind. Versioned in Git',
-                preview: { title: 'Shop build', source: 'VELLAP', mediaKind: 'app' },
-            },
-        ],
-    },
 ];
 
 /**
- * The most important tools from the Toolkit table, shown as logo cards in the toolbox at the
- * end of Skills: design first, then site builders, then code, then AI. HTML, CSS and
- * WooCommerce stay in the table only (implied by React, Tailwind and WordPress).
+ * The most important tools, shown as logo cards in the toolbox at the end of Skills: design
+ * first, then site builders, then code, then AI. HTML, CSS and WooCommerce are implied by
+ * React, Tailwind and WordPress.
  * Logos from Simple Icons (CC0). Drawn stand-ins: the three Adobe tiles (in Adobe's style) and
  * FigJam (Figma's mark on purple); replace them with the official icons when available.
  */
+const TOOLBOX_TOOLS = [
+  { name: 'Figma', icon: figmaLogo },
+  { name: 'FigJam', icon: figjamLogo },
+  { name: 'Illustrator', icon: illustratorLogo },
+  { name: 'Photoshop', icon: photoshopLogo },
+  { name: 'InDesign', icon: indesignLogo },
+  { name: 'Webflow', icon: webflowLogo },
+  { name: 'WordPress', icon: wordpressLogo },
+  { name: 'Shopify', icon: shopifyLogo },
+  { name: 'JavaScript', icon: javascriptLogo },
+  { name: 'React', icon: reactLogo },
+  { name: 'TypeScript', icon: typescriptLogo },
+  { name: 'Tailwind', icon: tailwindLogo },
+  { name: 'GSAP', icon: gsapLogo },
+  { name: 'GitHub', icon: githubLogo, href: 'https://github.com/studio-marius' },
+  { name: 'Claude', icon: claudeLogo },
+] as const satisfies readonly Tool[];
+
+type ToolboxToolName = (typeof TOOLBOX_TOOLS)[number]['name'];
+
+/**
+ * The ways of working that do not fit in a box, on the note beside it. Each method names the
+ * tools from the box it is done with; hovering the method lifts those cards.
+ */
+const TOOLBOX_METHODS = [
+  { name: 'User flows', tools: ['FigJam', 'Figma'] },
+  { name: 'Wireframing', tools: ['Figma', 'FigJam'] },
+  { name: 'Prototyping', tools: ['Figma'] },
+  { name: 'Design systems', tools: ['Figma', 'Tailwind'] },
+  { name: 'Branding', tools: ['Illustrator', 'InDesign', 'Photoshop'] },
+  { name: 'Responsive web', tools: ['Webflow', 'WordPress', 'Shopify', 'React', 'Tailwind'] },
+  { name: 'Motion & interaction', tools: ['GSAP', 'React'] },
+] satisfies { name: string; tools: ToolboxToolName[] }[];
+
 export const TOOLBOX = {
   title: 'Toolkit',
-  tools: [
-    { name: 'Figma', icon: figmaLogo },
-    { name: 'FigJam', icon: figjamLogo },
-    { name: 'Illustrator', icon: illustratorLogo },
-    { name: 'Photoshop', icon: photoshopLogo },
-    { name: 'InDesign', icon: indesignLogo },
-    { name: 'Webflow', icon: webflowLogo },
-    { name: 'WordPress', icon: wordpressLogo },
-    { name: 'Shopify', icon: shopifyLogo },
-    { name: 'JavaScript', icon: javascriptLogo },
-    { name: 'React', icon: reactLogo },
-    { name: 'TypeScript', icon: typescriptLogo },
-    { name: 'Tailwind', icon: tailwindLogo },
-    { name: 'GSAP', icon: gsapLogo },
-    { name: 'GitHub', icon: githubLogo, href: 'https://github.com/studio-marius' },
-    { name: 'Claude', icon: claudeLogo },
-  ] satisfies Tool[],
+  ownerLabel: 'Property of',
+  tools: TOOLBOX_TOOLS,
+  note: { title: 'Methods', methods: TOOLBOX_METHODS } satisfies ToolboxNote,
 };

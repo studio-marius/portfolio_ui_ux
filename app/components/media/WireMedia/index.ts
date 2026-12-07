@@ -1,1 +1,1 @@
-export { WireMedia, type WireMediaProps } from './WireMedia';
+export { WireMedia, type WireMediaProps, type WireSurface } from './WireMedia';
