@@ -10,7 +10,7 @@
     "build": "react-router typegen && tsc && react-router build",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
-    "format": "prettier --write .",
+    "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
     "preview": "vite preview",
     "toolbox:lab": "vite --config scripts/toolbox-lab/vite.config.ts",
     "toolbox:frames": "node scripts/toolbox-lab/capture.ts"
