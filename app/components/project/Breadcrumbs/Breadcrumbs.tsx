@@ -39,11 +39,6 @@ export function Breadcrumbs({ project }: BreadcrumbsProps) {
           'font-mono text-label font-medium tracking-label text-muted uppercase hover:text-muted',
         )}
       >
-        <Icon
-          name="arrowLeft"
-          size={14}
-          className={classNames(ARROW_MOTION, 'group-hover/crumb:-translate-x-0.75')}
-        />
         <span>{trail.join(BREADCRUMB_SEPARATOR)}</span>
       </Link>
 

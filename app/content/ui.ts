@@ -15,6 +15,7 @@ export const UI = {
     projectTitle: (projectTitle: string) => `${projectTitle} | ${SITE_OWNER.name}`,
     notFoundTitle: `Page not found | ${SITE_OWNER.name}`,
     notFoundDescription: 'This page does not exist.',
+    shareImageAlt: 'The Langfelder Bio Erdäpfel website on a laptop, resting on a concrete block.',
   },
 
   home: {
@@ -56,7 +57,6 @@ export const UI = {
     projectsLabel: 'Projects',
     skillsLabel: 'Skills',
     contactLabel: 'Contact',
-    cvLabel: 'CV',
     contactButton: 'Get in touch',
   },
 

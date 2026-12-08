@@ -8,10 +8,12 @@ export type IconName =
   | 'dash'
   | 'chevronDown'
   | 'menu'
-  | 'sidebar'
+  | 'chevronsLeft'
+  | 'chevronsRight'
   | 'projects'
   | 'skills'
-  | 'contact';
+  | 'contact'
+  | 'mail';
 
 const ICON_SHAPES: Record<IconName, ReactNode> = {
   arrowLeft: <path d="M19 12H5M12 19l-7-7 7-7" />,
@@ -21,12 +23,8 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
   dash: <path d="M5 12h14" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  sidebar: (
-    <>
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M9 3v18" />
-    </>
-  ),
+  chevronsLeft: <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />,
+  chevronsRight: <path d="m6 17 5-5-5-5M13 17l5-5-5-5" />,
   projects: (
     <path d="M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z" />
   ),
@@ -41,7 +39,18 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
       <path d="m15 5 4 4" />
     </>
   ),
+  // The About section: a portrait on a card, Lucide's "contact-round" (ISC licence).
   contact: (
+    <>
+      <path d="M16 2v2" />
+      <path d="M17.915 21a6 6 0 1 0-12 0" />
+      <path d="M8 2v2" />
+      <circle cx="12" cy="11" r="4" />
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+    </>
+  ),
+  // "Get in touch", which writes an email.
+  mail: (
     <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
   ),
 };

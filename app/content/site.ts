@@ -19,6 +19,9 @@ export const SITE_URL = 'https://studio-marius.github.io/portfolio_ui_ux';
 /** Whether search engines may index the site. False while it is a preview. */
 export const SHOULD_INDEX = false;
 
+/** Image shown when a page is shared (LinkedIn, WhatsApp …). Lives in public/. */
+export const SHARE_IMAGE = { path: '/og-image.jpg', width: 1200, height: 630 };
+
 const sitePathname = new URL(SITE_URL).pathname;
 
 /** Path the site is served from, with a trailing slash ("/" on a custom domain). */
@@ -37,5 +40,4 @@ export const SITE_OWNER: SiteOwner = {
   email: 'kontakt@marius-lassl.com',
   phone: '+43 664 5859370',
   location: 'Austria',
-  cvUrl: '#', // TODO(content): link to the CV file
 };

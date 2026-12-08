@@ -25,8 +25,11 @@ export type SidebarProps = {
   activeCategory: ProjectCategory | undefined;
   /** Called by Projects and its categories before they lead to the project grid. */
   onSelectProjectFilter: (filter: ProjectFilter) => void;
-  onContact: () => void;
 };
+
+/* "Get in touch" writes an email for now. The contact sheet (business card) is parked in
+   components/contact until it comes back. */
+const CONTACT_HREF = `mailto:${SITE_OWNER.email}`;
 
 export function Sidebar({
   isHomePage,
@@ -34,7 +37,6 @@ export function Sidebar({
   activeSection,
   activeCategory,
   onSelectProjectFilter,
-  onContact,
 }: SidebarProps) {
   // Desktop starts with the collapsed icon rail; the toggle opens the full sidebar.
   const [isCollapsed, setIsCollapsed] = useState(true);
@@ -65,11 +67,6 @@ export function Sidebar({
   const handleTreeNavigate = (event: MouseEvent<HTMLAnchorElement>, item: SidebarTreeItem) => {
     if (item.projectFilter) onSelectProjectFilter(item.projectFilter);
     handleNavigate(event, item.to);
-  };
-
-  const handleContact = () => {
-    setIsMenuOpen(false);
-    onContact();
   };
 
   return (
@@ -118,7 +115,8 @@ export function Sidebar({
           onClick={() => setIsCollapsed((collapsed) => !collapsed)}
           className="hidden size-8 flex-none cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent text-on-shell-muted transition duration-120 ease-out hover:bg-shell-hover desktop:flex"
         >
-          <Icon name="sidebar" size={16} />
+          {/* Chevrons point the way the sidebar will go: right to open it, left to close it. */}
+          <Icon name={isCollapsed ? 'chevronsRight' : 'chevronsLeft'} size={16} />
         </button>
 
         {/* Phones: open and close the menu. */}
@@ -145,7 +143,7 @@ export function Sidebar({
       >
         <div aria-hidden="true" className="mx-2 hidden h-px bg-shell-raised desktop:block" />
         {/*
-         * Only the tree scrolls; the CV link and "Get in touch" stay pinned below it.
+         * Only the tree scrolls; "Get in touch" stays pinned below it.
          * The wrapper reaches the sidebar's edges (-mx-4 px-4) and gets a little extra room
          * above and below (-my-1 py-1), so the section markers and focus outlines aren't clipped.
          */}
@@ -153,7 +151,7 @@ export function Sidebar({
           ref={treeScrollerRef}
           className={classNames(
             '-mx-4 -my-1 min-h-0 flex-1 scrollbar-thin overflow-y-auto overscroll-contain px-4 py-1',
-            // While more items are hidden below, the list fades out towards the CV link and button.
+            // While more items are hidden below, the list fades out towards the button.
             hasMoreItemsBelow && 'mask-fade-bottom',
           )}
         >
@@ -166,16 +164,13 @@ export function Sidebar({
           />
         </div>
         <div className="flex flex-none flex-col gap-4">
-          <div className="flex gap-4 pl-4 font-mono text-body desktop:pl-2 desktop:text-caption">
-            <a
-              href={SITE_OWNER.cvUrl}
-              className="inline-flex items-center gap-1.5 text-on-shell-muted no-underline hover:text-on-shell-muted"
-            >
-              <span>{UI.sidebar.cvLabel}</span>
-              <Icon name="arrowUpRight" size={13} className="flex-none" />
-            </a>
-          </div>
-          <Button variant="light" size="touch" onClick={handleContact} className="w-full">
+          <Button
+            variant="light"
+            size="touch"
+            href={CONTACT_HREF}
+            onClick={() => setIsMenuOpen(false)}
+            className="w-full"
+          >
             {UI.sidebar.contactButton}
           </Button>
         </div>
@@ -200,11 +195,11 @@ export function Sidebar({
           <Button
             variant="light"
             size="icon"
-            onClick={handleContact}
+            href={CONTACT_HREF}
             aria-label={UI.sidebar.contactButton}
             title={UI.sidebar.contactButton}
           >
-            <Icon name="contact" size={18} />
+            <Icon name="mail" size={18} />
           </Button>
         </div>
       )}

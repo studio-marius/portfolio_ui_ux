@@ -3,15 +3,16 @@ import { Link } from 'react-router';
 import { classNames } from '@/utils/classNames';
 
 const OUTER_CLASSES = 'rounded-2xl border border-border-soft bg-surface p-1.5';
+/* flex-1: fills the outer frame when it is stretched, e.g. by a neighbouring card. */
 const INNER_CLASSES =
-  'block rounded-card border border-b-2 border-border bg-card p-1 text-ink no-underline';
+  'block flex-1 rounded-card border border-b-2 border-border bg-card p-1 text-ink no-underline';
 
 /*
  * group/card: every hoverable frame. Wireframe media animate on it.
  * group/link: only linked cards. Mock windows, media badges and images react to it.
  */
 const LINK_CLASSES =
-  'group/card group/link flex-1 transition-card hover:-translate-y-0.5 hover:border-border-hover hover:text-ink hover:shadow-lift active:translate-y-px active:shadow-none pointer-fine:cursor-none pointer-fine:**:cursor-none';
+  'group/card group/link transition-card hover:-translate-y-0.5 hover:border-border-hover hover:text-ink hover:shadow-lift active:translate-y-px active:shadow-none pointer-fine:cursor-none pointer-fine:**:cursor-none';
 const HOVERABLE_CLASSES =
   'group/card transition-card hover:-translate-y-0.5 hover:border-border-hover hover:shadow-lift';
 

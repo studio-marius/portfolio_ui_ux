@@ -5,7 +5,14 @@ import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import type { ProjectMedia as ProjectMediaData } from '@/types/media';
 import { classNames } from '@/utils/classNames';
-import { FloatingCutout, FloatingPrint, FloatingPrints, FloatingRow } from './FloatingObjects';
+import {
+  FloatingCutout,
+  FloatingMockups,
+  FloatingPrint,
+  FloatingPrints,
+  FloatingRow,
+  FloatingStack,
+} from './FloatingObjects';
 import { FloatingBrowser, FloatingPhones } from './FloatingScreens';
 
 function FloatingComposition({
@@ -22,6 +29,10 @@ function FloatingComposition({
       return <FloatingPhones screens={media.screens} loading={loading} />;
     case 'cutout':
       return <FloatingCutout image={media.image} loading={loading} />;
+    case 'stack':
+      return <FloatingStack images={media.images} loading={loading} />;
+    case 'mockups':
+      return <FloatingMockups images={media.images} loading={loading} />;
     case 'layered':
       return <FloatingCutout image={media.subject} loading={loading} />;
     case 'gallery':

@@ -33,11 +33,14 @@ export type OutcomeRow = {
   value: string;
 };
 
+/** One line on the achievements note. The object form sets the line in bold. */
+export type Achievement = string | { text: string; isEmphasized: true };
+
 export type CaseStudy = {
   intro: string;
   heroMedia: ProjectMedia;
   /** What the project achieved, a few short lines on the note over the hero image. */
-  achievements: string[];
+  achievements: Achievement[];
   roles: string[];
   scope: string[];
   tools: string[];

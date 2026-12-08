@@ -36,11 +36,19 @@ export type ProjectMedia =
   /**
    * Whole images side by side on a light surface, never cropped: posters, social posts,
    * packaging. `print`: sheets with a soft shadow. `cutout`: transparent images with a drop
-   * shadow that follows their shape. Up to four in one row, five or six in two rows of three.
+   * shadow that follows their shape. Prints: up to three in a row, four in two rows of two, five
+   * or six in two rows of three.
    */
   | { type: 'gallery'; images: ImageAsset[]; look: 'print' | 'cutout'; alt: string }
   /** One transparent image cropped to its outline, e.g. a laptop showing a site. */
   | { type: 'cutout'; image: ImageAsset; alt: string }
+  /**
+   * Two transparent device mockups (e.g. phones) overlapping a little: the first in front and
+   * lower, the second behind it on the right, a little higher.
+   */
+  | { type: 'mockups'; images: [ImageAsset, ImageAsset]; alt: string }
+  /** Wide strips (e.g. interface notices) stacked like cards, each a little offset. */
+  | { type: 'stack'; images: ImageAsset[]; alt: string }
   | {
       type: 'video';
       src: string;

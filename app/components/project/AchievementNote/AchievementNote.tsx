@@ -1,9 +1,15 @@
 import { StickyNote } from '@/components/ui/StickyNote';
 import { UI } from '@/content/ui';
+import type { Achievement } from '@/types/project';
+import { classNames } from '@/utils/classNames';
 
 export type AchievementNoteProps = {
-  achievements: string[];
+  achievements: Achievement[];
 };
+
+function toLine(achievement: Achievement) {
+  return typeof achievement === 'string' ? { text: achievement, isEmphasized: false } : achievement;
+}
 
 /**
  * A yellow sticky note taped over the hero image, listing what the project achieved. It sits on
@@ -21,10 +27,13 @@ export function AchievementNote({ achievements }: AchievementNoteProps) {
           {UI.project.achievementsTitle}
         </p>
         <ul className="m-0 list-none p-0">
-          {achievements.map((achievement) => (
+          {achievements.map(toLine).map(({ text, isEmphasized }) => (
             <li
-              key={achievement}
-              className="flex gap-2.5 border-b border-ink/10 py-2 text-small last:border-b-0"
+              key={text}
+              className={classNames(
+                'flex gap-2.5 border-b border-ink/10 py-2 text-small last:border-b-0',
+                isEmphasized && 'font-semibold',
+              )}
             >
               <span aria-hidden="true" className="mt-1 size-3 flex-none text-note-check">
                 <svg viewBox="0 0 12 12" fill="none" className="size-full">
@@ -37,7 +46,7 @@ export function AchievementNote({ achievements }: AchievementNoteProps) {
                   />
                 </svg>
               </span>
-              {achievement}
+              {text}
             </li>
           ))}
         </ul>

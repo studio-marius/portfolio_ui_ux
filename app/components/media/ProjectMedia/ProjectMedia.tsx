@@ -110,6 +110,26 @@ export function ProjectMedia({ media, aspect = 'media', loading = 'lazy' }: Proj
           loading={loading}
         />
       );
+    case 'stack':
+      return (
+        <GalleryMedia
+          images={media.images}
+          look="print"
+          alt={media.alt}
+          aspect={aspect}
+          loading={loading}
+        />
+      );
+    case 'mockups':
+      return (
+        <GalleryMedia
+          images={media.images}
+          look="cutout"
+          alt={media.alt}
+          aspect={aspect}
+          loading={loading}
+        />
+      );
     case 'image':
       return (
         <img

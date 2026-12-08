@@ -1,4 +1,5 @@
 import type { ExternalLink } from '@/types/link';
+import type { ImageAsset } from '@/types/media';
 
 export type Fact = {
   term: string;
@@ -20,5 +21,7 @@ export type AboutContent = {
     height: number;
     caption: string;
   };
+  /** Handwritten signature lying behind the portrait. Decorative. */
+  signature: ImageAsset;
   contactPrompt: string;
 };

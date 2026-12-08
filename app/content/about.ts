@@ -1,4 +1,5 @@
 import portraitImage from '@/assets/about-me/portrait.jpeg';
+import signatureImage from '@/assets/about-me/signature.webp';
 import { SITE_OWNER } from '@/content/site';
 import type { AboutContent } from '@/types/about';
 
@@ -25,5 +26,6 @@ export const ABOUT: AboutContent = {
     height: 1389,
     caption: `${SITE_OWNER.firstName}, ${SITE_OWNER.location}, 2026`,
   },
+  signature: { src: signatureImage, width: 1372, height: 1000 },
   contactPrompt: 'Building something? Tell me about it.',
 };

@@ -6,5 +6,4 @@ export type SiteOwner = {
   email: string;
   phone: string;
   location: string;
-  cvUrl: string;
 };

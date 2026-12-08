@@ -1,6 +1,5 @@
-import { type ReactNode, useCallback, useRef, useState } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { useLocation, useParams } from 'react-router';
-import { ContactSheet } from '@/components/contact/ContactSheet';
 import { CustomCursor } from '@/components/effects/CustomCursor';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { PROJECTS } from '@/content/projects';
@@ -19,8 +18,8 @@ export type AppShellProps = {
 };
 
 /**
- * Dark outer shell shared by every page: sidebar, the light paper panel,
- * the contact card and the custom cursor.
+ * Dark outer shell shared by every page: sidebar, the light paper panel and the custom cursor.
+ * The contact sheet (business card) is parked for now; "Get in touch" opens an email instead.
  * On desktop the shell fills the viewport and the panel scrolls. At 860px and
  * below it becomes a normal scrolling page.
  */
@@ -28,7 +27,6 @@ export function AppShell({ children }: AppShellProps) {
   const { pathname } = useLocation();
   const { slug } = useParams();
   const scrollerRef = useRef<HTMLElement>(null);
-  const [isContactOpen, setIsContactOpen] = useState(false);
   const projectFilter = useProjectFilter(PROJECTS);
 
   const isHomePage = pathname === HOME_PATH;
@@ -42,9 +40,6 @@ export function AppShell({ children }: AppShellProps) {
     : project
       ? getProjectItemId(project.slug)
       : undefined;
-
-  const openContact = useCallback(() => setIsContactOpen(true), []);
-  const closeContact = useCallback(() => setIsContactOpen(false), []);
 
   return (
     <div className="flex flex-wrap bg-shell-paper pr-2 pb-2 font-sans text-body text-ink desktop:h-screen desktop:overflow-hidden desktop:pt-2 desktop:pr-4">
@@ -62,7 +57,6 @@ export function AppShell({ children }: AppShellProps) {
           activeSection={activeSection}
           activeCategory={project?.category}
           onSelectProjectFilter={projectFilter.selectFilter}
-          onContact={openContact}
         />
       </div>
 
@@ -70,12 +64,11 @@ export function AppShell({ children }: AppShellProps) {
         id={MAIN_CONTENT_ID}
         ref={scrollerRef}
         tabIndex={-1}
-        className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-16 focus:outline-none desktop:h-shell desktop:overflow-y-auto"
+        className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-16 focus:outline-none desktop:h-shell desktop:overflow-x-hidden desktop:overflow-y-auto"
       >
         <ProjectFilterContext value={projectFilter}>{children}</ProjectFilterContext>
       </main>
 
-      <ContactSheet isOpen={isContactOpen} onClose={closeContact} />
       <CustomCursor />
     </div>
   );

@@ -7,13 +7,13 @@
  * React Router loads that config through Vite but without the `@/` alias, so besides types
  * this file only imports media files, with relative paths.
  */
-import langfelderBusinessCard from '../assets/projects/langfelder-bio-kartoffel/business-card.jpg';
+import langfelderBusinessCard from '../assets/projects/langfelder-bio-kartoffel/business-card.webp';
+import langfelderFamily from '../assets/projects/langfelder-bio-kartoffel/family.webp';
 import langfelderHeroBackground from '../assets/projects/langfelder-bio-kartoffel/langfelder-hero_bg.webp';
 import langfelderHeroSubject from '../assets/projects/langfelder-bio-kartoffel/langfelder-hero_subject.webp';
-import langfelderVarieties from '../assets/projects/langfelder-bio-kartoffel/desktop-sorten.jpg';
-import langfelderAbout from '../assets/projects/langfelder-bio-kartoffel/desktop-ueber-uns.jpg';
-import langfelderMobileVarieties from '../assets/projects/langfelder-bio-kartoffel/mobile-sorten.jpg';
-import langfelderMobileHome from '../assets/projects/langfelder-bio-kartoffel/mobile-start.jpg';
+import langfelderLaptopVarieties from '../assets/projects/langfelder-bio-kartoffel/laptop-varieties.webp';
+import langfelderPhoneFamily from '../assets/projects/langfelder-bio-kartoffel/phone-family.webp';
+import langfelderPhoneVarieties from '../assets/projects/langfelder-bio-kartoffel/langfelder-phone.webp';
 import blackTieDraft1 from '../assets/projects/black-tie-clubbing-2024/draft-1.webp';
 import blackTieDraft2 from '../assets/projects/black-tie-clubbing-2024/draft-2.webp';
 import blackTieDraft3 from '../assets/projects/black-tie-clubbing-2024/draft-3.webp';
@@ -30,15 +30,19 @@ import mangroveCanFront from '../assets/projects/mangrove-energy/can-front.webp'
 import mangroveCanLabel from '../assets/projects/mangrove-energy/can-label.webp';
 import mangroveCansOnTheRocks from '../assets/projects/mangrove-energy/cans-on-the-rocks.webp';
 import mangroveShopLaptop from '../assets/projects/mangrove-energy/shop-laptop.webp';
+import vellapFigma from '../assets/projects/vellap/vellap-figma.webp';
+import vellapFooter from '../assets/projects/vellap/vellap-footer.webp';
 import vellapHeroBackground from '../assets/projects/vellap/vellap-hero-bg.webp';
+import vellapPhone from '../assets/projects/vellap/vellap-phone.webp';
+import vellapShop from '../assets/projects/vellap/vellap-shop.webp';
+import vellapSingleProduct from '../assets/projects/vellap/vellap-single-product.webp';
+import vellapStateGuest from '../assets/projects/vellap/vellap-state1.webp';
+import vellapStateNoAccess from '../assets/projects/vellap/vellap-state2.webp';
+import vellapStateReview from '../assets/projects/vellap/vellap-state3.webp';
 import vellapHeroShop from '../assets/projects/vellap/vellap-hero-s1.webp';
 import vellapHeroFlow from '../assets/projects/vellap/vellap-hero-s2.webp';
 import type { ProjectMedia } from '@/types/media';
 import type { Project, ProjectCategoryInfo } from '@/types/project';
-
-/* Screenshot sizes: desktop at 1440x900 saved at 1200x750, mobile at 390x844 saved 480 wide. */
-const DESKTOP_SCREEN = { width: 1200, height: 750 };
-const MOBILE_SCREEN = { width: 480, height: 1038 };
 
 /* Hero: a laptop on a concrete block in front of a soft blue and cream background. Both
    images are 5:4 (the background at twice the size). */
@@ -105,9 +109,9 @@ export const PROJECTS: Project[] = [
         'One shop for private and professional customers of a diagnostics manufacturer, where only verified professionals can order professional products.',
       heroMedia: VELLAP_HERO,
       achievements: [
+        { text: 'Three more websites requested by VELLAP after launch', isEmphasized: true },
         'One B2C shop plus three verified professional shops',
         'Flows tested with the client before the build',
-        'Three more websites requested after launch',
       ],
       roles: ['Strategy and design lead', 'Technical lead'],
       scope: ['4 shop areas, 2 account groups', '4 account states'],
@@ -138,7 +142,15 @@ export const PROJECTS: Project[] = [
             'A guest is led to the login. A logged-in customer without professional access is told what is missing. During the review the customer sees that the check is running and what still works in the meantime.',
             'The notice sits where the order button would be, and never looks like one.',
           ],
-          media: { type: 'wire', kind: 'notice' },
+          media: {
+            type: 'stack',
+            images: [
+              { src: vellapStateGuest, width: 1860, height: 432 },
+              { src: vellapStateNoAccess, width: 1860, height: 428 },
+              { src: vellapStateReview, width: 1862, height: 412 },
+            ],
+            alt: 'Three shop notices: "Bestellen kannst du nach der Anmeldung" for guests, "Bestellen nur mit B2B-Konto" for customers without professional access, and "Dein B2B-Zugang wird gerade geprüft" while the access is reviewed.',
+          },
         },
         {
           label: 'Shop structure',
@@ -147,7 +159,24 @@ export const PROJECTS: Project[] = [
             'Home tests, tests for practices and pharmacies, components and reagents, and products for resellers each have their own shop with its own overview.',
             'Prices are visible to everyone. That was a deliberate change, because hidden prices made the shop feel closed.',
           ],
-          media: { type: 'wire', kind: 'shop' },
+          media: {
+            type: 'cutout',
+            image: { src: vellapShop, width: 2020, height: 1374 },
+            alt: 'A MacBook showing a VELLAP shop overview: rapid tests with their prices in a grid, under the notice "Bestellen kannst du nach der Anmeldung".',
+          },
+        },
+        {
+          label: 'Product pages',
+          heading: 'One page per test.',
+          paragraphs: [
+            'Every test has its own page: photo, price and pack size first, the details folded into description, more information and shipping.',
+            'The page is the same for every visitor. Only whether the test can be ordered depends on the account.',
+          ],
+          media: {
+            type: 'cutout',
+            image: { src: vellapSingleProduct, width: 2020, height: 1374 },
+            alt: 'A MacBook showing the product page of the Streptokokken A rapid test, with its price of 23,80 euros, article details and tabs for description, more information and shipping.',
+          },
         },
         {
           label: 'Prototypes',
@@ -156,7 +185,40 @@ export const PROJECTS: Project[] = [
             'Registration, login, account and checkout were designed with every state, hover and error message before development started.',
             'The verification flow went through several clickable variants that were tested together with VELLAP.',
           ],
-          media: { type: 'wire', kind: 'flows' },
+          media: {
+            type: 'image',
+            src: vellapFigma,
+            width: 2228,
+            height: 1810,
+            alt: 'Figma board with three rows of screens: login and registration, the account page and the checkout process.',
+          },
+        },
+        {
+          label: 'Service pages',
+          heading: 'Three services, three pages.',
+          paragraphs: [
+            'Beyond the shop, the whole website was redesigned. The three core service areas of VELLAP were worked out, and each got its own page that explains it in more detail.',
+          ],
+          media: {
+            type: 'image',
+            src: vellapPhone,
+            width: 2000,
+            height: 1500,
+            alt: 'A phone on a concrete step showing a dark VELLAP page with the claim "Don\'t fight complexity. Just flow." and the button "Jetzt Projekt starten".',
+          },
+        },
+        {
+          label: 'Visual language',
+          heading: 'One look for the whole platform.',
+          paragraphs: [
+            'The existing brand identity was developed further into one visual language for the shop and the website alike.',
+            'Every page ends in the same footer, with a large slanted headline and the invitation to get in touch.',
+          ],
+          media: {
+            type: 'cutout',
+            image: { src: vellapFooter, width: 1633, height: 1652 },
+            alt: 'A laptop, tilted in the air, showing the VELLAP footer: the large slanted headline "Du entscheidest" over a blue circle, next to "Neugierig? Lass uns sprechen."',
+          },
         },
       ],
       outcome: [
@@ -165,11 +227,6 @@ export const PROJECTS: Project[] = [
           label: 'Result',
           value:
             'After the launch, management asked for the websites of three more companies in the network.',
-        },
-        {
-          label: 'Measured',
-          // TODO(content): add one real number
-          value: '[ADD ONE NUMBER, for example professional registrations or approval time]',
         },
         { label: 'Worked with', value: 'Management, graphics and marketing at VELLAP' },
       ],
@@ -190,9 +247,7 @@ export const PROJECTS: Project[] = [
         'The first website for an organic potato farm in the Waldviertel, run by one family since 1992. Brand identity, photography, design and build.',
       heroMedia: LANGFELDER_HERO,
       achievements: [
-        'Enquiries from several Austrian states',
-        'One brand from logo to website',
-        'Real photos of the family and farm',
+        'The farm now gets enquiries from several Austrian states, not only from its own region',
       ],
       roles: ['Design and development', 'Brand identity and photography'],
       scope: [
@@ -207,6 +262,19 @@ export const PROJECTS: Project[] = [
         'A complete visual identity with logo, colours and type, and a responsive website built on it. Photos of the farm, the family and the potatoes do most of the talking, so the farm comes across as close, trustworthy and proud of its quality.',
       sections: [
         {
+          label: 'Varieties',
+          heading: 'Regional. Organic. Fresh from the field.',
+          paragraphs: [
+            'The potatoes got their own product photos that show their quality and freshness. The arch from the logo sits behind each variety and ties the site to the brand.',
+            'Each variety lists how it cooks and which dishes it suits, from salads to mash and chips.',
+          ],
+          media: {
+            type: 'cutout',
+            image: { src: langfelderLaptopVarieties, width: 2000, height: 1278 },
+            alt: 'A laptop showing the varieties Ditta and Agria, each on a wooden board in front of a yellow arch.',
+          },
+        },
+        {
           label: 'The family business',
           heading: 'Real people, real quality.',
           paragraphs: [
@@ -214,9 +282,11 @@ export const PROJECTS: Project[] = [
             'Photos of the farm and the family, taken for the project, make the site feel personal and honest.',
           ],
           media: {
-            type: 'browser',
-            screen: { src: langfelderAbout, ...DESKTOP_SCREEN },
-            alt: 'About section: two children with a sack of potatoes beside the heading "Wir sind die Familie Semper", with a handwritten welcome and a yellow highlight.',
+            type: 'image',
+            src: langfelderFamily,
+            width: 1600,
+            height: 880,
+            alt: 'The Semper family, three generations, standing together in a field with cows grazing behind them.',
           },
         },
         {
@@ -226,26 +296,12 @@ export const PROJECTS: Project[] = [
             'The mark combines three symbols: the village chapel of Langfeld for the bond with home, three waves for the river Lainsitz that runs past the village, and the fields where the potatoes grow.',
             'An arched frame holds them together and stands for openness, trust and a family that works side by side.',
           ],
-          // TODO(content): replace with the cut-out of the business card once it arrives.
           media: {
             type: 'image',
             src: langfelderBusinessCard,
-            alt: 'Business card with the Langfelder logo: the chapel, waves and fields inside an arched frame.',
-            width: 1200,
-            height: 900,
-          },
-        },
-        {
-          label: 'Varieties',
-          heading: 'Regional. Organic. Fresh from the field.',
-          paragraphs: [
-            'The potatoes got their own product photos that show their quality and freshness. The arch from the logo returns behind each variety and ties the site to the brand.',
-            'Each variety lists how it cooks and which dishes it suits, from salads to mash and chips.',
-          ],
-          media: {
-            type: 'browser',
-            screen: { src: langfelderVarieties, ...DESKTOP_SCREEN },
-            alt: 'Varieties section: Ditta potatoes on a wooden board in front of a yellow arch, marked as the most popular variety.',
+            width: 1600,
+            height: 1200,
+            alt: 'Business card with the Langfelder logo, the chapel, waves and fields inside an arched frame, lying on a wooden chair.',
           },
         },
         {
@@ -256,12 +312,12 @@ export const PROJECTS: Project[] = [
             'The focus was a clear page structure that works on every screen size, and an atmosphere that reflects the family farm and its region.',
           ],
           media: {
-            type: 'phones',
-            screens: [
-              { src: langfelderMobileHome, ...MOBILE_SCREEN },
-              { src: langfelderMobileVarieties, ...MOBILE_SCREEN },
+            type: 'mockups',
+            images: [
+              { src: langfelderPhoneFamily, width: 1046, height: 2159 },
+              { src: langfelderPhoneVarieties, width: 1046, height: 2159 },
             ],
-            alt: 'The site on two phones: the home page with its headline, and the Agria variety with its matching dishes highlighted.',
+            alt: 'The site on two phones: two children with a sack of potatoes above the heading "Wir sind die Familie Semper", and the Ditta variety on a wooden board, with the dishes it suits highlighted in yellow.',
           },
         },
       ],

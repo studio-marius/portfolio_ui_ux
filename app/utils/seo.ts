@@ -1,5 +1,6 @@
 import type { MetaDescriptor } from 'react-router';
-import { SHOULD_INDEX, SITE_OWNER, SITE_URL } from '@/content/site';
+import { SHARE_IMAGE, SHOULD_INDEX, SITE_OWNER, SITE_URL } from '@/content/site';
+import { UI } from '@/content/ui';
 
 /** Absolute URL for an internal path, e.g. "/projects/vellap/". */
 export function toAbsoluteUrl(path: string): string {
@@ -14,7 +15,7 @@ type PageMetaOptions = {
   type?: 'website' | 'article';
 };
 
-/** Title, description, canonical URL, Open Graph and robots tags for one route. */
+/** Title, description, canonical URL, Open Graph (with the share image) and robots tags for one route. */
 export function buildPageMeta({
   title,
   description,
@@ -37,6 +38,11 @@ export function buildPageMeta({
     { property: 'og:description', content: description },
     { property: 'og:type', content: type },
     { property: 'og:site_name', content: SITE_OWNER.name },
+    { property: 'og:image', content: toAbsoluteUrl(SHARE_IMAGE.path) },
+    { property: 'og:image:width', content: String(SHARE_IMAGE.width) },
+    { property: 'og:image:height', content: String(SHARE_IMAGE.height) },
+    { property: 'og:image:alt', content: UI.meta.shareImageAlt },
+    { name: 'twitter:card', content: 'summary_large_image' },
     ...urlTags,
     ...(isIndexable ? [] : [{ name: 'robots', content: 'noindex, nofollow' }]),
   ];

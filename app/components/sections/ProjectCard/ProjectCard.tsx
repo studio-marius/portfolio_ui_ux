@@ -5,11 +5,15 @@ import { CardFrame } from '@/components/ui/CardFrame';
 import { MonoCaption } from '@/components/ui/MonoCaption';
 import { StickyNote } from '@/components/ui/StickyNote';
 import { UI } from '@/content/ui';
+import { classNames } from '@/utils/classNames';
 import type { Project } from '@/types/project';
 import { getProjectHref, getProjectMetaLine, getProjectNumber } from '@/utils/projectSelectors';
 
 /** Cards share a row two at a time and wrap below 440px each. */
 const CARD_LAYOUT_CLASSES = 'flex min-w-0 grow basis-110 flex-col';
+
+/** Projects that are not out yet sit a little further back. */
+const COMING_SOON_CLASSES = 'opacity-70';
 
 function getLoopDuration(project: Project): string | undefined {
   const { media } = project;
@@ -62,7 +66,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
       {content}
     </CardFrame>
   ) : (
-    <CardFrame variant="static" className={CARD_LAYOUT_CLASSES}>
+    <CardFrame
+      variant="static"
+      className={classNames(
+        CARD_LAYOUT_CLASSES,
+        project.status === 'coming-soon' && COMING_SOON_CLASSES,
+      )}
+    >
       {content}
     </CardFrame>
   );

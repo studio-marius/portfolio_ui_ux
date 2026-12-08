@@ -7,15 +7,16 @@ import { classNames } from '@/utils/classNames';
  */
 export type DataRowVariant = 'table' | 'list';
 
-/*
- * The hover highlight sits behind the cells (isolate + -z-10), so the cells need no positioning
- * of their own. That lets a link in a cell stretch its click area over the whole row.
- */
-const ROW_CLASSES =
-  'group/row relative isolate flex flex-wrap gap-x-6 border-t border-border-soft py-4 before:absolute before:inset-y-0 before:-inset-x-3 before:-z-10 before:rounded-md before:transition before:duration-120 before:ease-out hover:before:bg-surface';
+const ROW_CLASSES = 'relative flex flex-wrap gap-x-6 border-t border-border-soft py-4';
 
+/*
+ * Only table rows react to hover (they show a preview or link somewhere). The highlight sits
+ * behind the cells (isolate + -z-10), so the cells need no positioning of their own. That lets a
+ * link in a cell stretch its click area over the whole row. List rows are plain text.
+ */
 const VARIANT_CLASSES: Record<DataRowVariant, string> = {
-  table: 'gap-y-1 first:border-t-transparent',
+  table:
+    'group/row isolate gap-y-1 first:border-t-transparent before:absolute before:inset-y-0 before:-inset-x-3 before:-z-10 before:rounded-md before:transition before:duration-120 before:ease-out hover:before:bg-surface',
   list: 'gap-y-2',
 };
 
@@ -33,7 +34,7 @@ export type DataRowProps = {
   dataIndex?: number;
 };
 
-/** One row of a two- or three-column list with a soft hover highlight. */
+/** One row of a two- or three-column list. Table rows get a soft hover highlight. */
 export function DataRow({ variant, lead, main, trailing, dataIndex }: DataRowProps) {
   return (
     <div className={classNames(ROW_CLASSES, VARIANT_CLASSES[variant])} data-row-index={dataIndex}>
