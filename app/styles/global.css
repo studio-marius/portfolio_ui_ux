@@ -150,6 +150,8 @@
   --breakpoint-desktop: 53.8125rem; /* 861px: the sketch switches to mobile at max-width 860px */
 
   --spacing-section: 12rem;
+  /* Between home sections on phones, where the sections themselves are tighter. */
+  --spacing-section-compact: 8rem;
   --spacing-sidebar: 16.5rem;
   --spacing-rail: 4rem;
   --container-content: 68rem;

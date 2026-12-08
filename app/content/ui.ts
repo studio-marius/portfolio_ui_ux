@@ -2,20 +2,32 @@
  * Interface copy: headings, labels, button texts, ARIA labels and page meta texts.
  * Counts and numbers are passed in, never written here.
  */
-import { SITE_OWNER } from '@/content/site';
+import { COPYRIGHT_YEAR, SITE_OWNER } from '@/content/site';
 
 export const UI = {
   skipLink: 'Skip to content',
+  /** Line at the very bottom of every page. */
+  copyright: `© ${COPYRIGHT_YEAR} All rights reserved | ${SITE_OWNER.name}`,
   /** Read by screen readers after links that open in a new tab. */
   newTabHint: '(opens in a new tab)',
 
   meta: {
     homeTitle: `${SITE_OWNER.name} | ${SITE_OWNER.jobTitle}`,
-    homeDescription: `${SITE_OWNER.name}, ${SITE_OWNER.jobTitle} in ${SITE_OWNER.location}. Selected projects, skills and contact.`,
+    homeDescription: `${SITE_OWNER.name}, ${SITE_OWNER.jobTitle} in ${SITE_OWNER.location}. Shops, websites and brands with clear direction, from the first call to launch. Selected projects, skills and contact.`,
     projectTitle: (projectTitle: string) => `${projectTitle} | ${SITE_OWNER.name}`,
     notFoundTitle: `Page not found | ${SITE_OWNER.name}`,
     notFoundDescription: 'This page does not exist.',
     shareImageAlt: 'The Langfelder Bio Erdäpfel website on a laptop, resting on a concrete block.',
+  },
+
+  /** Labels in llms.txt, the plain-text summary of the site for language models. */
+  llms: {
+    website: 'Website',
+    tools: 'Tools',
+    contact: 'Contact',
+    email: 'Email',
+    phone: 'Phone',
+    location: 'Location',
   },
 
   home: {

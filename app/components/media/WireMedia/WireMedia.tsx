@@ -25,6 +25,14 @@ const WIRE_DRAWINGS: Record<WireKind, ComponentType> = {
   flows: WireFlows,
 };
 
+/*
+ * Drawings that rearrange themselves on phones instead of being squeezed. There they get a taller
+ * box and are shown whole; from the desktop breakpoint on they use the requested aspect.
+ */
+const NARROW_LAYOUT_CLASSES: Partial<Record<WireKind, string>> = {
+  flow: 'aspect-square desktop:aspect-wide',
+};
+
 /**
  * `tinted`: on its coloured surface, cut off at the frame (cards).
  * `none`: no surface, the drawing floats on the page (case studies). On narrow screens it is
@@ -41,17 +49,19 @@ export type WireMediaProps = {
 /** CSS-drawn wireframe placeholder. Its layers animate while the surrounding card is hovered. */
 export function WireMedia({ kind, aspect, surface = 'tinted' }: WireMediaProps) {
   const Drawing = WIRE_DRAWINGS[kind];
+  const narrowLayoutClasses = NARROW_LAYOUT_CLASSES[kind];
   return (
     <div
       role="img"
       aria-label={WIRE_MEDIA_LABELS[kind]}
       className={classNames(
         'relative w-full font-sans text-ink',
-        ASPECT_CLASSES[aspect],
+        narrowLayoutClasses ?? ASPECT_CLASSES[aspect],
         surface === 'tinted'
           ? classNames('overflow-hidden', TINT_CLASSES[kind])
           : // Narrow screens squeeze the drawing, so there it is still cut off, softly.
-            'overflow-hidden mask-fade-bottom desktop:overflow-visible desktop:mask-none',
+            !narrowLayoutClasses &&
+              'overflow-hidden mask-fade-bottom desktop:overflow-visible desktop:mask-none',
       )}
     >
       <Drawing />

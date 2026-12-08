@@ -13,6 +13,7 @@ export const NOT_FOUND_PRERENDER_PATH = '/404';
 
 export const SITEMAP_PATH = '/sitemap.xml';
 export const ROBOTS_PATH = '/robots.txt';
+export const LLMS_PATH = '/llms.txt';
 
 export type HomeSectionId = 'projects' | 'skills' | 'work' | 'education' | 'courses' | 'contact';
 

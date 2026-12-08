@@ -1,6 +1,8 @@
 import type { MetaDescriptor } from 'react-router';
 import { SHARE_IMAGE, SHOULD_INDEX, SITE_OWNER, SITE_URL } from '@/content/site';
+import { ABOUT } from '@/content/about';
 import { UI } from '@/content/ui';
+import { HOME_PATH } from '@/utils/paths';
 
 /** Absolute URL for an internal path, e.g. "/projects/vellap/". */
 export function toAbsoluteUrl(path: string): string {
@@ -46,4 +48,26 @@ export function buildPageMeta({
     ...urlTags,
     ...(isIndexable ? [] : [{ name: 'robots', content: 'noindex, nofollow' }]),
   ];
+}
+
+/**
+ * Structured data about the site owner (schema.org Person), for the home page. Lets search
+ * engines show the name, job and profiles together.
+ */
+export function buildPersonSchema(): MetaDescriptor {
+  return {
+    'script:ld+json': {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: SITE_OWNER.name,
+      jobTitle: SITE_OWNER.jobTitle,
+      description: ABOUT.intro,
+      url: toAbsoluteUrl(HOME_PATH),
+      image: new URL(ABOUT.portrait.src, SITE_URL).href,
+      email: `mailto:${SITE_OWNER.email}`,
+      telephone: SITE_OWNER.phone,
+      address: { '@type': 'PostalAddress', addressCountry: SITE_OWNER.countryCode },
+      sameAs: SITE_OWNER.profileUrls,
+    },
+  };
 }

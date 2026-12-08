@@ -4,8 +4,8 @@ import { ABOUT } from '@/content/about';
 
 /**
  * Portrait card. Desktop: tilted beside the About text, straightens a little on hover.
- * Phones: straight and as wide as the text column above it. The signature is written over its
- * lower left corner.
+ * Phones: straight and as wide as the text column above it, the signature small in the photo's
+ * top right corner. Desktop: the signature is written over the card's lower left corner.
  */
 export function PortraitCard() {
   const { portrait, signature } = ABOUT;
@@ -19,7 +19,7 @@ export function PortraitCard() {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="pointer-events-none absolute -bottom-24 -left-10 z-10 h-auto w-4/5 -rotate-6 select-none desktop:-bottom-28 desktop:rotate-6 desktop:-left-44 desktop:w-88"
+        className="pointer-events-none absolute -top-16 -right-3 z-10 h-auto w-3/5 -rotate-6 select-none desktop:top-auto desktop:right-auto desktop:-bottom-28 desktop:-left-44 desktop:w-88 desktop:rotate-6"
       />
       <div className="box-border transition-transform duration-200 ease-standard desktop:rotate-3 desktop:hover:-translate-y-0.75 desktop:hover:-rotate-tilt">
         <CardFrame variant="static">

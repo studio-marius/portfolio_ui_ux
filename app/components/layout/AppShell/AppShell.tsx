@@ -2,6 +2,7 @@ import { type ReactNode, useRef } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { CustomCursor } from '@/components/effects/CustomCursor';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { MonoCaption } from '@/components/ui/MonoCaption';
 import { PROJECTS } from '@/content/projects';
 import { UI } from '@/content/ui';
 import { ProjectFilterContext, useProjectFilter } from '@/hooks/useProjectFilter';
@@ -64,9 +65,12 @@ export function AppShell({ children }: AppShellProps) {
         id={MAIN_CONTENT_ID}
         ref={scrollerRef}
         tabIndex={-1}
-        className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-16 focus:outline-none desktop:h-shell desktop:overflow-x-hidden desktop:overflow-y-auto"
+        className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-8 focus:outline-none desktop:h-shell desktop:overflow-x-hidden desktop:overflow-y-auto"
       >
         <ProjectFilterContext value={projectFilter}>{children}</ProjectFilterContext>
+        <footer className="mt-24 text-center">
+          <MonoCaption as="p">{UI.copyright}</MonoCaption>
+        </footer>
       </main>
 
       <CustomCursor />

@@ -7,6 +7,7 @@ import { PROJECTS } from '../content/projects';
 import {
   getProjectPath,
   HOME_PATH,
+  LLMS_PATH,
   NOT_FOUND_PRERENDER_PATH,
   ROBOTS_PATH,
   SITEMAP_PATH,
@@ -28,5 +29,5 @@ export function getPrerenderPaths(): string[] {
   const pagePaths = getPagePaths().map((path) =>
     path === HOME_PATH ? path : path.replace(/\/$/, ''),
   );
-  return [...pagePaths, NOT_FOUND_PRERENDER_PATH, SITEMAP_PATH, ROBOTS_PATH];
+  return [...pagePaths, NOT_FOUND_PRERENDER_PATH, SITEMAP_PATH, ROBOTS_PATH, LLMS_PATH];
 }

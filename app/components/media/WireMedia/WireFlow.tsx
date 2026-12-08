@@ -22,19 +22,19 @@ const NODE_STYLES = [
   },
 ];
 
-/** The four account states on a line. They line up on hover. */
+/** The four account states: two by two on phones, on one line from desktop up. They line up on hover. */
 export function WireFlow() {
   return (
     <>
-      <div className="absolute inset-x-5/100 top-1/2 h-px bg-ink opacity-35" />
-      <div className="absolute inset-x-5/100 inset-y-0 flex items-center justify-between">
+      <div className="absolute inset-x-5/100 top-1/2 hidden h-px bg-ink opacity-35 desktop:block" />
+      <div className="absolute inset-0 grid grid-cols-2 content-center gap-x-4 gap-y-8 px-1 desktop:inset-x-5/100 desktop:flex desktop:items-center desktop:justify-between desktop:px-0">
         {WIRE_FLOW_STATES.map((state, index) => {
           const style = NODE_STYLES[index];
           return (
             <div
               key={state.step}
               className={classNames(
-                'flex w-43/200 flex-col gap-1.5 rounded-lg border border-b-2 p-3 shadow-wire-sm',
+                'flex flex-col gap-1.5 rounded-lg border border-b-2 p-3 shadow-wire-sm desktop:w-43/200',
                 style?.layout,
                 style?.theme,
                 WIRE_MOTION,
