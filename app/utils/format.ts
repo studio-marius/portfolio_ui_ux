@@ -1,9 +1,6 @@
 /** Separator used between metadata parts, e.g. "Product | 2026". */
 export const META_SEPARATOR = ' | ';
 
-/** Separator between breadcrumb steps, e.g. "Projects / Product / VELLAP". */
-export const BREADCRUMB_SEPARATOR = ' / ';
-
 /** Pads a number with leading zeros, e.g. 1 -> "01". */
 export function padNumber(value: number, length = 2): string {
   return String(value).padStart(length, '0');

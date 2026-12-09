@@ -80,9 +80,9 @@ export const UI = {
   },
 
   project: {
-    breadcrumbLabel: 'Breadcrumb',
+    navLabel: 'Project navigation',
     achievementsTitle: 'Achieved',
-    breadcrumbRoot: 'Projects',
+    allProjects: 'All projects',
     position: (number: string, total: string) => `${number} of ${total}`,
     nextLabel: (title: string) => `Next: ${title}`,
     metaYear: 'Year',
