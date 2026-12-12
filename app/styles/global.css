@@ -59,6 +59,15 @@
   --color-marker-skills: #f2a46f;
   --color-marker-contact: #6f9be8;
 
+  /* Colours: light tints of the section markers, readable behind dark text (sidebar tooltips). */
+  --color-tint-projects: color-mix(in oklab, var(--color-marker-projects) 45%, white);
+  --color-tint-skills: color-mix(in oklab, var(--color-marker-skills) 45%, white);
+  --color-tint-contact: color-mix(in oklab, var(--color-marker-contact) 45%, white);
+  /* Lighter still, for highlighted phrases in running text. */
+  --color-highlight-projects: color-mix(in oklab, var(--color-marker-projects) 25%, white);
+  --color-highlight-skills: color-mix(in oklab, var(--color-marker-skills) 25%, white);
+  --color-highlight-contact: color-mix(in oklab, var(--color-marker-contact) 25%, white);
+
   /* Colours: the four stripes across the business card, fixed and independent of the markers */
   --color-card-stripe-ember: #e2581b;
   --color-card-stripe-peach: #f2a46f;
@@ -202,7 +211,6 @@
   --inset-shadow-well: inset 0 2px 4px rgb(24 24 24 / 0.08), inset 0 0 0 1px rgb(24 24 24 / 0.04);
 
   --drop-shadow-*: initial;
-  --drop-shadow-cursor: 0 2px 2px rgb(24 24 24 / 0.25);
   --drop-shadow-cutout: 0 14px 16px rgb(24 24 24 / 0.22);
 
   /* Motion */
@@ -215,6 +223,10 @@
   --animate-sheet-rise: sheet-rise 450ms cubic-bezier(0.2, 0, 0, 1);
   --animate-card-flip: card-flip 320ms cubic-bezier(0.2, 0, 0, 1);
   --animate-backdrop-fade: backdrop-fade 250ms cubic-bezier(0, 0, 0.58, 1);
+  /* Light sweeping across a loading placeholder. */
+  --animate-shimmer: shimmer 1600ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  /* A highlighter stroke drawing across a phrase. Delay comes from the element. */
+  --animate-highlight-sweep: highlight-sweep 1000ms cubic-bezier(0.2, 0, 0, 1) both;
 
   /* The sheet itself is rotated -2deg, so -8deg here starts the rise at -10deg like the sketch. */
   @keyframes sheet-rise {
@@ -234,9 +246,29 @@
       opacity: 0;
     }
   }
+
+  @keyframes shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  @keyframes highlight-sweep {
+    from {
+      background-size: 0% 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
+  }
 }
 
 @custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+/* Pages work without JavaScript too: content that waits for a script to show itself shows anyway. */
+@custom-variant noscript (@media (scripting: none));
 
 /* Values that need gradients, calc() or container units. */
 
@@ -277,6 +309,44 @@
 @utility grid-projects {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 48px auto auto;
+}
+
+/* A soft band of light moving across a loading placeholder. Still with reduced motion. */
+@utility skeleton-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.6) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: var(--animate-shimmer);
+}
+
+/*
+ * Highlighter mark behind a phrase: the background (a bg-linear-* colour) grows from the start of
+ * each line. Hidden until data-view="in", then drawn once. Wrapped lines each get their own
+ * rounded mark. Reduced motion shows it full at once; forced colours drop it.
+ */
+@utility highlight-mark {
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  &[data-view='in'] {
+    background-size: 100% 100%;
+    animation: var(--animate-highlight-sweep);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    background-size: 100% 100%;
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+  }
 }
 
 @utility grid-cols-definition {

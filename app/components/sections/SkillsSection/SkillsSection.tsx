@@ -62,6 +62,7 @@ export function SkillsSection() {
         tools={TOOLBOX.tools}
         note={TOOLBOX.note}
         hint={TOOLBOX.hint}
+        isSpaceBalanced
       />
     </section>
   );

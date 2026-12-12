@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MediaReveal } from '@/components/media/MediaReveal';
 import { ProjectMedia } from '@/components/media/ProjectMedia';
 import { Badge } from '@/components/ui/Badge';
 import { CardFrame } from '@/components/ui/CardFrame';
@@ -32,7 +33,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const content: ReactNode = (
     <>
       <div className="relative overflow-hidden rounded-media bg-border-soft">
-        <ProjectMedia media={project.media} />
+        <MediaReveal>
+          <ProjectMedia media={project.media} />
+        </MediaReveal>
         {project.status === 'coming-soon' ? (
           <div className="absolute top-4 left-4 -rotate-3">
             <StickyNote size="label">

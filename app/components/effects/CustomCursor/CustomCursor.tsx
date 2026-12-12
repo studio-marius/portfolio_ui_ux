@@ -3,17 +3,50 @@ import { Icon } from '@/components/ui/Icon';
 import { UI } from '@/content/ui';
 import { classNames } from '@/utils/classNames';
 
-/** Elements that show the "View" cursor while hovered. Set by linked cards. */
-const VIEW_CURSOR_SELECTOR = '[data-cursor="view"]';
+/**
+ * Elements opt in with `data-cursor="<kind>"`: linked cards show "View",
+ * the closed toolbox invites a look inside.
+ */
+export type CursorKind = 'view' | 'toolbox';
+
+const CURSOR_SELECTOR = '[data-cursor]';
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 
+const CURSOR_KINDS: Record<CursorKind, { label: string; hasArrow: boolean; colorClasses: string }> =
+  {
+    view: {
+      label: UI.cursor.viewLabel,
+      hasArrow: true,
+      colorClasses: 'bg-accent shadow-accent-deep',
+    },
+    toolbox: {
+      label: UI.cursor.toolboxLabel,
+      hasArrow: false,
+      colorClasses: 'bg-shell shadow-shell-edge',
+    },
+  };
+
+function isCursorKind(value: string | undefined): value is CursorKind {
+  return value !== undefined && value in CURSOR_KINDS;
+}
+
+/** The cursor kind asked for by the hovered element or its nearest ancestor that sets one. */
+function getCursorKind(target: EventTarget | null): CursorKind | undefined {
+  if (!(target instanceof Element)) return undefined;
+  const kind = target.closest<HTMLElement>(CURSOR_SELECTOR)?.dataset.cursor;
+  return isCursorKind(kind) ? kind : undefined;
+}
+
 /**
- * Decorative "View" cursor that replaces the pointer over linked cards.
+ * Decorative label that follows the pointer over elements that ask for it. The pointer itself
+ * stays the normal one (the hand over links and buttons); the label sits below and to its right.
  * Fine pointers only. Keyboard and touch users get every function without it.
  */
 export function CustomCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isOverTarget, setIsOverTarget] = useState(false);
+  // Kept after leaving a target, so the label doesn't change while the cursor fades out.
+  const [cursorKind, setCursorKind] = useState<CursorKind>('view');
   const [isPressed, setIsPressed] = useState(false);
 
   useEffect(() => {
@@ -21,9 +54,9 @@ export function CustomCursor() {
 
     const handlePointerMove = (event: PointerEvent) => {
       setPosition({ x: event.clientX, y: event.clientY });
-      setIsOverTarget(
-        event.target instanceof Element && event.target.closest(VIEW_CURSOR_SELECTOR) !== null,
-      );
+      const kind = getCursorKind(event.target);
+      setIsOverTarget(kind !== undefined);
+      if (kind) setCursorKind(kind);
     };
     const handlePointerDown = () => setIsPressed(true);
     const handlePointerUp = () => setIsPressed(false);
@@ -48,6 +81,8 @@ export function CustomCursor() {
       ? 'scale-100 rotate-0'
       : 'scale-50 -rotate-12';
 
+  const cursor = CURSOR_KINDS[cursorKind];
+
   return (
     <div
       aria-hidden="true"
@@ -63,22 +98,14 @@ export function CustomCursor() {
           innerStateClasses,
         )}
       >
-        <svg
-          width="24"
-          height="26"
-          viewBox="0 0 24 26"
-          className="absolute -top-0.5 -left-0.75 drop-shadow-cursor"
+        <span
+          className={classNames(
+            'absolute top-6 left-5 inline-flex -rotate-3 items-center gap-1.25 rounded-lg rounded-tl-xs px-2.25 pt-1 pb-1.25 font-mono text-label font-medium tracking-label whitespace-nowrap text-card uppercase shadow-lip-sm',
+            cursor.colorClasses,
+          )}
         >
-          <path
-            d="M3.5 2.5 L20 11 L12.6 13.3 L9.4 20.6 Z"
-            className="fill-accent stroke-card"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span className="absolute top-5 left-4 inline-flex -rotate-3 items-center gap-1.25 rounded-lg rounded-tl-xs bg-accent px-2.25 pt-1 pb-1.25 font-mono text-label font-medium tracking-label whitespace-nowrap text-card uppercase shadow-lip-sm shadow-accent-deep">
-          {UI.cursor.viewLabel}
-          <Icon name="arrowUpRight" size={11} strokeWidth={3} />
+          {cursor.label}
+          {cursor.hasArrow && <Icon name="arrowUpRight" size={11} strokeWidth={3} />}
         </span>
       </div>
     </div>

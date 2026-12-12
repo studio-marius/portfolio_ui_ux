@@ -11,5 +11,14 @@ export type InlineLink = {
   href: string;
 };
 
-/** Plain text, or text made of plain and linked segments. */
-export type RichText = string | Array<string | InlineLink>;
+/** Section colour of a highlighted phrase, as a light tint behind the text. */
+export type HighlightTone = 'projects' | 'skills' | 'contact';
+
+/** A phrase marked as if with a highlighter, e.g. "websites". */
+export type InlineHighlight = {
+  highlight: string;
+  tone: HighlightTone;
+};
+
+/** Plain text, or text made of plain, linked and highlighted segments. */
+export type RichText = string | Array<string | InlineLink | InlineHighlight>;

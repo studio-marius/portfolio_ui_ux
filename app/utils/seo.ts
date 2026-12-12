@@ -2,6 +2,7 @@ import type { MetaDescriptor } from 'react-router';
 import { SHARE_IMAGE, SHOULD_INDEX, SITE_OWNER, SITE_URL } from '@/content/site';
 import { ABOUT } from '@/content/about';
 import { UI } from '@/content/ui';
+import { toPlainText } from '@/utils/format';
 import { HOME_PATH } from '@/utils/paths';
 
 /** Absolute URL for an internal path, e.g. "/projects/vellap/". */
@@ -61,7 +62,7 @@ export function buildPersonSchema(): MetaDescriptor {
       '@type': 'Person',
       name: SITE_OWNER.name,
       jobTitle: SITE_OWNER.jobTitle,
-      description: ABOUT.intro,
+      description: toPlainText(ABOUT.intro),
       url: toAbsoluteUrl(HOME_PATH),
       image: new URL(ABOUT.portrait.src, SITE_URL).href,
       email: `mailto:${SITE_OWNER.email}`,

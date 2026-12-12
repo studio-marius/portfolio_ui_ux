@@ -1,4 +1,4 @@
-import type { ExternalLink } from '@/types/link';
+import type { ExternalLink, RichText } from '@/types/link';
 import type { ImageAsset } from '@/types/media';
 
 export type Fact = {
@@ -10,7 +10,8 @@ export type Fact = {
 
 export type AboutContent = {
   heading: string;
-  intro: string;
+  /** May highlight phrases. */
+  intro: RichText;
   facts: Fact[];
   portrait: {
     /** Imported image URL from app/assets. */

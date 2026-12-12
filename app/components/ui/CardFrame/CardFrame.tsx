@@ -12,7 +12,7 @@ const INNER_CLASSES =
  * group/link: only linked cards. Mock windows, media badges and images react to it.
  */
 const LINK_CLASSES =
-  'group/card group/link transition-card hover:-translate-y-0.5 hover:border-border-hover hover:text-ink hover:shadow-lift active:translate-y-px active:shadow-none pointer-fine:cursor-none pointer-fine:**:cursor-none';
+  'group/card group/link transition-card hover:-translate-y-0.5 hover:border-border-hover hover:text-ink hover:shadow-lift active:translate-y-px active:shadow-none';
 const HOVERABLE_CLASSES =
   'group/card transition-card hover:-translate-y-0.5 hover:border-border-hover hover:shadow-lift';
 

@@ -37,6 +37,11 @@ export type ToolboxProps = {
   /** Handwritten call to look inside, with arrows to the box. */
   hint?: string;
   defaultOpen?: boolean;
+  /**
+   * Last thing on the page: leaves as much room below the closed box as above it
+   * (where the cards rise into). See `.tb[data-balanced]` in toolbox.css.
+   */
+  isSpaceBalanced?: boolean;
   className?: string;
 };
 
@@ -71,6 +76,7 @@ export function Toolbox({
   note,
   hint,
   defaultOpen = false,
+  isSpaceBalanced = false,
   className,
 }: ToolboxProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -142,6 +148,7 @@ export function Toolbox({
       data-rows={rows.length}
       data-cards={toolsCardStyle(tools)}
       data-note={note ? '' : undefined}
+      data-balanced={isSpaceBalanced ? '' : undefined}
       data-highlight={activeMethod === undefined ? undefined : ''}
       style={cssVariables({
         '--tb-rows': Math.max(rows.length, 1),
@@ -154,7 +161,8 @@ export function Toolbox({
         <div className="tb-tilt">
           {/* Contact shadow on the ground. Outside the body, so it stays put when the box bumps. */}
           <div className="tb-face tb-ground" aria-hidden="true" />
-          <div className="tb-body">
+          {/* While closed, a label beside the pointer invites a look inside (fine pointers only). */}
+          <div className="tb-body" data-cursor={isOpen ? undefined : 'toolbox'}>
             <button
               ref={buttonRef}
               type="button"

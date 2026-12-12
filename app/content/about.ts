@@ -5,8 +5,13 @@ import type { AboutContent } from '@/types/about';
 
 export const ABOUT: AboutContent = {
   heading: `Hey, I am ${SITE_OWNER.firstName}.`,
-  intro:
-    "I design everyday interfaces and websites with clear direction and none of the visual nonsense. My background is technical, but I still like a playful touch where it doesn't get in the way, so I'm currently taking a course on whimsical animation.",
+  intro: [
+    'I ',
+    { highlight: 'design everyday interfaces', tone: 'projects' },
+    ' and ',
+    { highlight: 'websites', tone: 'contact' },
+    " with clear direction and none of the visual nonsense. My background is technical, but I still like a playful touch where it doesn't get in the way, so I'm currently taking a course on whimsical animation.",
+  ],
   facts: [
     {
       term: 'Latest highlight',

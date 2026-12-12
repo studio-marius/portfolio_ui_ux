@@ -1,1 +1,1 @@
-export { CustomCursor } from './CustomCursor';
+export { CustomCursor, type CursorKind } from './CustomCursor';

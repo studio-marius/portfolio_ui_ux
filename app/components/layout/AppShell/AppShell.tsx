@@ -4,6 +4,7 @@ import { CustomCursor } from '@/components/effects/CustomCursor';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { MonoCaption } from '@/components/ui/MonoCaption';
 import { PROJECTS } from '@/content/projects';
+import { SITE_OWNER } from '@/content/site';
 import { UI } from '@/content/ui';
 import { ProjectFilterContext, useProjectFilter } from '@/hooks/useProjectFilter';
 import { useScrollReset } from '@/hooks/useScrollReset';
@@ -51,7 +52,7 @@ export function AppShell({ children }: AppShellProps) {
         {UI.skipLink}
       </a>
 
-      <div className="sticky top-0 z-30 flex h-18 w-full flex-none flex-col self-start *:min-h-0 desktop:top-2 desktop:z-auto desktop:h-shell desktop:w-auto desktop:*:flex-1">
+      <div className="sticky top-0 z-30 flex h-18 w-full flex-none flex-col self-start *:min-h-0 desktop:top-2 desktop:z-20 desktop:h-shell desktop:w-auto desktop:*:flex-1">
         <Sidebar
           isHomePage={isHomePage}
           activeItemId={activeItemId}
@@ -68,8 +69,20 @@ export function AppShell({ children }: AppShellProps) {
         className="@container min-w-0 grow-999 basis-140 scrollbar-thin rounded-2xl bg-paper px-10 pt-8 pb-8 focus:outline-none desktop:h-shell desktop:overflow-x-hidden desktop:overflow-y-auto"
       >
         <ProjectFilterContext value={projectFilter}>{children}</ProjectFilterContext>
-        <footer className="mt-24 text-center">
-          <MonoCaption as="p">{UI.copyright}</MonoCaption>
+        {/* Site name, copyright and email in three columns. Stacked and centred on phones. */}
+        <footer className="mx-auto mt-24 flex w-full max-w-content flex-col items-center gap-2 border-t border-border-soft pt-6 text-center desktop:grid desktop:grid-cols-3 desktop:items-baseline">
+          <MonoCaption as="p" className="desktop:text-left">
+            {UI.footer.siteLabel}
+          </MonoCaption>
+          <MonoCaption as="p">{UI.footer.copyright}</MonoCaption>
+          <MonoCaption as="p" className="desktop:text-right">
+            <a
+              href={`mailto:${SITE_OWNER.email}`}
+              className="text-inherit underline underline-offset-2 transition-colors duration-120 ease-out hover:text-ink"
+            >
+              {SITE_OWNER.email}
+            </a>
+          </MonoCaption>
         </footer>
       </main>
 

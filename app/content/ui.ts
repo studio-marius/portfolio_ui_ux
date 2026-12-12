@@ -7,7 +7,10 @@ import { COPYRIGHT_YEAR, SITE_OWNER } from '@/content/site';
 export const UI = {
   skipLink: 'Skip to content',
   /** Line at the very bottom of every page. */
-  copyright: `© ${COPYRIGHT_YEAR} All rights reserved | ${SITE_OWNER.name}`,
+  footer: {
+    siteLabel: `Portfolio ${SITE_OWNER.name}`,
+    copyright: `© ${COPYRIGHT_YEAR} All rights reserved`,
+  },
   /** Read by screen readers after links that open in a new tab. */
   newTabHint: '(opens in a new tab)',
 
@@ -56,6 +59,7 @@ export const UI = {
 
   cursor: {
     viewLabel: 'View',
+    toolboxLabel: 'Open me!',
   },
 
   sidebar: {
@@ -70,6 +74,9 @@ export const UI = {
     skillsLabel: 'Skills',
     contactLabel: 'Contact',
     contactButton: 'Get in touch',
+    /* One-word tooltips beside the collapsed sidebar's initials and mail button. */
+    homeTooltip: 'Home',
+    contactButtonTooltip: 'Email',
   },
 
   contactSheet: {
@@ -83,6 +90,8 @@ export const UI = {
     navLabel: 'Project navigation',
     achievementsTitle: 'Achieved',
     allProjects: 'All projects',
+    /* Floating button, shown once the hero has scrolled out of view. */
+    takeMeBack: 'Take me back',
     position: (number: string, total: string) => `${number} of ${total}`,
     nextLabel: (title: string) => `Next: ${title}`,
     metaYear: 'Year',

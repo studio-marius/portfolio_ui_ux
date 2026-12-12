@@ -930,10 +930,43 @@ a.tb-card__face:hover {
   content: '';
 }
 
+/*
+ * data-balanced: the toolbox is the last thing on the page, and the empty room below it is a
+ * share (--tb-space-below-ratio) of the room above the closed box (from the content before it
+ * to the top of the handle; the handwritten hint does not count). 1 makes them equal.
+ * The page's spacing around the toolbox is given here:
+ *   --tb-space-before  the section's gap above the toolbox (gap-12)
+ *   --tb-space-after   the footer's top margin (mt-24; home's bottom margin collapses into it)
+ * --tb-room-above is the stage top to the top of the handle: the head, less what the lid and
+ * handle rise above the body in perspective (about 7.3% of the box's width).
+ * By default the note sits under the box; tilted, it reaches about 13px below its 10px margin.
+ */
+.tb[data-balanced] .tb-stage {
+  --tb-space-before: 48px;
+  --tb-space-after: 96px;
+  --tb-room-above: calc(var(--tb-head) + 2px - var(--tb-w) * 0.073);
+  --tb-space-below-ratio: 0.5;
+  /* The room the page should leave below the toolbox. */
+  --tb-space-below: calc(
+    (var(--tb-space-before) + var(--tb-room-above)) * var(--tb-space-below-ratio)
+  );
+
+  margin-bottom: max(0px, calc(var(--tb-space-below) - var(--tb-space-after) + 3px));
+}
+
 /* Wide layouts: the note lies beside the box. Closed, it is tucked behind the box with only a
    corner showing; it slides out as the box opens. Its writing is hidden while tucked away, so
    it cannot be reached there (the box covers it). */
 @container (width >= 1060px) {
+  /* Balanced, with the note beside the box: the closed box's front reaches about 3% of its
+     width past the stage (perspective draws it larger), so that is added back. */
+  .tb[data-balanced] .tb-stage {
+    margin-bottom: max(
+      0px,
+      calc(var(--tb-space-below) - var(--tb-space-after) + var(--tb-w) * 0.03)
+    );
+  }
+
   .tb[data-note] .tb-stage {
     height: calc(var(--tb-head) + var(--tb-h) + 28px);
     padding-top: 0;

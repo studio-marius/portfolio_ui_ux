@@ -1,4 +1,5 @@
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { RailTooltip } from '@/components/layout/RailTooltip';
 import { SidebarRailItem } from '@/components/layout/SidebarRailItem';
 import { SidebarTree } from '@/components/layout/SidebarTree';
 import { Button } from '@/components/ui/Button';
@@ -69,6 +70,15 @@ export function Sidebar({
     handleNavigate(event, item.to);
   };
 
+  const homeMonogram = (
+    <Monogram
+      initials={SITE_OWNER.initials}
+      size="sm"
+      to={HOME_PATH}
+      label={UI.sidebar.homeLabel}
+    />
+  );
+
   return (
     <nav
       aria-label={UI.sidebar.navLabel}
@@ -90,12 +100,14 @@ export function Sidebar({
           isCollapsed ? 'desktop:flex-col' : 'desktop:pl-2',
         )}
       >
-        <Monogram
-          initials={SITE_OWNER.initials}
-          size="sm"
-          to={HOME_PATH}
-          label={UI.sidebar.homeLabel}
-        />
+        {/* In the rail the initials are the only way home, so they get a tooltip there. */}
+        {isCollapsed ? (
+          <RailTooltip label={UI.sidebar.homeTooltip} tone="home">
+            {homeMonogram}
+          </RailTooltip>
+        ) : (
+          homeMonogram
+        )}
         <span
           className={classNames('flex min-w-0 flex-1 flex-col', isCollapsed && 'desktop:hidden')}
         >
@@ -192,15 +204,16 @@ export function Sidebar({
             ))}
           </div>
           <div className="min-h-6 flex-1" />
-          <Button
-            variant="light"
-            size="icon"
-            href={CONTACT_HREF}
-            aria-label={UI.sidebar.contactButton}
-            title={UI.sidebar.contactButton}
-          >
-            <Icon name="mail" size={18} />
-          </Button>
+          <RailTooltip label={UI.sidebar.contactButtonTooltip} tone="contact">
+            <Button
+              variant="light"
+              size="icon"
+              href={CONTACT_HREF}
+              aria-label={UI.sidebar.contactButton}
+            >
+              <Icon name="mail" size={18} />
+            </Button>
+          </RailTooltip>
         </div>
       )}
     </nav>

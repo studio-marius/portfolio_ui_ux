@@ -3,18 +3,12 @@ import { PROJECTS } from '@/content/projects';
 import { SITE_OWNER } from '@/content/site';
 import { SKILL_GROUPS, TOOLBOX } from '@/content/skills';
 import { UI } from '@/content/ui';
-import type { RichText } from '@/types/link';
 import type { Project } from '@/types/project';
 import type { SkillRow } from '@/types/skills';
+import { toPlainText } from '@/utils/format';
 import { getProjectPath, HOME_PATH } from '@/utils/paths';
 import { getProjectMetaLine } from '@/utils/projectSelectors';
 import { toAbsoluteUrl } from '@/utils/seo';
-
-function toPlainText(text: RichText): string {
-  return typeof text === 'string'
-    ? text
-    : text.map((part) => (typeof part === 'string' ? part : part.text)).join('');
-}
 
 function link(label: string, href: string | undefined): string {
   return href ? `[${label}](${href})` : label;
@@ -43,7 +37,7 @@ export function loader() {
   const lines = [
     `# ${SITE_OWNER.name}`,
     '',
-    `> ${SITE_OWNER.jobTitle}, ${SITE_OWNER.location}. ${ABOUT.intro}`,
+    `> ${SITE_OWNER.jobTitle}, ${SITE_OWNER.location}. ${toPlainText(ABOUT.intro)}`,
     '',
     `${llms.website}: ${toAbsoluteUrl(HOME_PATH)}`,
     '',
